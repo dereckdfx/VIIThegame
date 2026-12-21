@@ -2371,3 +2371,20 @@ body.is-menu .first-screen .logo {pointer-events:none;}
 .first-screen .site-header{padding:0 8vw;}
 .first-screen .logo-mark{height:24px;width:auto;}
 }
+
+/* Mobile reference layout */
+@media(max-width:768px){
+.first-screen{--banner-h:48px;--header-h:76px;min-height:100svh;}
+.first-screen .landing{padding:8px 0 20px;gap:0;}
+.first-screen .landing-kicker{margin:0 0 22px;}
+.first-screen .kicker-soon{font-size:clamp(22px,5.8vw,32px);text-transform:uppercase;}
+.first-screen .kicker-sub{font-size:clamp(14px,3.8vw,21px);text-transform:uppercase;}
+.first-screen .poster{width:73%;max-width:420px;}
+.first-screen .poster-frame img{width:100%;aspect-ratio: 4/4.4;object-fit:cover;object-position:center;}
+.first-screen .landing-platforms{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:22px;margin:32px 0 17px;color:white;font-size:clamp(13px,3.7vw,20px);}
+.first-screen .landing-platforms span{white-space:nowrap;}
+.first-screen .landing-meta .btn-reserve{min-height:48px;border-radius:999px;padding:0 25px;font-size:16px;}
+.first-screen .scroll-chevron{margin:48px auto 0;}
+.first-screen .site-header{padding:0 8.5vw;}
+.first-screen .logo-mark{height:25px;}
+}
