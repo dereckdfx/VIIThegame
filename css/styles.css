@@ -2319,3 +2319,24 @@ html.is-reduced-motion .site-header,html.is-reduced-motion .promo-banner {transi
 .first-screen .poster,.first-screen .landing-meta {width:94%;}
 .first-screen .landing-meta .btn-reserve {min-height:50px;font-size:17px;}
 }
+
+/* Persistent navigation and editorial footer */
+.first-screen .site-header {position:fixed;left:0;right:0;top:var(--vii-nav-offset,var(--banner-h));opacity:1;transform:none;background:transparent;pointer-events:none;transition:top .25s ease;}
+.first-screen .site-header .logo,.first-screen .site-header .header-actions {pointer-events:auto;}
+.first-screen .landing {margin-top:var(--header-h);}
+.first-screen .site-header .logo-mark {filter:brightness(0) invert(1) drop-shadow(0 1px 3px #141420);}
+body.is-menu .first-screen .site-header {opacity:1;z-index:56;}
+body.is-menu .first-screen .header-actions {visibility:hidden;}
+body.is-menu .first-screen .logo {pointer-events:none;}
+.site-footer {border:0;background:linear-gradient(180deg,#1b1b30,#10111c);padding:clamp(5rem,8vw,9rem) 5vw clamp(6rem,10vw,11rem);gap:2rem;}
+.footer-vii img {height:clamp(5rem,7vw,7.5rem);width:auto;}
+.site-footer .news-box {width:min(100%,64rem);background:transparent;border:1px solid #ffffff38;border-radius:64px;padding:1.7rem 2.6rem;grid-template-columns:1fr 1.4fr;align-items:center;justify-items:start;column-gap:2rem;text-align:left;}
+.site-footer .news-box-title {font-family:var(--font-ui);font-size:clamp(16px,1.2vw,22px);font-weight:700;letter-spacing:0;color:#fff;}
+.site-footer .news-box-note {font-size:16px;line-height:1.5;color:#e4e0ed;}
+.site-footer .news-box-row,.site-footer .form-status {grid-column:1/-1;}
+.site-footer .form-status:empty {display:none;}
+.site-footer .socials {gap:1.1rem;margin-top:.6rem;}
+.site-footer .socials a {border:0;background:transparent;color:#c9bfeb;}
+.site-footer .socials svg {width:20px;height:20px;}
+.site-footer .footer-links {font-size:14px;font-weight:400;gap:.5rem 1.4rem;}
+@media(max-width:768px){.site-footer .news-box {grid-template-columns:1fr;border-radius:28px;padding:1.4rem;gap:.8rem;}.site-footer .socials {gap:.35rem;}.site-footer .footer-links {gap:.3rem 1rem;}}
