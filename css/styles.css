@@ -2293,3 +2293,14 @@ body.is-intro .first-screen {opacity:0;}
 .first-screen {transition:opacity 1.85s ease;}
 html.is-reduced-motion .star-draw {animation:none;opacity:1;}
 html.is-reduced-motion .site-header,html.is-reduced-motion .promo-banner,html.is-reduced-motion .first-screen {transition:none;transform:none;}
+
+/* Oklahoma sunset banner */
+.promo-banner { background:linear-gradient(90deg,#bd83bb 0%,#e5a1a9 28%,#ffbf9e 50%,#e6a0a9 72%,#bd83bb 100%); border-top:2px solid #fbe3d4; }
+.banner-text {color:#45283e;font-weight:700;}
+.banner-art .ok-sway {transform-origin:0 55px;animation:ok-wind 7s ease-in-out infinite;}
+.banner-art .ok-bird {animation:ok-flight 9s ease-in-out infinite;}
+@keyframes ok-wind {0%,100%{transform:skewX(-2deg)}50%{transform:skewX(4deg)}}
+@keyframes ok-flight {0%,100%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(32px,-5px) rotate(3deg) scaleY(.8)}}
+@media(max-width:768px){.banner-art{width:100%;height:100%;}.banner-art>g{opacity:.5;}}
+@media(prefers-reduced-motion:reduce){.banner-art .ok-sway,.banner-art .ok-bird{animation:none}}
+.is-reduced-motion .banner-art .ok-sway,.is-reduced-motion .banner-art .ok-bird{animation:none}
