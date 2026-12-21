@@ -16,7 +16,7 @@
 
   const I18N = {
     es: {
-      banner: "Grand Theft Auto VII · Próximamente",
+      banner: "VII · 25 dic 2026",
       close: "Cerrar",
       editionLine: "Todo el mapa, todas las historias y el atardecer completo.",
       editionTitle: "Edición especial",
@@ -28,7 +28,7 @@
       glanceTitle: "Un vistazo más a fondo",
       mediaTitle: "Media y arte",
       menu: "Menú",
-      menuTitle: "Grand Theft Auto VII",
+      menuTitle: "VII",
       motion: "Movimiento",
       motionFull: "Completo",
       motionOff: "Reducido",
@@ -56,8 +56,8 @@
       reserve: "Reservar ahora",
       seeAll: "Ver todo →",
       seeMore: "Ver más →",
-      soon: "Próximamente",
-      soonToast: "Próximamente. Esta sección se publicará aquí.",
+      soon: "25 dic 2026",
+      soonToast: "25 dic 2026. Esta sección se publicará aquí.",
       trailerLede: "Mientras llega el tráiler, puedes reproducir este recorte animado de la portada.",
       welcome: "Bienvenido a Vinewood",
       privacy: "Aviso de privacidad",
@@ -73,7 +73,7 @@
       newsBoxTitle: "Recibe las noticias de VII",
       newsBoxNote: "Solo se guarda en este dispositivo. No es un boletín oficial.",
       formNote: "Este aviso es solo de esta página de fan. No está vinculado a un lanzamiento oficial.",
-      soonLede: "Una visión de fan de lo que podría ser GTA VII. Fecha por anunciarse.",
+      soonLede: "25 de diciembre de 2026 · 11:00 p. m. · Hora de California",
       news1: "La página de fan ya muestra su primer cartel al atardecer",
       news2: "Así imaginamos las noches del centro, sin sirenas de verdad",
       news3: "Un muelle de papel: lo que hay detrás de esta visión de fan",
@@ -98,7 +98,7 @@
       skipTo: "Bajar al tráiler"
     },
     en: {
-      banner: "Grand Theft Auto VII · Coming soon",
+      banner: "VII · Dec 25, 2026",
       close: "Close",
       editionLine: "The full map, every story, and the complete sunset.",
       editionTitle: "Special edition",
@@ -110,7 +110,7 @@
       glanceTitle: "A closer look",
       mediaTitle: "Media and art",
       menu: "Menu",
-      menuTitle: "Grand Theft Auto VII",
+      menuTitle: "VII",
       motion: "Motion",
       motionFull: "Full",
       motionOff: "Reduced",
@@ -138,8 +138,8 @@
       reserve: "Reserve now",
       seeAll: "See all →",
       seeMore: "See more →",
-      soon: "Coming soon",
-      soonToast: "Coming soon. This section will be published here.",
+      soon: "Dec 25, 2026",
+      soonToast: "Dec 25, 2026. This section will be published here.",
       trailerLede: "Until there is a trailer, you can play this animated crop of the cover art.",
       welcome: "Welcome to Vinewood",
       privacy: "Privacy notice",
@@ -155,7 +155,7 @@
       newsBoxTitle: "Get the VII news",
       newsBoxNote: "Saved only on this device. This is not an official newsletter.",
       formNote: "This notice belongs only to this fan page. It is not tied to an official release.",
-      soonLede: "A fan vision of what GTA VII could be. Date to be announced.",
+      soonLede: "December 25, 2026 · 11:00 PM · California time",
       news1: "The fan page already shows its first sunset poster",
       news2: "How we imagine downtown nights, with no real sirens",
       news3: "A paper pier: the story behind this fan vision",
@@ -222,6 +222,27 @@
     });
   }
 
+  const launch = Date.parse("2026-12-25T23:00:00-08:00");
+  const banner = document.querySelector(".banner-text");
+  let tick;
+
+  function countdown() {
+    clearTimeout(tick);
+    const ms = launch - Date.now();
+    if (ms <= 0) {
+      const label = lang === "en" ? "Out now" : "Ya disponible";
+      banner.textContent = "VII · " + label;
+      document.querySelectorAll('[data-i18n="soon"]').forEach(el => el.textContent = label);
+      return;
+    }
+    const seconds = Math.ceil(ms / 1000);
+    const parts = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24,
+      Math.floor(seconds / 60) % 60, seconds % 60];
+    banner.textContent = "VII · " + parts.map((n, i) => String(n).padStart(2, "0") + "dhms"[i]).join(" ");
+    tick = setTimeout(countdown, ms % 1000 || 1000);
+  }
+  document.addEventListener("visibilitychange", countdown);
+
   function applyLang() {
     const dict = I18N[lang] || I18N.es;
     root.lang = lang;
@@ -229,6 +250,7 @@
       const key = el.getAttribute("data-i18n");
       if (key && dict[key]) el.textContent = dict[key];
     });
+    countdown();
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
       const key = el.getAttribute("data-i18n-aria");
       if (key && dict[key]) el.setAttribute("aria-label", dict[key]);
