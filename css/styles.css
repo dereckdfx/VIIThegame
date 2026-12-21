@@ -2278,21 +2278,11 @@ html.is-reduced-motion .player.is-playing .player-copy {
 }
 .is-reduced-motion .banner-art g { animation:none; }
 
-/* Cinematic star intro and progressive header */
-.intro { background: linear-gradient(180deg,#19182b,#131420); transition: opacity 1.85s ease, visibility 1.85s; }
-.intro::before { display:none; }
-.intro.is-out { transform:none; filter:none; }
-.intro-star { width:min(36vw, 12rem); }
-.star-draw { stroke-width:.8; filter:none; stroke-dasharray:none !important; stroke-dashoffset:0 !important; animation:viiStarAppear 3.8s ease-in-out both; }
-.star-spark { stroke-width:1.1; filter:none; animation:starSpark 3.2s ease-in-out .65s 1; }
-@keyframes viiStarAppear { 0% {opacity:0} 25% {opacity:.13} 70% {opacity:.8} 100% {opacity:.45} }
+/* Progressive header */
 .site-header,.promo-banner { opacity:var(--vii-header-opacity,1); transform:translateY(var(--vii-header-shift,0px)); transition:opacity .85s ease, transform .85s ease; }
 body.is-menu .site-header {opacity:0;}
 .site-header:focus-within {opacity:1;transform:none;}
-body.is-intro .first-screen {opacity:0;}
-.first-screen {transition:opacity 1.85s ease;}
-html.is-reduced-motion .star-draw {animation:none;opacity:1;}
-html.is-reduced-motion .site-header,html.is-reduced-motion .promo-banner,html.is-reduced-motion .first-screen {transition:none;transform:none;}
+html.is-reduced-motion .site-header,html.is-reduced-motion .promo-banner {transition:none;transform:none;}
 
 /* Oklahoma sunset banner */
 .promo-banner { background:linear-gradient(90deg,#bd83bb 0%,#e5a1a9 28%,#ffbf9e 50%,#e6a0a9 72%,#bd83bb 100%); border-top:2px solid #fbe3d4; }
