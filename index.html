@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=okc3">
+  <link rel="stylesheet" href="css/styles.css?v=compactfooter4">
 </head>
 <body class="is-intro">
   <div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Introducción">
@@ -655,7 +655,7 @@
       </picture>
     </p>
     <form class="news-box" id="news-form" novalidate>
-      <p class="news-box-title" data-i18n="newsBoxTitle">Recibe las noticias de VII</p>
+      <button type="button" class="news-box-title" style="background:none;border:0;padding:0;text-align:left;cursor:pointer" aria-expanded="false" onclick="const f=this.closest('.news-box');const open=f.classList.toggle('is-expanded');this.setAttribute('aria-expanded',String(open));if(open)f.querySelector('input').focus();" data-i18n="newsBoxTitle">Recibe las noticias de VII</button>
       <p class="news-box-note" data-i18n="newsBoxNote">Solo se guarda en este dispositivo. No es un boletín oficial.</p>
       <div class="news-box-row">
         <label class="sr-only" for="news-mail">Correo</label>
