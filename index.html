@@ -12,17 +12,17 @@
   <link rel="apple-touch-icon" href="assets/og.jpg">
   <meta property="og:type" content="website">
   <meta property="og:title" content="VII">
-  <meta property="og:description" content="Una visión de fan de una ciudad al atardecer. Proyecto no oficial.">
+  <meta property="og:description" content="La historia de VII comienza en Oklahoma City y recorre el estado de Oklahoma.">
   <meta property="og:image" content="assets/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="VII">
-  <meta name="twitter:description" content="Una visión de fan de una ciudad al atardecer. Proyecto no oficial.">
+  <meta name="twitter:description" content="La historia de VII comienza en Oklahoma City y recorre el estado de Oklahoma.">
   <meta name="twitter:image" content="assets/og.jpg">
-  <link rel="preload" as="image" href="assets/hero.webp" type="image/webp">
+  <link rel="preload" as="image" href="assets/oklahoma.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=okc2">
 </head>
 <body class="is-intro">
   <div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Introducción">
@@ -58,7 +58,7 @@
 
   <div class="first-screen" id="inicio">
     <div class="promo-banner">
-      <svg class="banner-art" viewBox="0 0 1440 70" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <svg class="banner-art"  aria-hidden="true" focusable="false">
         <defs>
           <g id="palm">
             <path d="M21 70 C20 52 21.8 33 20.2 18.5 L23.6 18.2 C22.2 33 24 52 23 70 Z"/>
@@ -74,20 +74,17 @@
             <path d="M1 20 C12 12 22 7 30 14 C35 5 50 2 68 9 C52 11 42 16 32 24 C28 16 14 18 1 20 Z"/>
           </g>
         </defs>
-        <g class="silhouettes" fill="#3a1848">
-          <use href="#palm" x="8" y="8" transform="scale(1.05) rotate(-6 30 70)"/>
-          <use href="#palm" x="70" y="16" transform="scale(0.86) rotate(5 90 70)" opacity="0.85"/>
-          <use href="#palm" x="128" y="4" transform="scale(1.12) rotate(-3 150 70)"/>
-          <use href="#palm" x="200" y="20" transform="scale(0.7) rotate(8 220 70)" opacity="0.75"/>
-          <use href="#bird" x="290" y="14" transform="scale(0.85)"/>
-          <use href="#palm" x="1080" y="18" transform="scale(0.72) rotate(-8 1100 70)" opacity="0.8"/>
-          <use href="#palm" x="1148" y="6" transform="scale(1.08) rotate(4 1170 70)"/>
-          <use href="#palm" x="1220" y="14" transform="scale(0.9) rotate(-4 1240 70)" opacity="0.9"/>
-          <use href="#palm" x="1290" y="2" transform="scale(1.18) rotate(3 1315 70)"/>
-          <use href="#palm" x="1368" y="16" transform="scale(0.8) rotate(-6 1388 70)" opacity="0.82"/>
+        <g fill="#3a1848">
+          <g class="grove"> style="transform:translate(3%,100%)"><g transform="scale(0.91)"><g class="sway" style="animation-delay:-0s"><use href="#palm" x="-22" y="-70"/></g></g></g>
+          <g class="grove"> style="transform:translate(7%,100%)"><g transform="scale(0.66)"><g class="sway" style="animation-delay:-0.73s"><use href="#palm" x="-22" y="-70"/></g></g></g>
+          <g class="grove"> style="transform:translate(12%,100%)"><g transform="scale(0.78)"><g class="sway" style="animation-delay:-1.46s"><use href="#palm" x="-22" y="-70"/></g></g></g>
+          <g class="grove"> style="transform:translate(86%,100%)"><g transform="scale(0.69)"><g class="sway" style="animation-delay:-2.19s"><use href="#palm" x="-22" y="-70"/></g></g></g>
+          <g class="grove"> style="transform:translate(92%,100%)"><g transform="scale(0.94)"><g class="sway" style="animation-delay:-2.92s"><use href="#palm" x="-22" y="-70"/></g></g></g>
+          <g class="grove"> style="transform:translate(97%,100%)"><g transform="scale(0.77)"><g class="sway" style="animation-delay:-3.65s"><use href="#palm" x="-22" y="-70"/></g></g></g>
+          <g style="transform:translate(20%,48%)"><g class="glide"><g class="wings"><use href="#bird" x="-32" y="-20"/></g></g></g>
         </g>
       </svg>
-      <p class="banner-text" role="timer" style="font-variant-numeric:tabular-nums" data-i18n="banner">VII · 25 dic 2026</p>
+      <p class="banner-text" data-i18n="banner">PRÓXIMAMENTE</p>
     </div>
 
     <header class="site-header">
@@ -111,8 +108,8 @@
       <figure class="poster" data-poster>
         <div class="poster-frame">
           <picture>
-            <source srcset="assets/hero.webp" type="image/webp">
-            <img src="assets/hero.jpg" alt="Collage al atardecer: un helicóptero sobre la ciudad, una pareja, un yate junto al muelle, un letrero de Vinewood y un siete romano en el centro." width="1665" height="944" fetchpriority="high" decoding="async" data-hero-image>
+            <source srcset="assets/oklahoma.svg" type="image/svg+xml">
+            <img src="assets/oklahoma.svg" alt="Collage al atardecer: un helicóptero sobre la ciudad, una pareja, un yate junto al muelle, un letrero de Oklahoma y un siete romano en el centro." width="1665" height="944" fetchpriority="high" decoding="async" data-hero-image>
           </picture>
         </div>
       </figure>
@@ -120,7 +117,7 @@
       <div class="landing-meta">
         <div class="landing-kicker">
           <p class="kicker-soon" data-i18n="soon">25 dic 2026</p>
-          <p class="kicker-sub" data-i18n="welcome">Bienvenido a Vinewood</p>
+          <p class="kicker-sub" data-i18n="welcome">Bienvenido a Oklahoma City</p>
         </div>
         <a class="btn-reserve" href="#proximamente" data-i18n="reserve">Reservar ahora</a>
         <p class="landing-platforms">
@@ -147,7 +144,7 @@
       <div class="menu-art-meta">
         <div class="landing-kicker">
           <p class="kicker-soon" data-i18n="soon">25 dic 2026</p>
-          <p class="kicker-sub" data-i18n="welcome">Bienvenido a Vinewood</p>
+          <p class="kicker-sub" data-i18n="welcome">Bienvenido a Oklahoma City</p>
         </div>
         <a class="btn-reserve" href="#proximamente" data-i18n="reserve" data-menu-close>Reservar ahora</a>
         <p class="landing-platforms">
@@ -168,7 +165,7 @@
         <li><a href="#inicio" data-i18n="navHome">Inicio</a></li>
         <li><a href="#trailer" data-i18n="navWatch">Ver</a></li>
         <li><a href="#edicion" data-i18n="navEdition">Edición especial</a></li>
-        <li><a href="#solo-en-vinewood" data-i18n="navOnly">Solo en Vinewood</a></li>
+        <li><a href="#solo-en-oklahoma" data-i18n="navOnly">Solo en Oklahoma</a></li>
         <li><a href="#media" data-i18n="navMedia">Media</a></li>
         <li><a href="#musica" data-i18n="navMusic">Música</a></li>
         <li><a href="novedades.html" data-i18n="navNews">Novedades</a></li>
@@ -212,7 +209,7 @@
         </div>
       </div>
       <div class="player player-hero reveal" data-player>
-          <video playsinline preload="metadata" poster="assets/hero.webp" data-src="assets/video/trailer.mp4">
+          <video playsinline preload="metadata" poster="assets/oklahoma.svg" data-src="assets/video/trailer.mp4">
             <source src="assets/video/placeholder.webm" type="video/webm">
             <source src="assets/video/placeholder.mp4" type="video/mp4">
           </video>
@@ -229,7 +226,7 @@
 
     <section class="section gallery" id="vistazo">
       <div class="player player-hero reveal" data-player>
-          <video playsinline preload="metadata" poster="assets/hero.webp" data-src="assets/video/trailer.mp4">
+          <video playsinline preload="metadata" poster="assets/oklahoma.svg" data-src="assets/video/trailer.mp4">
             <source src="assets/video/placeholder.webm" type="video/webm">
             <source src="assets/video/placeholder.mp4" type="video/mp4">
           </video>
@@ -248,7 +245,7 @@
       </div>
       <div class="glance-row">
         <div class="player player-card reveal" data-player>
-          <video playsinline preload="metadata" poster="assets/hero.webp" data-src="assets/video/trailer.mp4">
+          <video playsinline preload="metadata" poster="assets/oklahoma.svg" data-src="assets/video/trailer.mp4">
             <source src="assets/video/placeholder.webm" type="video/webm">
             <source src="assets/video/placeholder.mp4" type="video/mp4">
           </video>
@@ -262,7 +259,7 @@
           </div>
         </div>
         <div class="player player-card reveal" data-player>
-          <video playsinline preload="metadata" poster="assets/hero.webp" data-src="assets/video/trailer.mp4">
+          <video playsinline preload="metadata" poster="assets/oklahoma.svg" data-src="assets/video/trailer.mp4">
             <source src="assets/video/placeholder.webm" type="video/webm">
             <source src="assets/video/placeholder.mp4" type="video/mp4">
           </video>
@@ -276,7 +273,7 @@
           </div>
         </div>
         <div class="player player-card reveal" data-player>
-          <video playsinline preload="metadata" poster="assets/hero.webp" data-src="assets/video/trailer.mp4">
+          <video playsinline preload="metadata" poster="assets/oklahoma.svg" data-src="assets/video/trailer.mp4">
             <source src="assets/video/placeholder.webm" type="video/webm">
             <source src="assets/video/placeholder.mp4" type="video/mp4">
           </video>
@@ -295,8 +292,8 @@
     <section class="scene-bleed" id="la-pareja" aria-label="Lila y Adrián">
       <div class="scene-frame" data-couple>
         <picture>
-          <source srcset="assets/hero.webp" type="image/webp">
-          <img class="crop crop-couple-wide" src="assets/hero.jpg" alt="Lila Quinn y Adrián Sol, juntos en el atardecer de Vinewood." width="1665" height="944" loading="lazy">
+          <source srcset="assets/oklahoma.svg" type="image/svg+xml">
+          <img class="crop crop-couple-wide" src="assets/oklahoma.svg" alt="Lila Quinn y Adrián Sol, juntos en el atardecer de Oklahoma." width="1665" height="944" loading="lazy">
         </picture>
       </div>
     </section>
@@ -312,8 +309,8 @@
             </g>
           </svg>
           <picture>
-            <source srcset="assets/hero.webp" type="image/webp">
-            <img src="assets/hero.jpg" alt="El cartel completo de VII." width="1665" height="944" loading="lazy">
+            <source srcset="assets/oklahoma.svg" type="image/svg+xml">
+            <img src="assets/oklahoma.svg" alt="El cartel completo de VII." width="1665" height="944" loading="lazy">
           </picture>
         </div>
         <div class="edition-copy">
@@ -327,8 +324,8 @@
       <article class="edition-card edition-b invert-card reveal">
         <div class="edition-visual edition-visual-b">
           <picture>
-            <source srcset="assets/hero.webp" type="image/webp">
-            <img class="crop crop-cesar" src="assets/hero.jpg" alt="César Morel, de traje blanco, en una noche de neón." width="1665" height="944" loading="lazy">
+            <source srcset="assets/oklahoma.svg" type="image/svg+xml">
+            <img class="crop crop-cesar" src="assets/oklahoma.svg" alt="César Morel, de traje blanco, en una noche de neón." width="1665" height="944" loading="lazy">
           </picture>
         </div>
         <div class="edition-copy">
@@ -343,26 +340,26 @@
     <section class="scene-bleed city-bleed" id="atardecer" aria-label="La ciudad al atardecer">
       <div class="scene-frame" data-city>
         <picture>
-          <source srcset="assets/hero.webp" type="image/webp">
-          <img class="crop crop-skyline" src="assets/hero.jpg" alt="El horizonte de Vinewood, con palmeras y el cielo en rosa." width="1665" height="944" loading="lazy">
+          <source srcset="assets/oklahoma.svg" type="image/svg+xml">
+          <img class="crop crop-skyline" src="assets/oklahoma.svg" alt="El horizonte de Oklahoma, con palmeras y el cielo en rosa." width="1665" height="944" loading="lazy">
         </picture>
       </div>
     </section>
 
-    <section class="story" id="solo-en-vinewood">
+    <section class="story" id="solo-en-oklahoma">
       <div class="story-bg" aria-hidden="true">
         <picture>
-          <source srcset="assets/hero.webp" type="image/webp">
-          <img class="crop crop-skyline" src="assets/hero.jpg" alt="" width="1665" height="944" loading="lazy">
+          <source srcset="assets/oklahoma.svg" type="image/svg+xml">
+          <img class="crop crop-skyline" src="assets/oklahoma.svg" alt="" width="1665" height="944" loading="lazy">
         </picture>
       </div>
       <div class="story-content">
-        <h2 class="story-city reveal">Vinewood, USA.</h2>
+        <h2 class="story-city reveal">Oklahoma City.</h2>
         <p class="story-lines">
           <span data-line>Lila llegó con un apellido prestado y una sonrisa que abre puertas.</span>
           <span data-line>Adrián aún conduce como si el asfalto le debiera una segunda oportunidad.</span>
           <span data-line>No se buscan, pero la ciudad los empuja al mismo atardecer.</span>
-          <span data-line>En esta costa, hasta el cariño se cobra con intereses.</span>
+          <span data-line>En Oklahoma City, hasta el cariño se cobra con intereses.</span>
         </p>
       </div>
     </section>
@@ -373,18 +370,18 @@
         <div>
           <p class="eyebrow" data-i18n="navCast">Elenco</p>
           <h2 data-i18n="navCast">Personajes</h2>
-          <p class="lede">Nadie llega limpio a esta costa. Cada uno trae un plan, y la ciudad ya tiene el suyo.</p>
+          <p class="lede">Nadie llega limpio a Oklahoma City. Cada uno trae un plan, y la ciudad ya tiene el suyo.</p>
         </div>
       </div>
       <article class="cast-row reveal">
         <figure class="cast-shot">
           <picture>
-            <source srcset="assets/hero.webp" type="image/webp">
-            <img class="crop crop-lila" src="assets/hero.jpg" alt="Lila Quinn, de cabello rubio, mira por encima del hombro." width="1665" height="944" loading="lazy">
+            <source srcset="assets/oklahoma.svg" type="image/svg+xml">
+            <img class="crop crop-lila" src="assets/oklahoma.svg" alt="Lila Quinn, de cabello rubio, mira por encima del hombro." width="1665" height="944" loading="lazy">
           </picture>
         </figure>
         <div class="cast-copy">
-          <p class="cast-tag">Vinewood</p>
+          <p class="cast-tag">Oklahoma City</p>
           <h3>Lila Quinn</h3>
           <p>Llegó con un apellido prestado y una idea precisa de lo que quiere. Frente a las cámaras sonríe; detrás de ellas, lleva la cuenta de cada favor.</p>
         </div>
@@ -392,12 +389,12 @@
       <article class="cast-row invert reveal">
         <figure class="cast-shot">
           <picture>
-            <source srcset="assets/hero.webp" type="image/webp">
-            <img class="crop crop-adrian" src="assets/hero.jpg" alt="Adrián Sol, con camiseta blanca, observa el horizonte." width="1665" height="944" loading="lazy">
+            <source srcset="assets/oklahoma.svg" type="image/svg+xml">
+            <img class="crop crop-adrian" src="assets/oklahoma.svg" alt="Adrián Sol, con camiseta blanca, observa el horizonte." width="1665" height="944" loading="lazy">
           </picture>
         </figure>
         <div class="cast-copy">
-          <p class="cast-tag">Pista</p>
+          <p class="cast-tag">Norman</p>
           <h3>Adrián Sol</h3>
           <p>Fue el mejor en las acrobacias hasta que una caída le cambió el contrato. Ahora conduce como si el asfalto aún le debiera algo.</p>
         </div>
@@ -405,12 +402,12 @@
       <article class="cast-row reveal">
         <figure class="cast-shot">
           <picture>
-            <source srcset="assets/hero.webp" type="image/webp">
-            <img class="crop crop-cesar" src="assets/hero.jpg" alt="César Morel, de traje blanco y gafas, sostiene un habano." width="1665" height="944" loading="lazy">
+            <source srcset="assets/oklahoma.svg" type="image/svg+xml">
+            <img class="crop crop-cesar" src="assets/oklahoma.svg" alt="César Morel, de traje blanco y gafas, sostiene un habano." width="1665" height="944" loading="lazy">
           </picture>
         </figure>
         <div class="cast-copy">
-          <p class="cast-tag">Alta sociedad</p>
+          <p class="cast-tag">Edmond</p>
           <h3>César Morel</h3>
           <p>Traje blanco, habano y una agenda que no se discute. Dueño de salones, de silencios y de la mitad de los rumores que importan.</p>
         </div>
@@ -418,27 +415,27 @@
       <article class="cast-row invert reveal">
         <figure class="cast-shot">
           <picture>
-            <source srcset="assets/hero.webp" type="image/webp">
-            <img class="crop crop-nadia" src="assets/hero.jpg" alt="Nadia Kerr, con gafas de sol y un abrigo de piel." width="1665" height="944" loading="lazy">
+            <source srcset="assets/oklahoma.svg" type="image/svg+xml">
+            <img class="crop crop-nadia" src="assets/oklahoma.svg" alt="Nadia Kerr, con gafas de sol y un abrigo de piel." width="1665" height="944" loading="lazy">
           </picture>
         </figure>
         <div class="cast-copy">
-          <p class="cast-tag">La costa</p>
+          <p class="cast-tag">Tulsa</p>
           <h3>Nadia Kerr</h3>
-          <p>Se le reconoce por el abrigo y por no pedir permiso. Si hay una fiesta en el muelle, Nadia ya estaba ahí antes de que alguien enviara la invitación.</p>
+          <p>Se le reconoce por el abrigo y por no pedir permiso. Si hay una fiesta en Tulsa, Nadia ya estaba ahí antes de que alguien enviara la invitación.</p>
         </div>
       </article>
       <article class="cast-row reveal">
         <figure class="cast-shot">
           <picture>
-            <source srcset="assets/hero.webp" type="image/webp">
-            <img class="crop crop-roman" src="assets/hero.jpg" alt="Román Vélez, tatuado, con gafas y una cadena." width="1665" height="944" loading="lazy">
+            <source srcset="assets/oklahoma.svg" type="image/svg+xml">
+            <img class="crop crop-roman" src="assets/oklahoma.svg" alt="Román Vélez, tatuado, con gafas y una cadena." width="1665" height="944" loading="lazy">
           </picture>
         </figure>
         <div class="cast-copy">
-          <p class="cast-tag">El puerto</p>
+          <p class="cast-tag">Stillwater</p>
           <h3>Román Vélez</h3>
-          <p>Creció entre el muelle y las patrullas. Los tatuajes no son adorno: son la lista de lo que ya no está dispuesto a perder.</p>
+          <p>Creció entre los talleres de Stillwater y las patrullas. Los tatuajes no son adorno: son la lista de lo que ya no está dispuesto a perder.</p>
         </div>
       </article>
     </section>
@@ -449,46 +446,46 @@
         <div>
           <p class="eyebrow" data-i18n="navPlaces">Mapa</p>
           <h2 data-i18n="navPlaces">Lugares</h2>
-          <p class="lede">Tres maneras de perderse. En todas, la ciudad te ve primero.</p>
+          <p class="lede">Oklahoma City es la ciudad principal de VII. Desde aquí, las rutas se abren hacia Tulsa, Norman, Edmond y Stillwater.</p>
         </div>
       </div>
       <div class="place-stack">
         <article class="place reveal">
           <figure>
             <picture>
-              <source srcset="assets/hero.webp" type="image/webp">
-              <img class="crop crop-vinewood" src="assets/hero.jpg" alt="Colinas al atardecer con el letrero de Vinewood." width="1665" height="944" loading="lazy">
+              <source srcset="assets/oklahoma.svg" type="image/svg+xml">
+              <img class="crop crop-oklahoma" src="assets/oklahoma.svg" alt="Oklahoma City en el cartel de VII." width="1665" height="944" loading="lazy">
             </picture>
             <figcaption>
               <p class="idx">I</p>
-              <h3>Vinewood</h3>
-              <p>Las letras no se apagan nunca. Abajo, las promesas duran menos que una noche.</p>
+              <h3>Oklahoma City</h3>
+              <p>Todo empieza en Bricktown. Entre los canales y los viejos almacenes, Lila y Adrián se cruzan por primera vez.</p>
             </figcaption>
           </figure>
         </article>
         <article class="place reveal">
           <figure>
             <picture>
-              <source srcset="assets/hero.webp" type="image/webp">
-              <img class="crop crop-muelle" src="assets/hero.jpg" alt="Una lancha rápida frente al muelle, con una noria al fondo." width="1665" height="944" loading="lazy">
+              <source srcset="assets/oklahoma.svg" type="image/svg+xml">
+              <img class="crop crop-muelle" src="assets/oklahoma.svg" alt="Una lancha rápida frente al muelle, con una noria al fondo." width="1665" height="944" loading="lazy">
             </picture>
             <figcaption>
               <p class="idx">II</p>
-              <h3>El muelle y la playa</h3>
-              <p>La noria, la madera mojada y el agua tibia. Aquí se llega a celebrar y, a veces, a desaparecer.</p>
+              <h3>Tulsa</h3>
+              <p>La Ruta 66 te lleva hasta Tulsa. Al caer la noche, Nadia te espera al otro lado del río Arkansas.</p>
             </figcaption>
           </figure>
         </article>
         <article class="place reveal">
           <figure>
             <picture>
-              <source srcset="assets/hero.webp" type="image/webp">
-              <img class="crop crop-centro" src="assets/hero.jpg" alt="Patrullas y un helicóptero sobre el centro, de noche." width="1665" height="944" loading="lazy">
+              <source srcset="assets/oklahoma.svg" type="image/svg+xml">
+              <img class="crop crop-centro" src="assets/oklahoma.svg" alt="Patrullas y un helicóptero sobre el centro, de noche." width="1665" height="944" loading="lazy">
             </picture>
             <figcaption>
               <p class="idx">III</p>
-              <h3>El centro de noche</h3>
-              <p>Sirenas, puentes y un foco que no pregunta nombres. El centro no duerme: vigila.</p>
+              <h3>Norman</h3>
+              <p>Al sur de la capital, Adrián vuelve a las calles de Norman para saldar una deuda que lleva años evitando.</p>
             </figcaption>
           </figure>
         </article>
@@ -499,14 +496,14 @@
       <article class="edition-card reveal">
         <div class="edition-visual">
           <picture>
-            <source srcset="assets/hero.webp" type="image/webp">
-            <img class="crop crop-muelle" src="assets/hero.jpg" alt="La lancha y el muelle, un atardecer para la radio." width="1665" height="944" loading="lazy">
+            <source srcset="assets/oklahoma.svg" type="image/svg+xml">
+            <img class="crop crop-muelle" src="assets/oklahoma.svg" alt="La lancha y el muelle, un atardecer para la radio." width="1665" height="944" loading="lazy">
           </picture>
         </div>
         <div class="edition-copy">
           <p class="feat-label" data-i18n="navMusic">Música</p>
           <h2 class="feat-title" data-i18n="musicTitle">Radio, banda sonora y música</h2>
-          <p class="feat-line">Emisoras inventadas para esta página de fan, con el volumen del muelle.</p>
+          <p class="feat-line">Emisoras inventadas para esta página de fan, para recorrer Oklahoma.</p>
           <button type="button" class="pill-peach" data-open-dialog="radio-dialog" data-i18n="exploreMore">Explorar más →</button>
         </div>
       </article>
@@ -516,8 +513,8 @@
       <article class="edition-card invert-card reveal">
         <div class="edition-visual">
           <picture>
-            <source srcset="assets/hero.webp" type="image/webp">
-            <img class="crop crop-glance" src="assets/hero.jpg" alt="Una toma amplia del cartel, como una captura de pantalla." width="1665" height="944" loading="lazy">
+            <source srcset="assets/oklahoma.svg" type="image/svg+xml">
+            <img class="crop crop-glance" src="assets/oklahoma.svg" alt="Una toma amplia del cartel, como una captura de pantalla." width="1665" height="944" loading="lazy">
           </picture>
         </div>
         <div class="edition-copy">
@@ -533,8 +530,8 @@
       <article class="edition-card reveal">
         <div class="edition-visual">
           <picture>
-            <source srcset="assets/hero.webp" type="image/webp">
-            <img class="crop crop-t1" src="assets/hero.jpg" alt="El helicóptero sobre la ciudad, como arte de pared." width="1665" height="944" loading="lazy">
+            <source srcset="assets/oklahoma.svg" type="image/svg+xml">
+            <img class="crop crop-t1" src="assets/oklahoma.svg" alt="El helicóptero sobre la ciudad, como arte de pared." width="1665" height="944" loading="lazy">
           </picture>
         </div>
         <div class="edition-copy">
@@ -550,15 +547,15 @@
       <article class="edition-card invert-card reveal">
         <div class="edition-visual">
           <picture>
-            <source srcset="assets/hero.webp" type="image/webp">
-            <img class="crop crop-vinewood" src="assets/hero.jpg" alt="El letrero de Vinewood en las colinas." width="1665" height="944" loading="lazy">
+            <source srcset="assets/oklahoma.svg" type="image/svg+xml">
+            <img class="crop crop-oklahoma" src="assets/oklahoma.svg" alt="Oklahoma City en el cartel de VII." width="1665" height="944" loading="lazy">
           </picture>
         </div>
         <div class="edition-copy">
           <p class="feat-label">Gente y lugares</p>
-          <h2 class="feat-title" data-i18n="navOnly">Solo en Vinewood</h2>
-          <p class="feat-line">Calles, muelles y nombres que solo existen en este homenaje.</p>
-          <a class="pill-lime" href="#solo-en-vinewood" data-i18n="explore">Explorar →</a>
+          <h2 class="feat-title" data-i18n="navOnly">Solo en Oklahoma</h2>
+          <p class="feat-line">De Bricktown a Tulsa por la Ruta 66.</p>
+          <a class="pill-lime" href="#solo-en-oklahoma" data-i18n="explore">Explorar →</a>
         </div>
       </article>
     </section>
@@ -611,12 +608,12 @@
                 <ellipse cx="0" cy="0" rx="118" ry="86" fill="#f3e6c0" stroke="#5b2a4a" stroke-width="6"/>
                 <ellipse cx="0" cy="0" rx="100" ry="70" fill="none" stroke="#d46a9a" stroke-width="3" stroke-dasharray="6 7"/>
                 <text text-anchor="middle" y="-8" fill="#3a1848" font-family="Bebas Neue, Arial Narrow, sans-serif" font-size="42">VII</text>
-                <text text-anchor="middle" y="28" fill="#7a2d58" font-family="Poppins, sans-serif" font-size="11" letter-spacing="2">VINEWOOD</text>
+                <text text-anchor="middle" y="28" fill="#7a2d58" font-family="Poppins, sans-serif" font-size="11" letter-spacing="2">OKLAHOMA</text>
               </g>
             </svg>
           </div>
           <p class="feat-label">Caja de colección</p>
-          <h3 class="feat-title" data-i18n="boxTitle">La colección Vinewood</h3>
+          <h3 class="feat-title" data-i18n="boxTitle">La colección Oklahoma</h3>
         </article>
       </div>
     </section>
@@ -629,27 +626,27 @@
       <div class="news-grid">
         <article class="news-card reveal" tabindex="0" data-soon role="button">
           <picture>
-            <source srcset="assets/hero.webp" type="image/webp">
-            <img class="crop crop-couple-wide" src="assets/hero.jpg" alt="Lila y Adrián en el cartel de la página." width="1665" height="944" loading="lazy">
+            <source srcset="assets/oklahoma.svg" type="image/svg+xml">
+            <img class="crop crop-couple-wide" src="assets/oklahoma.svg" alt="Lila y Adrián en el cartel de la página." width="1665" height="944" loading="lazy">
           </picture>
           <p class="news-date">23 de noviembre de 2026</p>
           <h3 data-i18n="news1">La página de fan ya muestra su primer cartel al atardecer</h3>
         </article>
         <article class="news-card reveal" tabindex="0" data-soon role="button">
           <picture>
-            <source srcset="assets/hero.webp" type="image/webp">
-            <img class="crop crop-centro" src="assets/hero.jpg" alt="El centro de noche, con patrullas y un helicóptero." width="1665" height="944" loading="lazy">
+            <source srcset="assets/oklahoma.svg" type="image/svg+xml">
+            <img class="crop crop-centro" src="assets/oklahoma.svg" alt="El centro de noche, con patrullas y un helicóptero." width="1665" height="944" loading="lazy">
           </picture>
           <p class="news-date">21 de noviembre de 2026</p>
           <h3 data-i18n="news2">Así imaginamos las noches del centro, sin sirenas de verdad</h3>
         </article>
         <article class="news-card reveal" tabindex="0" data-soon role="button">
           <picture>
-            <source srcset="assets/hero.webp" type="image/webp">
-            <img class="crop crop-muelle" src="assets/hero.jpg" alt="La lancha frente al muelle y la noria." width="1665" height="944" loading="lazy">
+            <source srcset="assets/oklahoma.svg" type="image/svg+xml">
+            <img class="crop crop-muelle" src="assets/oklahoma.svg" alt="La lancha frente al muelle y la noria." width="1665" height="944" loading="lazy">
           </picture>
           <p class="news-date">18 de noviembre de 2026</p>
-          <h3 data-i18n="news3">Un muelle de papel: lo que hay detrás de esta visión de fan</h3>
+          <h3 data-i18n="news3">De Oklahoma City a Tulsa por la Ruta 66</h3>
         </article>
       </div>
     </section>
@@ -660,6 +657,7 @@
         <p class="eyebrow" data-i18n="launch">Lanzamiento</p>
         <h2 data-i18n="soon">25 dic 2026</h2>
         <p class="lede" data-i18n="soonLede">25 de diciembre de 2026 · 11:00 p. m. · Hora de California</p>
+        <p id="launch-clock" role="timer" hidden></p>
         <p class="platforms">PS5 · Xbox Series X|S · PC</p>
         <form class="soon-form" id="aviso-form" novalidate>
           <p class="form-note" data-i18n="formNote">Este aviso es solo de esta página de fan. No está vinculado a un lanzamiento oficial.</p>
@@ -719,8 +717,6 @@
       <a href="cookies.html" data-i18n="cookies">Cookies</a>
       <a href="legal.html" data-i18n="legal">Legal</a>
     </p>
-    <p class="disclaimer" id="legal">Proyecto de fan no oficial.</p>
-    <p class="footer-legal">Los nombres y marcas son propiedad de sus respectivos dueños. Este sitio es un homenaje de fan, hecho de manera independiente y sin fines de lucro.</p>
   </footer>
 
 
@@ -735,11 +731,11 @@
   </dialog>
 
   <dialog class="site-dialog" id="radio-dialog">
-    <h2 data-i18n="radioTitle">Emisoras de Vinewood</h2>
+    <h2 data-i18n="radioTitle">Emisoras de Oklahoma</h2>
     <ul>
-      <li>Muelle 64 — salitre, bajo y atardecer.</li>
+      <li>Tulsa 66 — bajos al atardecer.</li>
       <li>Neón Central — sincopas que no apagan el centro.</li>
-      <li>Colinas FM — cuerdas suaves sobre las letras del letrero.</li>
+      <li>Norman FM — guitarras para la carretera.</li>
     </ul>
     <button type="button" class="btn-reserve" data-close-dialog data-i18n="close">Cerrar</button>
   </dialog>
@@ -747,6 +743,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="js/config.js" defer></script>
-  <script src="js/main.js?v=20261225" defer></script>
+  <script src="js/main.js?v=okc2" defer></script>
 </body>
 </html>

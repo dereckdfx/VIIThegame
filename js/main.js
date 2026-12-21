@@ -16,7 +16,7 @@
 
   const I18N = {
     es: {
-      banner: "VII · 25 dic 2026",
+      banner: "PRÓXIMAMENTE",
       close: "Cerrar",
       editionLine: "Todo el mapa, todas las historias y el atardecer completo.",
       editionTitle: "Edición especial",
@@ -39,10 +39,10 @@
       navMedia: "Media",
       navMusic: "Música",
       navNews: "Novedades",
-      navOnly: "Solo en Vinewood",
+      navOnly: "Solo en Oklahoma",
       navPlaces: "Lugares",
       navShots: "Capturas",
-      navStory: "Vinewood, USA",
+      navStory: "Oklahoma City",
       navTrailer: "Tráiler",
       navWatch: "Ver",
       neonLine: "Misiones, trajes y una radio que no apaga el centro.",
@@ -59,14 +59,14 @@
       soon: "25 dic 2026",
       soonToast: "25 dic 2026. Esta sección se publicará aquí.",
       trailerLede: "Mientras llega el tráiler, puedes reproducir este recorte animado de la portada.",
-      welcome: "Bienvenido a Vinewood",
+      welcome: "Bienvenido a Oklahoma City",
       privacy: "Aviso de privacidad",
       cookies: "Cookies",
       legal: "Legal",
       clubTitle: "Beneficios del VII Club",
       clubLine: "Una membresía de fan inventada: avisos, fondos y un rincón para quienes siguen la página.",
       clubBenefits: "Ver beneficios →",
-      radioTitle: "Emisoras de Vinewood",
+      radioTitle: "Emisoras de Oklahoma",
       formName: "Tu nombre",
       formEmail: "Tu correo",
       send: "Enviar",
@@ -76,9 +76,9 @@
       soonLede: "25 de diciembre de 2026 · 11:00 p. m. · Hora de California",
       news1: "La página de fan ya muestra su primer cartel al atardecer",
       news2: "Así imaginamos las noches del centro, sin sirenas de verdad",
-      news3: "Un muelle de papel: lo que hay detrás de esta visión de fan",
+      news3: "De Oklahoma City a Tulsa por la Ruta 66",
       merchTitle: "Ropa, coleccionables y más",
-      boxTitle: "La colección Vinewood",
+      boxTitle: "La colección Oklahoma",
       shop: "Tienda",
       featuredNews: "Noticias destacadas",
       launch: "Lanzamiento",
@@ -98,7 +98,7 @@
       skipTo: "Bajar al tráiler"
     },
     en: {
-      banner: "VII · Dec 25, 2026",
+      banner: "COMING SOON",
       close: "Close",
       editionLine: "The full map, every story, and the complete sunset.",
       editionTitle: "Special edition",
@@ -121,10 +121,10 @@
       navMedia: "Media",
       navMusic: "Music",
       navNews: "News wall",
-      navOnly: "Only in Vinewood",
+      navOnly: "Only in Oklahoma",
       navPlaces: "Places",
       navShots: "Captures",
-      navStory: "Vinewood, USA",
+      navStory: "Oklahoma City",
       navTrailer: "Trailer",
       navWatch: "Watch",
       neonLine: "Missions, outfits, and a radio that never shuts off downtown.",
@@ -141,14 +141,14 @@
       soon: "Dec 25, 2026",
       soonToast: "Dec 25, 2026. This section will be published here.",
       trailerLede: "Until there is a trailer, you can play this animated crop of the cover art.",
-      welcome: "Welcome to Vinewood",
+      welcome: "Welcome to Oklahoma City",
       privacy: "Privacy notice",
       cookies: "Cookies",
       legal: "Legal",
       clubTitle: "VII Club benefits",
       clubLine: "A fictional fan membership: updates, wallpapers, and a corner for people who follow the page.",
       clubBenefits: "See benefits →",
-      radioTitle: "Vinewood stations",
+      radioTitle: "Oklahoma stations",
       formName: "Your name",
       formEmail: "Your email",
       send: "Send",
@@ -158,9 +158,9 @@
       soonLede: "December 25, 2026 · 11:00 PM · California time",
       news1: "The fan page already shows its first sunset poster",
       news2: "How we imagine downtown nights, with no real sirens",
-      news3: "A paper pier: the story behind this fan vision",
+      news3: "From Oklahoma City to Tulsa on Route 66",
       merchTitle: "Clothes, collectibles and more",
-      boxTitle: "The Vinewood collection",
+      boxTitle: "The Oklahoma collection",
       shop: "Store",
       featuredNews: "Featured news",
       launch: "Release",
@@ -223,7 +223,7 @@
   }
 
   const launch = Date.parse("2026-12-25T23:00:00-08:00");
-  const banner = document.querySelector(".banner-text");
+  const clock = document.getElementById("launch-clock");
   let tick;
 
   function countdown() {
@@ -231,14 +231,17 @@
     const ms = launch - Date.now();
     if (ms <= 0) {
       const label = lang === "en" ? "Out now" : "Ya disponible";
-      banner.textContent = "VII · " + label;
+      if (clock) clock.hidden = true;
+      document.querySelector(".banner-text").textContent = label;
       document.querySelectorAll('[data-i18n="soon"]').forEach(el => el.textContent = label);
       return;
     }
     const seconds = Math.ceil(ms / 1000);
     const parts = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24,
       Math.floor(seconds / 60) % 60, seconds % 60];
-    banner.textContent = "VII · " + parts.map((n, i) => String(n).padStart(2, "0") + "dhms"[i]).join(" ");
+    if (!clock) return;
+    clock.hidden = false;
+    clock.textContent = parts.map((n, i) => String(n).padStart(2, "0") + "dhms"[i]).join(" ");
     tick = setTimeout(countdown, ms % 1000 || 1000);
   }
   document.addEventListener("visibilitychange", countdown);

@@ -410,7 +410,7 @@ body.is-menu .site-header {
 #proximamente,
 #vistazo,
 #edicion,
-#solo-en-vinewood,
+#solo-en-oklahoma,
 #musica,
 #capturas,
 #descargas,
@@ -569,7 +569,7 @@ body.is-menu .site-header {
 .crop-cesar { --ox: 96%; --oy: 14%; --z: 2.75; }
 .crop-nadia { --ox: 8%; --oy: 80%; --z: 2.8; }
 .crop-roman { --ox: 79%; --oy: 64%; --z: 2.6; }
-.crop-vinewood { --ox: 52%; --oy: 96%; --z: 2.45; }
+.crop-oklahoma { --ox: 52%; --oy: 96%; --z: 2.45; }
 .crop-muelle { --ox: 64%; --oy: 4%; --z: 3.15; }
 .crop-centro { --ox: 97%; --oy: 90%; --z: 2.6; }
 .crop-glance { --ox: 66%; --oy: 16%; --z: 1.55; }
@@ -1571,7 +1571,7 @@ body.is-menu .site-header {
 
 .club-mark { width: min(80%, 18rem); height: auto; }
 
-/* —— Vinewood story —— */
+/* —— oklahoma story —— */
 .story {
   position: relative;
   min-height: 200vh;
@@ -2241,3 +2241,39 @@ html.is-reduced-motion .player.is-playing .player-copy {
     transform: none;
   }
 }
+
+#launch-clock {
+  margin: 0 auto 1.5rem;
+  font: 700 clamp(1.05rem, 4vw, 1.85rem) var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--pink);
+  word-spacing: .18em;
+}
+.banner-art .grove, .banner-art .glide { transform-box: view-box; }
+.banner-art .sway { animation: palm-wind 5.8s ease-in-out infinite; }
+.banner-art .glide { animation: bird-flight 11s ease-in-out infinite; }
+.banner-art .wings { animation: bird-beat 1.8s ease-in-out infinite; }
+@keyframes palm-wind {
+  0%,100% { transform: skewX(-5deg); }
+  45% { transform: skewX(6deg); }
+  70% { transform: skewX(1deg); }
+}
+@keyframes bird-flight {
+  0%,100% { transform: translate(0,3px); }
+  50% { transform: translate(9vw,-7px); }
+}
+@keyframes bird-beat {
+  0%,100% { transform: scale(.72,.78) rotate(-4deg); }
+  50% { transform: scale(.76,.28) rotate(5deg); }
+}
+@media(max-width:760px) {
+  .banner-art .grove:nth-child(2), .banner-art .grove:nth-child(3),
+  .banner-art .grove:nth-child(4), .banner-art .grove:nth-child(5) { display:none; }
+  .banner-art .glide { animation-name: bird-mobile; }
+  .banner-art .glide > g { scale:.55; }
+}
+@keyframes bird-mobile {
+  0%,100% { transform:translate(-3vw,6px); }
+  50% { transform:translate(1vw,-7px); }
+}
+.is-reduced-motion .banner-art g { animation:none; }
