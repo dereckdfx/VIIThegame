@@ -5,4 +5,5 @@
 <rect width="362" height="195" fill="url(#night)" stroke="#120c20" stroke-width="8"/>
 <path d="M32 45H143 M219 45H330 M32 154H330" stroke="#f28dad" stroke-width="3"/>
 <path d="M181 18L187 39L209 45L187 51L181 72L175 51L153 45L175 39Z" fill="#ffc993"/>
+<rect x="24" y="83" width="314" height="60" fill="url(#night)" opacity="0"/>
 </g></svg>
