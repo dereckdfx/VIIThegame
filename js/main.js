@@ -333,11 +333,32 @@
     const started = performance.now();
     await imageReady(heroImage, 4000);
     const elapsed = performance.now() - started;
-    setTimeout(closeIntro, Math.max(0, 4000 - elapsed));
+    setTimeout(closeIntro, Math.max(0, 4800 - elapsed));
     setTimeout(closeIntro, 8000);
   }
 
   startIntro();
+
+  // Fade the header gradually with scroll distance; restore on upward scroll.
+  const header = document.querySelector(".site-header");
+  const banner = document.querySelector(".promo-banner");
+  let previousY = Math.max(0, window.scrollY), hiddenDistance = 0, headerFrame = false;
+  function updateHeader() {
+    headerFrame = false;
+    const y = Math.max(0, window.scrollY);
+    hiddenDistance = y < 8 ? 0 : Math.max(0, Math.min(360, hiddenDistance + y - previousY));
+    previousY = y;
+    const p = reduceOn() ? 0 : hiddenDistance / 360;
+    [header, banner].filter(Boolean).forEach(el => {
+      el.style.setProperty("--vii-header-opacity", String(1-p));
+      el.style.setProperty("--vii-header-shift", (-24*p)+"px");
+      el.style.pointerEvents = p >= .98 ? "none" : "";
+    });
+  }
+  window.addEventListener("scroll", () => {
+    if (!headerFrame) { headerFrame = true; requestAnimationFrame(updateHeader); }
+  }, {passive:true});
+
 
   const chrome = document.querySelectorAll("[data-chrome], .first-screen, main, .site-footer, #intro");
 
