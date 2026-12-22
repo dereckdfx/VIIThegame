@@ -1,15 +1,13 @@
 (() => {
   "use strict";
 
-  const cfg = window.VII_SUPABASE;
   const feed = document.getElementById("wall-feed");
   const form = document.getElementById("wall-form");
   const status = document.querySelector("[data-wall-status]");
   const countEl = document.querySelector("[data-count]");
   const textEl = document.getElementById("wall-texto");
-  if (!cfg || !window.supabase || !feed || !form) return;
+  if (!feed || !form) return;
 
-  const client = window.supabase.createClient(cfg.url, cfg.anonKey);
   const seen = new Set();
   let categoria = "general";
   const COOLDOWN_MS = 10000;
@@ -93,17 +91,15 @@
   });
 
   async function load() {
-    const { data, error } = await client
-      .from("vii_novedades")
-      .select("id, created_at, nombre, texto, categoria")
-      .order("created_at", { ascending: false })
-      .limit(80);
-    if (error) {
+    try {
+      const r = await fetch("/api/novedades");
+      if (!r.ok) throw new Error("api");
+      const data = await r.json();
+      (data || []).slice().reverse().forEach((row) => prepend(row, false));
+      showEmpty();
+    } catch {
       if (status) status.textContent = t("wallError");
-      return;
     }
-    (data || []).slice().reverse().forEach((row) => prepend(row, false));
-    showEmpty();
   }
 
   form.addEventListener("submit", async (e) => {
@@ -126,14 +122,17 @@
       texto,
       categoria: categoria || "general"
     };
-    const { data, error } = await client.from("vii_novedades").insert(payload).select().single();
-    if (error) {
-      const msg = (error.message || "").toLowerCase();
-      if (status) {
-        status.textContent = msg.includes("espera") || msg.includes("10")
-          ? t("wallWait")
-          : t("wallError");
-      }
+    let data = null;
+    try {
+      const r = await fetch("/api/novedades", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!r.ok) throw new Error("api");
+      data = await r.json();
+    } catch {
+      if (status) status.textContent = t("wallError");
       return;
     }
     try { localStorage.setItem(COOLDOWN_KEY, String(Date.now())); } catch {}
@@ -144,14 +143,7 @@
     if (window.viiToast) window.viiToast(t("wallOk"));
   });
 
-  client
-    .channel("vii-novedades-wall")
-    .on(
-      "postgres_changes",
-      { event: "INSERT", schema: "public", table: "vii_novedades" },
-      (payload) => prepend(payload.new, true)
-    )
-    .subscribe();
+  setInterval(load, 15000);
 
   load();
 })();
