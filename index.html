@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=menu-vii19">
+  <link rel="stylesheet" href="css/styles.css?v=menu-vii20">
 <style>
 .mobile-platform-logo{display:inline-block;width:25px;height:25px;object-fit:contain;filter:brightness(0) invert(1);vertical-align:middle}
 .first-screen .landing-platforms .platform-ps svg,.first-screen .landing-platforms .platform-xbox svg{display:none}
@@ -768,6 +768,16 @@
     </div>
     <button type="button" class="buy-now" data-buy-now>Reservar ahora</button>
   </aside>
+  <div class="buy-platforms" data-buy-platforms hidden>
+    <button type="button" class="buy-platform" data-buy-code-open><span class="buy-star" aria-hidden="true">★</span> Store <span class="buy-sep">|</span> Code <span class="buy-arrow" aria-hidden="true">↗</span></button>
+    <div class="buy-code" data-buy-code hidden>
+      <label for="buy-code-input">Tu código de 12 caracteres</label>
+      <input id="buy-code-input" type="text" maxlength="12" minlength="12" autocomplete="off" placeholder="XXXX-XXXX-XXXX">
+      <button type="button" data-buy-code-send>Canjear código</button>
+      <p data-buy-code-msg></p>
+    </div>
+    <button type="button" class="buy-platforms-close" data-buy-platforms-close aria-label="Cerrar">×</button>
+  </div>
   <figure class="buy-cover">
     <figcaption data-buy-cover-label>D E L U X E &nbsp; E D I T I O N</figcaption>
     <img src="assets/oklahoma-mobile.webp" alt="Portada de VII">
@@ -788,7 +798,11 @@ m.querySelectorAll('.buy-edition').forEach(function(b){b.addEventListener('click
  m.querySelectorAll('.buy-edition').forEach(function(x){x.classList.toggle('is-active',x===b)});
  m.querySelector('[data-buy-desc]').textContent=b.dataset.desc;m.dataset.theme=b.dataset.theme;
  m.querySelector('[data-buy-cover-label]').textContent=b.dataset.edition.toUpperCase().split('').join(' ')})});
-m.querySelector('[data-buy-now]').addEventListener('click',function(){this.textContent='Reserva registrada 🖤';setTimeout(close,900)});
+var platforms=m.querySelector('[data-buy-platforms]');
+m.querySelector('[data-buy-now]').addEventListener('click',function(){platforms.hidden=false;requestAnimationFrame(function(){platforms.classList.add('is-open')})});
+m.querySelector('[data-buy-platforms-close]').addEventListener('click',function(){platforms.classList.remove('is-open');setTimeout(function(){platforms.hidden=true},350)});
+m.querySelector('[data-buy-code-open]').addEventListener('click',function(){var c=m.querySelector('[data-buy-code]');c.hidden=false;c.querySelector('input').focus()});
+m.querySelector('[data-buy-code-send]').addEventListener('click',function(){var v=m.querySelector('#buy-code-input').value.replace(/[^A-Za-z0-9]/g,'');m.querySelector('[data-buy-code-msg]').textContent=v.length===12?'Código recibido. Lo configuramos ahorita.':'El código debe tener 12 caracteres.'});
 })();
 </script>
 <div class="cursor-glow" aria-hidden="true"></div>
