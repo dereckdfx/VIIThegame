@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VII | ★ Store</title>
+<link rel="icon" href="assets/favicon.svg">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#17132b;color:#fff}
+.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:3rem;background:#000;padding:1rem 3rem}
+.logo{display:flex;align-items:center;gap:.8rem;font-size:1.7rem;font-weight:800;color:#fff;text-decoration:none}
+.logo .star{font-size:2rem}
+.logo .sep{width:1px;height:2rem;background:#555}
+nav{display:flex;gap:2.6rem;margin:0 auto}
+nav a{color:#ddd;text-decoration:none;font-weight:700;font-size:.85rem;letter-spacing:.04em}
+nav a:hover{color:#fff}
+.search{display:flex;align-items:center;gap:.6rem;background:#1c1c22;border:1px solid #444;border-radius:999px;padding:.7rem 1.2rem;color:#999;min-width:15rem}
+.icons{display:flex;gap:1.4rem;font-size:1.2rem}
+.hero{position:relative;overflow:hidden;background:linear-gradient(100deg,#241b45 0%,#4a3670 55%,#6d5470 100%);padding:5rem 8vw 4rem;display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;background:url("assets/oklahoma-mobile.webp") right center/cover;opacity:.16;filter:saturate(.6)}
+.hero>*{position:relative}
+.hero h1{font-size:clamp(2.4rem,4.5vw,3.6rem);letter-spacing:-.02em;margin-bottom:2.4rem}
+.hero h2{font-size:1.25rem;margin-bottom:1rem}
+.platforms{display:flex;gap:.7rem;margin-bottom:2rem}
+.platforms button{display:flex;align-items:center;gap:.6rem;border:1px solid #8a7bb5;background:transparent;color:#fff;border-radius:.6rem;padding:.75rem 1.4rem;font:inherit;font-weight:700;cursor:pointer;transition:background .3s,color .3s}
+.platforms button img{height:20px;width:auto;filter:invert(1)}
+.platforms button.is-active{background:#fff;color:#17172a}
+.platforms button.is-active img{filter:none}
+.buy{background:#ffd9a8;color:#17172a;border:0;border-radius:999px;padding:1.2rem 2.6rem;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}
+.buy:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(255,217,168,.35)}
+.cover{justify-self:center;width:min(26rem,100%);box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.cover img{display:block;width:100%}
+.tabs{margin:2.6rem 8vw 0;background:#241d42;border-radius:999px;padding:1.1rem 2rem;display:flex;gap:2.6rem;flex-wrap:wrap}
+.tabs a{color:#e8e2ff;text-decoration:none;font-weight:700}
+.tabs a:hover{color:#ffd9a8}
+.details{margin:3rem 8vw 5rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;line-height:1.65;color:#e8e2ff}
+.esrb{display:flex;gap:1.2rem;background:#241d42;border-radius:1rem;padding:1.6rem;align-items:flex-start}
+.esrb img{width:64px}
+@media(max-width:900px){nav{display:none}.hero{grid-template-columns:1fr}.details{grid-template-columns:1fr}.topbar{padding:1rem 1.2rem;gap:1rem}.search{min-width:0}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="index.html"><span class="star">★</span><span class="sep"></span>Store</a>
+  <nav>
+    <a href="#">JUEGOS ▾</a><a href="#">COMPLEMENTOS ▾</a><a href="#">VII+</a><a href="#">MERCANCÍA ▾</a><a href="#">DESTACADOS ▾</a>
+  </nav>
+  <div class="search">⌕ <span>Buscar</span></div>
+  <div class="icons"><span>♟</span><span>👜</span></div>
+</header>
+<section class="hero">
+  <div>
+    <h1>VII</h1>
+    <h2>Selecciona tu plataforma</h2>
+    <div class="platforms">
+      <button type="button" class="is-active"><img src="assets/playstation.webp" alt="">PS5</button>
+      <button type="button"><img src="assets/xbox.webp" alt="">XBOX SERIES X|S</button>
+    </div>
+    <button type="button" class="buy">Comprar ahora</button>
+  </div>
+  <figure class="cover"><img src="assets/oklahoma-mobile.webp" alt="Portada de VII"></figure>
+</section>
+<div class="tabs">
+  <a href="#">Detalles del juego</a><a href="#">Videos</a><a href="#">Capturas</a><a href="#">Comparar ediciones</a><a href="#">Preguntas frecuentes</a>
+</div>
+<section class="details">
+  <p>Una nueva etapa comenzó en Oklahoma. Sangre, decisiones y una ciudad que no perdona: sobrevive, elige bien a quién traicionar y sal con vida de Oklahoma City.</p>
+  <div class="esrb">
+    <img src="assets/esrb-m.svg" alt="ESRB Mature 17+">
+    <p>Sangre, violencia intensa, contenido sexual insinuado, lenguaje fuerte, uso de drogas, alcohol y tabaco, apuestas simuladas.</p>
+  </div>
+</section>
+<script>
+document.querySelectorAll('.platforms button').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.platforms button').forEach(function(x){x.classList.toggle('is-active',x===b)})})});
+</script>
+</body>
+</html>
