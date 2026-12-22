@@ -16,7 +16,7 @@
 
   const I18N = {
     es: {
-      banner: "PRÓXIMAMENTE",
+      banner: "VII - PRÓXIMAMENTE",
       close: "Cerrar",
       editionLine: "Todo el mapa, todas las historias y el atardecer completo.",
       editionTitle: "Edición especial",
@@ -98,7 +98,7 @@
       skipTo: "Bajar al tráiler"
     },
     en: {
-      banner: "COMING SOON",
+      banner: "VII - COMING SOON",
       close: "Close",
       editionLine: "The full map, every story, and the complete sunset.",
       editionTitle: "Special edition",
@@ -277,8 +277,13 @@
     if (motionPref == null) applyMotionClass();
   });
 
+  function showHeaderAfterIntro() {
+    setTimeout(() => body.classList.add("header-in"), 1500);
+  }
+
   function closeIntro() {
     if (!intro || intro.classList.contains("is-out")) return;
+    showHeaderAfterIntro();
     intro.classList.add("is-out");
     body.classList.remove("is-intro");
     intro.setAttribute("aria-hidden", "true");
@@ -317,6 +322,7 @@
   async function startIntro() {
     if (!intro) {
       body.classList.remove("is-intro");
+      showHeaderAfterIntro();
       return;
     }
     setupStarStroke();
@@ -324,6 +330,7 @@
     if (introMode === "0" || introMode === "skip") {
       intro.classList.add("is-out", "is-gone");
       body.classList.remove("is-intro");
+      showHeaderAfterIntro();
       return;
     }
     if (reduceOn()) {
@@ -349,23 +356,13 @@
     hiddenDistance = y < 8 ? 0 : Math.max(0, Math.min(360, hiddenDistance + y - previousY));
     previousY = y;
     const p = reduceOn() ? 0 : hiddenDistance / 360;
-    
+    if (header) header.style.setProperty('--vii-nav-offset', Math.max(0, (banner?.getBoundingClientRect().height || 0) - y) + 'px');
     [banner].filter(Boolean).forEach(el => {
       el.style.setProperty("--vii-header-opacity", String(1-p));
       el.style.setProperty("--vii-header-shift", (-24*p)+"px");
       el.style.pointerEvents = p >= .98 ? "none" : "";
-      el.style.visibility = p >= .999 ? "hidden" : "";
     });
   }
-  function keepNavBelowBanner() {
-    if (header && banner) {
-      const bottom = getComputedStyle(banner).visibility === "hidden" && !body.classList.contains("is-intro") ? 0 : Math.max(0, banner.getBoundingClientRect().bottom);
-      header.style.top = Math.ceil(bottom) + "px";
-      header.style.transitionProperty = "none";
-    }
-    requestAnimationFrame(keepNavBelowBanner);
-  }
-  keepNavBelowBanner();
   window.addEventListener("scroll", () => {
     if (!headerFrame) { headerFrame = true; requestAnimationFrame(updateHeader); }
   }, {passive:true});
