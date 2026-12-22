@@ -41,13 +41,18 @@
 }
 </style>
 <style>
-.intro{display:grid!important;place-items:center}.intro>.intro-inner:first-child{position:absolute;inset:0;display:grid;place-items:center}.intro-star{margin:auto;width:min(14vw,3.8rem)!important;height:auto}
+.intro{display:grid!important;place-items:center}.intro>.intro-inner:first-child{position:absolute;inset:0;display:grid;place-items:center}.intro-star{margin:auto;width:min(34vmin,300px)!important;height:auto}
 .poster-frame{position:relative}.poster-pieces{position:absolute;inset:0;overflow:hidden}
 @media (max-width:768px){.poster-pieces{display:none}}
 .intro-star{position:absolute;inset:0;margin:auto;width:min(34vmin,300px);height:min(34vmin,300px);z-index:2;animation:intro-star-out .6s ease 1.5s forwards}
 @keyframes intro-star-out{to{opacity:0;transform:scale(1.15)}}
 .intro-piece{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;opacity:0;animation:intro-piece-in .25s ease forwards}
 @keyframes intro-piece-in{to{opacity:1}}
+</style>
+<style>
+.first-screen .poster-frame > picture > img{filter:none!important;mix-blend-mode:normal!important;opacity:1}
+body:not(.is-intro) .first-screen .poster-pieces{display:none!important}
+.intro .intro-star{width:min(34vmin,300px)!important;height:min(34vmin,300px)!important}
 </style>
 </head>
 <body class="is-intro">
@@ -110,8 +115,8 @@
         <div class="poster-frame">
           <picture>
             <source media="(max-width: 768px)" srcset="assets/oklahoma-mobile.webp" type="image/webp">
-            <source srcset="assets/poster-completo.webp" type="image/webp">
-            <img src="assets/poster-completo.webp" alt="Collage al atardecer: un helicóptero sobre la ciudad, una pareja, un yate junto al muelle, un letrero de Oklahoma y un siete romano en el centro." width="1665" height="944" fetchpriority="high" decoding="async" data-hero-image>
+            <source srcset="assets/oklahoma.svg?v=nopanel3" type="image/svg+xml">
+            <img src="assets/oklahoma.svg?v=nopanel3" alt="Collage al atardecer: un helicóptero sobre la ciudad, una pareja, un yate junto al muelle, un letrero de Oklahoma y un siete romano en el centro." width="1665" height="944" fetchpriority="high" decoding="async" data-hero-image>
           </picture>
           <div class="poster-pieces">
       <img class="intro-piece" src="assets/intro/01_helicoptero.webp" alt="" style="animation-delay:3.10s">
