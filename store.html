@@ -107,6 +107,12 @@ body{background:#120d1f}
 @media(max-width:900px){.game-title{padding-left:1.2rem}}
 @media(max-width:900px){.tabs{display:none}}
 .tabs{flex-wrap:nowrap;overflow:hidden}.tabs a{white-space:nowrap}
+.video-grid,.shot-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:1rem;padding-bottom:.5rem;scrollbar-width:none}
+.video-grid>*{flex:0 0 88%;scroll-snap-align:start}
+.shot-grid{display:grid;grid-template-rows:1fr 1fr;grid-auto-flow:column;grid-auto-columns:46%}
+.shot-grid figure{margin:0;scroll-snap-align:start}
+.dots{display:flex;gap:.7rem;justify-content:center;background:rgba(255,255,255,.08);width:fit-content;margin:1.2rem auto;padding:.7rem 1.1rem;border-radius:999px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#888}.dots i:first-child{background:#fff}
 </style>
 </head>
 <body>
@@ -162,7 +168,7 @@ body{background:#120d1f}
     <div class="video-card"><img src="assets/oklahoma-mobile.webp" alt="Video de VII"><div class="play"><span>▶</span></div></div>
     <div class="video-card"><img src="assets/hero.jpg" alt="Video de VII"><div class="play"><span>▶</span></div></div>
   </div>
-</section>
+<div class="dots"><i></i><i></i><i></i></div></section>
 <section class="section" id="capturas">
   <div class="section-head"><h2>Capturas</h2><a class="viewall" href="#capturas">Ver todo →</a></div>
   <div class="shot-grid">    <figure><img src="assets/capturas/captura-1.webp" alt="Captura de VII 1"></figure>
@@ -173,7 +179,7 @@ body{background:#120d1f}
     <figure><img src="assets/capturas/captura-6.webp" alt="Captura de VII 6"></figure>
     <figure><img src="assets/capturas/captura-7.webp" alt="Captura de VII 7"></figure>
   </div>
-</section>
+<div class="dots"><i></i><i></i></div></section>
 <section class="section" id="ediciones">
   <h2 style="margin-bottom:1.6rem">Comparar ediciones</h2>
   <div class="editions">
