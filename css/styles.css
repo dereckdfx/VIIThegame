@@ -2646,3 +2646,8 @@ body.buy-open{overflow:hidden!important}
 [data-buy-pane].pane-in>*:nth-child(4){animation-delay:.18s}
 [data-buy-pane].pane-in>*:nth-child(5){animation-delay:.24s}
 @keyframes pane-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* Botón centrado en el panel */
+.buy-now,.buy-now.is-x{left:5.2rem}
+.buy-platforms{left:5.2rem}
+@media(max-width:900px){.buy-now,.buy-now.is-x,.buy-platforms{left:50%;transform:translateX(-50%)}.buy-platforms{transform:translate(-50%,120%)}.buy-platforms.is-open{transform:translate(-50%,0)}}
