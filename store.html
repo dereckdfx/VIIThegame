@@ -227,7 +227,7 @@ body{background:#120d1f}
     <h2>Reserva tu acceso</h2>
     <p>Ingresa tu código de 12 caracteres. Si no lo reservas, tu código caduca en 1 día.</p>
     <input id="code-input" type="text" maxlength="14" autocomplete="off" placeholder="XXXX-XXXX-XXXX">
-    <input id="code-email" type="email" autocomplete="email" placeholder="Tu correo (opcional)">
+    <input id="code-email" type="email" autocomplete="email" placeholder="Tu correo (obligatorio)" required>
     <button type="button" class="buy" data-code-send>Reservar con mi código</button>
     <p class="code-msg" data-code-msg></p>
   </div>
@@ -251,19 +251,24 @@ addEventListener('scroll',function(){var cur='detalles';['detalles','videos','ca
 tabLinks.forEach(function(a){var on=a.getAttribute('href')==='#'+cur;a.classList.toggle('is-active',on);
 if(on){var pill=document.getElementById('tab-pill');pill.style.width=a.offsetWidth+'px';pill.style.transform='translateX('+(a.offsetLeft-19)+'px)'}})},{passive:true});
 var codeModal=document.getElementById('code-modal');
-document.querySelectorAll('.buy').forEach(function(b){if(!b.hasAttribute('data-code-send'))b.addEventListener('click',function(){codeModal.hidden=false;document.getElementById('code-input').focus()})});
+var edicionElegida='',plataformaElegida='PS5';
+document.querySelectorAll('.platforms button').forEach(function(b){b.addEventListener('click',function(){plataformaElegida=b.textContent.trim()})});
+document.querySelector('.hero .buy').addEventListener('click',function(){document.getElementById('ediciones').scrollIntoView({behavior:'smooth'})});
+document.querySelectorAll('.edition .buy').forEach(function(b){b.addEventListener('click',function(){edicionElegida=b.closest('.edition').querySelector('h3').textContent;codeModal.hidden=false;document.getElementById('code-input').focus()})});
 codeModal.querySelector('[data-code-close]').addEventListener('click',function(){codeModal.hidden=true});
 codeModal.addEventListener('click',function(e){if(e.target===codeModal)codeModal.hidden=true});
 codeModal.querySelector('[data-code-send]').addEventListener('click',async function(){
  var msg=codeModal.querySelector('[data-code-msg]');
  var codigo=document.getElementById('code-input').value.replace(/[^A-Za-z0-9]/g,'').toUpperCase();
  if(codigo.length!==12){msg.textContent='El código debe tener 12 caracteres.';return}
+ var correo=document.getElementById('code-email').value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)){msg.textContent='El correo es obligatorio para enviarte la confirmación.';return}
  msg.textContent='Reservando…';
  try{
-  var r=await fetch('/api/reservar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codigo:codigo,email:document.getElementById('code-email').value||null})});
+  var r=await fetch('/api/reservar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codigo:codigo,email:document.getElementById('code-email').value,plataforma:plataformaElegida,edicion:edicionElegida})});
   if(!r.ok)throw new Error('api');
   var res=(await r.json()).resultado;
-  if(res&&res.indexOf('ok:')===0){var partes=res.split(':');msg.textContent='🖤 Acceso reservado para '+partes[1]+' · '+partes[2]+'.'}
+  if(res&&res.indexOf('ok:')===0){var partes=res.split(':');msg.textContent='🖤 Acceso reservado para '+partes[1]+' · '+partes[2]+' · '+plataformaElegida+'. Confirmación a '+correo+'.'}
   else if(res==='expirado')msg.textContent='Tu código caducó: pasó 1 día sin reservarlo.';
   else if(res==='ya_reservado')msg.textContent='Ese código ya fue reservado.';
   else msg.textContent='Ese código no existe. Revisa que esté bien escrito.';
