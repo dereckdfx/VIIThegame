@@ -340,7 +340,7 @@
     const started = performance.now();
     await imageReady(heroImage, 4000);
     const elapsed = performance.now() - started;
-    setTimeout(closeIntro, Math.max(0, 5600 - elapsed));
+    setTimeout(closeIntro, Math.max(0, 7200 - elapsed));
     setTimeout(closeIntro, 8000);
   }
 
