@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=menu-vii18">
+  <link rel="stylesheet" href="css/styles.css?v=menu-vii19">
 <style>
 .mobile-platform-logo{display:inline-block;width:25px;height:25px;object-fit:contain;filter:brightness(0) invert(1);vertical-align:middle}
 .first-screen .landing-platforms .platform-ps svg,.first-screen .landing-platforms .platform-xbox svg{display:none}
@@ -754,9 +754,9 @@
     <div data-buy-pane="ediciones">
       <h2>Elige tu edición</h2>
       <div class="buy-editions">
-        <button type="button" class="buy-edition is-active" data-edition="Deluxe Edition" data-desc="La edición definitiva de VII en Oklahoma: el juego completo con contenido exclusivo entrelazado en toda la historia."><strong>Deluxe<br>Edition</strong><small>Digital</small></button>
-        <button type="button" class="buy-edition" data-edition="Standard Edition" data-desc="VII completo para PS5, Xbox Series X|S y PC. Bienvenido a Oklahoma City."><strong>Standard<br>Edition</strong><small>Digital o código</small></button>
-        <button type="button" class="buy-edition" data-edition="67 Edition" data-desc="Edición especial 67 de VII, con contenido exclusivo de Oklahoma para coleccionistas."><strong>67<br>Edition</strong><small>Digital</small></button>
+        <button type="button" class="buy-edition is-active" data-theme="deluxe" data-edition="Deluxe Edition" data-desc="La edición definitiva de VII en Oklahoma: el juego completo con contenido exclusivo entrelazado en toda la historia."><strong>Deluxe<br>Edition</strong><small>Digital</small></button>
+        <button type="button" class="buy-edition" data-theme="standard" data-edition="Standard Edition" data-desc="VII completo para PS5, Xbox Series X|S y PC. Bienvenido a Oklahoma City."><strong>Standard<br>Edition</strong><small>Digital o código</small></button>
+        <button type="button" class="buy-edition" data-theme="s67" data-edition="67 Edition" data-desc="Edición especial 67 de VII, con contenido exclusivo de Oklahoma para coleccionistas."><strong>67<br>Edition</strong><small>Digital</small></button>
       </div>
       <p class="buy-desc" data-buy-desc>La edición definitiva de VII en Oklahoma: el juego completo con contenido exclusivo entrelazado en toda la historia.</p>
       <h3>Esta edición incluye</h3>
@@ -786,7 +786,7 @@ m.querySelectorAll('[data-buy-tab]').forEach(function(b){b.addEventListener('cli
  m.querySelectorAll('[data-buy-pane]').forEach(function(p){p.hidden=p.dataset.buyPane!==b.dataset.buyTab})})});
 m.querySelectorAll('.buy-edition').forEach(function(b){b.addEventListener('click',function(){
  m.querySelectorAll('.buy-edition').forEach(function(x){x.classList.toggle('is-active',x===b)});
- m.querySelector('[data-buy-desc]').textContent=b.dataset.desc;
+ m.querySelector('[data-buy-desc]').textContent=b.dataset.desc;m.dataset.theme=b.dataset.theme;
  m.querySelector('[data-buy-cover-label]').textContent=b.dataset.edition.toUpperCase().split('').join(' ')})});
 m.querySelector('[data-buy-now]').addEventListener('click',function(){this.textContent='Reserva registrada 🖤';setTimeout(close,900)});
 })();

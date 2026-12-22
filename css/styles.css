@@ -2546,3 +2546,14 @@ body.buy-open{overflow:hidden!important}
 .buy-panel{transform:translateY(105%);transition:transform .55s cubic-bezier(.22,1,.36,1)}
 .buy-cover{transform:translateY(105%);transition:transform .55s cubic-bezier(.22,1,.36,1) .06s}
 .buy-modal.is-open .buy-panel,.buy-modal.is-open .buy-cover{transform:none}
+
+/* Cambio de color suave según edición */
+.buy-panel,.buy-tabs,.buy-tabs button,.buy-now,.buy-edition{transition:background-color .65s ease,color .65s ease,border-color .65s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+.buy-modal[data-theme="standard"] .buy-panel{background:#4c4c78}
+.buy-modal[data-theme="standard"] .buy-tabs{background:#5d5d8f}
+.buy-modal[data-theme="standard"] .buy-tabs button.is-active{background:#b9bcff}
+.buy-modal[data-theme="standard"] .buy-now{background:#f7b8c9}
+.buy-modal[data-theme="s67"] .buy-panel{background:#2f5d5a}
+.buy-modal[data-theme="s67"] .buy-tabs{background:#3d726d}
+.buy-modal[data-theme="s67"] .buy-tabs button.is-active{background:#b8f0d8}
+.buy-modal[data-theme="s67"] .buy-now{background:#ffe29a}
