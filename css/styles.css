@@ -2513,3 +2513,31 @@ body.banner-hidden .menu{top:0!important}
 /* Menú: degradado suave oscuro tipo captura, VII bien visible */
 .menu-art{background:radial-gradient(75% 65% at 58% 42%,#6d5470 0%,#463d5c 38%,#232338 72%,#17172a 100%)}
 .menu-vii{width:min(52%,22rem);opacity:1}
+
+/* Modal Reservar estilo captura */
+body.buy-open{overflow:hidden!important}
+.buy-modal{position:fixed;inset:0;z-index:120;background:radial-gradient(80% 80% at 65% 45%,#2a2438,#14141f 75%);display:flex;align-items:stretch;gap:2rem;padding:1.2rem;opacity:0;transition:opacity .35s ease}
+.buy-modal[hidden]{display:none}
+.buy-modal.is-open{opacity:1}
+.buy-close{position:absolute;top:1.4rem;right:1.6rem;width:3.4rem;height:3.4rem;border-radius:50%;border:0;background:#3a2f47;color:#f3c6e4;font-size:1.7rem;cursor:pointer;z-index:2}
+.buy-panel{flex:0 0 min(34rem,42vw);background:#6d4a68;border-radius:1rem;padding:2.2rem;overflow:auto;color:#fff;display:flex;flex-direction:column;transform:translateX(-24px);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.buy-modal.is-open .buy-panel{transform:none}
+.buy-head{display:flex;align-items:center;gap:.8rem;font-weight:700;font-size:1.15rem;margin:0 0 2rem}
+.buy-head img{height:30px;width:auto}
+.buy-tabs{display:grid;grid-template-columns:1fr 1fr;background:#7d5a78;border-radius:999px;padding:0;margin-bottom:3rem}
+.buy-tabs button{border:0;background:transparent;color:#fff;font:inherit;font-weight:700;padding:1rem;border-radius:999px;cursor:pointer}
+.buy-tabs button.is-active{background:#f7c9d8;color:#241a2e}
+.buy-panel h2{font-size:1.35rem;margin:0 0 1.2rem}
+.buy-panel h3{font-size:1rem;margin:2rem 0 1rem}
+.buy-editions{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.buy-edition{text-align:left;border:1px solid #c9a3c4;background:transparent;color:#fff;border-radius:.8rem;padding:1rem;cursor:pointer;font:inherit}
+.buy-edition strong{display:block;font-size:1.05rem;line-height:1.25;margin-bottom:.5rem}
+.buy-edition small{opacity:.85}
+.buy-edition.is-active{background:#fff8f5;color:#2b1d33;border-color:#fff8f5}
+.buy-desc{line-height:1.55;color:#f3e6f2}
+.buy-includes{background:#fff8f5;color:#2b1d33;border-radius:.9rem;padding:1.3rem;line-height:1.55}
+.buy-now{margin-top:auto;border:0;background:#ffd9a8;color:#241a2e;font:inherit;font-weight:800;padding:1.15rem;border-radius:999px;cursor:pointer}
+.buy-cover{flex:1;display:grid;place-content:center;justify-items:center;margin:0}
+.buy-cover figcaption{letter-spacing:.35em;color:#d8c9f5;font-weight:700;margin-bottom:.8rem;text-align:center}
+.buy-cover img{max-height:78dvh;width:auto;max-width:100%;border-radius:.4rem;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+@media(max-width:900px){.buy-modal{flex-direction:column;overflow:auto}.buy-panel{flex:none;width:auto}.buy-cover img{max-height:55dvh}}

@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=menu-vii15">
+  <link rel="stylesheet" href="css/styles.css?v=menu-vii16">
 <style>
 .mobile-platform-logo{display:inline-block;width:25px;height:25px;object-fit:contain;filter:brightness(0) invert(1);vertical-align:middle}
 .first-screen .landing-platforms .platform-ps svg,.first-screen .landing-platforms .platform-xbox svg{display:none}
@@ -743,6 +743,54 @@
 
   <script src="js/config.js" defer></script>
   <script src="js/main.js?v=header-intro3" defer></script>
+<div class="buy-modal" id="buy-modal" hidden role="dialog" aria-modal="true" aria-label="Reservar VII">
+  <button type="button" class="buy-close" data-buy-close aria-label="Cerrar">×</button>
+  <aside class="buy-panel">
+    <p class="buy-head"><img src="assets/vii-menu.webp?v=blanco1" alt="VII"><span>|</span> Reservar</p>
+    <div class="buy-tabs" role="tablist">
+      <button type="button" class="is-active" data-buy-tab="ediciones">Ediciones</button>
+      <button type="button" data-buy-tab="complementos">Complementos</button>
+    </div>
+    <div data-buy-pane="ediciones">
+      <h2>Elige tu edición</h2>
+      <div class="buy-editions">
+        <button type="button" class="buy-edition is-active" data-edition="Deluxe Edition" data-desc="La edición definitiva de VII en Oklahoma: el juego completo con contenido exclusivo entrelazado en toda la historia."><strong>Deluxe<br>Edition</strong><small>Digital</small></button>
+        <button type="button" class="buy-edition" data-edition="Standard Edition" data-desc="VII completo para PS5, Xbox Series X|S y PC. Bienvenido a Oklahoma City."><strong>Standard<br>Edition</strong><small>Digital o código</small></button>
+        <button type="button" class="buy-edition" data-edition="67 Edition" data-desc="Edición especial 67 de VII, con contenido exclusivo de Oklahoma para coleccionistas."><strong>67<br>Edition</strong><small>Digital</small></button>
+      </div>
+      <p class="buy-desc" data-buy-desc>La edición definitiva de VII en Oklahoma: el juego completo con contenido exclusivo entrelazado en toda la historia.</p>
+      <h3>Esta edición incluye</h3>
+      <div class="buy-includes"><strong>VII</strong><p>Una nueva etapa comenzó en Oklahoma. Sangre, decisiones y una ciudad que no perdona: sobrevive y sal con vida.</p></div>
+    </div>
+    <div data-buy-pane="complementos" hidden>
+      <h2>Complementos</h2>
+      <p class="buy-desc">Próximamente. Los complementos de VII se anunciarán antes del lanzamiento.</p>
+    </div>
+    <button type="button" class="buy-now" data-buy-now>Reservar ahora</button>
+  </aside>
+  <figure class="buy-cover">
+    <figcaption data-buy-cover-label>D E L U X E &nbsp; E D I T I O N</figcaption>
+    <img src="assets/oklahoma-mobile.webp" alt="Portada de VII">
+  </figure>
+</div>
+<script>
+(function(){var m=document.getElementById('buy-modal');if(!m)return;
+function open(e){e.preventDefault();m.hidden=false;requestAnimationFrame(function(){m.classList.add('is-open')});document.body.classList.add('buy-open')}
+function close(){m.classList.remove('is-open');document.body.classList.remove('buy-open');setTimeout(function(){m.hidden=true},350)}
+document.querySelectorAll('a.btn-reserve[href="#proximamente"]').forEach(function(a){a.addEventListener('click',open)});
+m.querySelector('[data-buy-close]').addEventListener('click',close);
+m.addEventListener('click',function(e){if(e.target===m)close()});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
+m.querySelectorAll('[data-buy-tab]').forEach(function(b){b.addEventListener('click',function(){
+ m.querySelectorAll('[data-buy-tab]').forEach(function(x){x.classList.toggle('is-active',x===b)});
+ m.querySelectorAll('[data-buy-pane]').forEach(function(p){p.hidden=p.dataset.buyPane!==b.dataset.buyTab})})});
+m.querySelectorAll('.buy-edition').forEach(function(b){b.addEventListener('click',function(){
+ m.querySelectorAll('.buy-edition').forEach(function(x){x.classList.toggle('is-active',x===b)});
+ m.querySelector('[data-buy-desc]').textContent=b.dataset.desc;
+ m.querySelector('[data-buy-cover-label]').textContent=b.dataset.edition.toUpperCase().split('').join(' ')})});
+m.querySelector('[data-buy-now]').addEventListener('click',function(){this.textContent='Reserva registrada 🖤';setTimeout(close,900)});
+})();
+</script>
 <div class="cursor-glow" aria-hidden="true"></div>
 <script>
 (function(){if(matchMedia('(pointer:coarse)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var g=document.querySelector('.cursor-glow'),x=innerWidth/2,y=innerHeight/2,tx=x,ty=y,visible=false;
