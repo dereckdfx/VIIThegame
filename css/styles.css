@@ -2493,3 +2493,11 @@ body.is-menu .nav-toggle{pointer-events:auto;position:relative;z-index:71}
 .nav-toggle .bar{transition:transform .35s ease,opacity .35s ease}
 .nav-toggle.is-open .bar:first-of-type{transform:translateY(4.5px) rotate(45deg)}
 .nav-toggle.is-open .bar:last-of-type{transform:translateY(-4.5px) rotate(-45deg)}
+
+/* Al bajar tantito, el header se va hacia arriba */
+.promo-banner{transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .5s ease}
+body.banner-hidden .promo-banner{transform:translateY(-110%)!important;opacity:0!important;pointer-events:none!important}
+.first-screen .site-header{transition:top .5s cubic-bezier(.22,1,.36,1)}
+body.banner-hidden .first-screen .site-header{top:0!important}
+.menu{transition:top .5s cubic-bezier(.22,1,.36,1)}
+body.banner-hidden .menu{top:0!important}
