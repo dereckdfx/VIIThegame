@@ -83,6 +83,7 @@ nav a:hover{color:#fff}
 .esrb{display:flex;gap:1.2rem;background:#241d42;border-radius:1rem;padding:1.6rem;align-items:flex-start}
 .esrb img{width:64px}
 @media(max-width:900px){nav{display:none}.hero{grid-template-columns:1fr}.details{grid-template-columns:1fr}.topbar{padding:1rem 1.2rem;gap:1rem}.search{min-width:0}}
+.faq-list details{border-bottom:1px solid #3a3157;padding:1.1rem 0}.faq-list summary{cursor:pointer;font-weight:700;font-size:1.05rem}.faq-list p{margin-top:.7rem;color:#d8c9f5;line-height:1.6}.legal{margin-top:3rem;color:#b9aede;line-height:1.65}.legal h3{color:#fff;margin:1.6rem 0 .5rem}
 </style>
 </head>
 <body>
@@ -108,7 +109,7 @@ nav a:hover{color:#fff}
   <figure class="cover"><img src="assets/oklahoma-mobile.webp" alt="Portada de VII"></figure>
 </section>
 <div class="tabs" id="tabs"><span class="pill" id="tab-pill"></span>
-  <a href="#detalles" class="is-active">Detalles del juego</a><a href="#videos">Videos</a><a href="#capturas">Capturas</a><a href="#ediciones">Comparar ediciones</a><a href="#faq">Preguntas frecuentes</a>
+  <a href="#detalles" class="is-active">Detalles del juego</a><a href="#videos">Videos</a><a href="#capturas">Capturas</a><a href="#ediciones">Comparar ediciones</a><a href="#faq">FAQ</a>
 </div>
 <section class="details" id="detalles">
   <p>Adrian Voss y Scarlett Monroe llegaron a Oklahoma buscando un nuevo comienzo. Pero bajo el reluciente horizonte de la ciudad y sus infinitos paisajes se esconde un mundo dominado por el dinero, la corrupción y ambiciones peligrosas. Cuando sus pasados chocan con una conspiración que se extiende por todo el estado, todo lo que creían saber empieza a desmoronarse. En un mundo donde la lealtad es escasa y la libertad tiene un precio, lo único con lo que pueden contar es el uno con el otro.</p>
@@ -163,7 +164,28 @@ nav a:hover{color:#fff}
       <button type="button" class="buy">Comprar ahora ↗</button></div></article>
   </div>
 </section>
-<section class="section" id="faq"><h2>Preguntas frecuentes</h2><p style="margin-top:1rem;line-height:1.7">VII llega el 25 de diciembre de 2026 a PS5, Xbox Series X|S y PC.</p></section>
+<section class="section" id="faq">
+  <h2 style="margin-bottom:1.6rem">FAQ</h2>
+  <div class="faq-list">
+    <details><summary>¿Qué incluye el Paquete Oklahoma Clásico?</summary><p>Contenido exclusivo de Oklahoma para tu partida: variantes de armas personalizadas y artículos especiales de colección.</p></details>
+    <details><summary>¿Qué es un código en caja?</summary><p>Es una caja física que trae un código de 12 caracteres para reservar y activar tu acceso a VII, sin disco.</p></details>
+    <details><summary>¿Cuándo se envía el código en caja?</summary><p>Los códigos se asignan por persona y caducan en 1 día si no los reservas. Resérvalo en cuanto lo recibas.</p></details>
+    <details><summary>¿Cómo puedo seguir el estado de envío de mi compra física?</summary><p>Te avisaremos por correo cuando tu compra física salga y cuando esté en camino.</p></details>
+    <details><summary>¿Qué bonos trae la mejora a Deluxe Edition y cómo los consigo?</summary><p>La Deluxe Edition incluye el contenido exclusivo de Oklahoma y las variantes de armas personalizadas. Se activan con tu código al reservar.</p></details>
+    <details><summary>¿A qué regiones envía la ★ Store?</summary><p>Por ahora la reserva digital está disponible donde VII se lance: PS5, Xbox Series X|S y PC.</p></details>
+    <details><summary>¿Cómo canjeo mi mes gratis de VII+?</summary><p>Con tu código de reserva podrás activar tu mes gratis de VII+ desde tu cuenta cuando el servicio esté disponible.</p></details>
+    <details><summary>¿Dónde encuentro la política de reembolsos de la ★ Store?</summary><p>En la página Legal de VII encontrarás las condiciones de compra y reembolso.</p></details>
+    <details><summary>¿Dónde encuentro el recibo de mi pedido?</summary><p>Tu recibo llega al correo que dejes al reservar con tu código.</p></details>
+  </div>
+  <div class="legal">
+    <h3>Idiomas compatibles</h3>
+    <p>Español (México), Español (España), Inglés, Francés, Italiano, Alemán, Portugués (Brasil), Japonés, Coreano, Chino simplificado, Chino tradicional</p>
+    <h3>Marcas comerciales y derechos de autor</h3>
+    <p>© 2026. VII, Crockstar Games, DereckDFX y los logotipos relacionados son marcas de sus respectivos propietarios. Todos los derechos reservados.</p>
+    <h3>Aviso legal</h3>
+    <p>La compra otorga una licencia del producto digital sujeta a los Términos de servicio y la Política de privacidad de VII. Ciertas funciones, contenido o servicios pueden requerir conexión a internet, registro de cuenta, código de serie de un solo uso o cargos adicionales; pueden no estar disponibles para todos los usuarios ni en todo momento. Este juego es ficticio; cualquier parecido con lugares, personas o entidades reales es coincidencia y no implica patrocinio ni respaldo de terceros.</p>
+  </div>
+</section>
 <div class="code-modal" id="code-modal" hidden>
   <div class="code-card">
     <button type="button" class="code-close" data-code-close aria-label="Cerrar">×</button>
