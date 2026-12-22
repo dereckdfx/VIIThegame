@@ -2651,3 +2651,7 @@ body.buy-open{overflow:hidden!important}
 .buy-now,.buy-now.is-x{left:5.2rem}
 .buy-platforms{left:5.2rem}
 @media(max-width:900px){.buy-now,.buy-now.is-x,.buy-platforms{left:50%;transform:translateX(-50%)}.buy-platforms{transform:translate(-50%,120%)}.buy-platforms.is-open{transform:translate(-50%,0)}}
+
+/* Transformación linda Reservar <-> X */
+.buy-now{transition:background-color .6s ease,color .6s ease,transform .22s ease,opacity .22s ease,filter .22s ease}
+.buy-now.morph{transform:scale(.92);opacity:.35;filter:blur(4px)}
