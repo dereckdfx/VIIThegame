@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=menu-vii17">
+  <link rel="stylesheet" href="css/styles.css?v=menu-vii18">
 <style>
 .mobile-platform-logo{display:inline-block;width:25px;height:25px;object-fit:contain;filter:brightness(0) invert(1);vertical-align:middle}
 .first-screen .landing-platforms .platform-ps svg,.first-screen .landing-platforms .platform-xbox svg{display:none}
@@ -776,7 +776,7 @@
 <script>
 (function(){var m=document.getElementById('buy-modal');if(!m)return;
 function open(e){e.preventDefault();m.hidden=false;requestAnimationFrame(function(){m.classList.add('is-open')});document.body.classList.add('buy-open')}
-function close(){m.classList.remove('is-open');document.body.classList.remove('buy-open');setTimeout(function(){m.hidden=true},350)}
+function close(){m.classList.remove('is-open');document.body.classList.remove('buy-open');setTimeout(function(){m.hidden=true},550)}
 document.querySelectorAll('a.btn-reserve[href="#proximamente"]').forEach(function(a){a.addEventListener('click',open)});
 m.querySelector('[data-buy-close]').addEventListener('click',close);
 m.addEventListener('click',function(e){if(e.target===m)close()});

@@ -2541,3 +2541,8 @@ body.buy-open{overflow:hidden!important}
 .buy-cover figcaption{letter-spacing:.35em;color:#d8c9f5;font-weight:700;margin-bottom:.8rem;text-align:center}
 .buy-cover img{max-height:78dvh;width:auto;max-width:100%;border-radius:.4rem;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 @media(max-width:900px){.buy-modal{flex-direction:column;overflow:auto}.buy-panel{flex:none;width:auto}.buy-cover img{max-height:55dvh}}
+
+/* Modal reserva: entra de abajo hacia arriba, sale de arriba hacia abajo */
+.buy-panel{transform:translateY(105%);transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.buy-cover{transform:translateY(105%);transition:transform .55s cubic-bezier(.22,1,.36,1) .06s}
+.buy-modal.is-open .buy-panel,.buy-modal.is-open .buy-cover{transform:none}
