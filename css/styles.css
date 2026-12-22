@@ -2634,3 +2634,15 @@ body.buy-open{overflow:hidden!important}
 /* Animación al cambiar Ediciones / Complementos */
 @keyframes pane-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 [data-buy-pane].pane-in{animation:pane-in .5s cubic-bezier(.22,1,.36,1)}
+
+/* Cambio de pestaña mejorado: dirección, desenfoque y cascada */
+@keyframes pane-right{from{opacity:0;transform:translateX(46px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes pane-left{from{opacity:0;transform:translateX(-46px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+[data-buy-pane].pane-in.from-right{animation:pane-right .65s cubic-bezier(.22,1,.36,1)}
+[data-buy-pane].pane-in.from-left{animation:pane-left .65s cubic-bezier(.22,1,.36,1)}
+[data-buy-pane].pane-in>*{animation:pane-up .6s cubic-bezier(.22,1,.36,1) both}
+[data-buy-pane].pane-in>*:nth-child(2){animation-delay:.06s}
+[data-buy-pane].pane-in>*:nth-child(3){animation-delay:.12s}
+[data-buy-pane].pane-in>*:nth-child(4){animation-delay:.18s}
+[data-buy-pane].pane-in>*:nth-child(5){animation-delay:.24s}
+@keyframes pane-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
