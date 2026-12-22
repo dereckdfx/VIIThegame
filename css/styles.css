@@ -2418,3 +2418,29 @@ body.is-menu .first-screen .logo {pointer-events:none;}
 /* Header oculto hasta 1.5s después del intro, baja desde arriba */
 body:not(.header-in) .site-header{opacity:0!important;transform:translateY(-110%)!important;pointer-events:none!important}
 body.header-in .site-header{transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+
+/* Menú hamburguesa estilo captura, con VII */
+.menu{top:0;background:#17172a}
+.menu-art{flex-basis:60%;width:60%;padding:2.6rem 3rem;background:radial-gradient(90% 80% at 50% 42%,#23233c 0%,#17172a 62%)}
+.menu-art picture{display:grid;place-items:center;flex:1}
+.menu-vii{width:min(62%,26rem);margin:0;filter:brightness(0) invert(1)}
+.menu-art-meta{grid-template-columns:1fr auto 1fr;align-items:end;gap:1rem}
+.menu-art-meta .landing-kicker{text-align:left}
+.menu-art-meta .kicker-soon{color:#fff;font-weight:800;letter-spacing:.02em}
+.menu-art-meta .btn-reserve{background:#f7b8c9;color:#1b1b2c;border-radius:999px;padding:.95rem 2.2rem;font-weight:700;justify-self:center}
+.menu-platforms{justify-self:end;display:grid;gap:.35rem;text-align:right;color:#fff;font-weight:700}
+.menu-platforms span{display:flex;align-items:center;justify-content:flex-end;gap:.45rem}
+.menu-platforms img{width:22px;height:22px;object-fit:contain}
+.menu-panel{flex-basis:40%;width:40%;background:#1d1d30;border-left:0;padding:2rem 3rem 1.6rem}
+.menu-title{display:flex;align-items:center;gap:.9rem;border-bottom:0;font-size:1rem;letter-spacing:0;text-transform:none;color:#e6defc}
+.menu-title img{height:26px;width:auto;filter:brightness(0) invert(1)}
+.menu-title-sep{opacity:.55;font-weight:300}
+.menu-close{background:#2c2c46;border:0;color:#cdbff2;width:3rem;height:3rem}
+.menu-list{margin-top:9vh}
+.menu-list>li{display:flex;align-items:center;justify-content:space-between}
+.menu-list>li>a{color:#c9bdf0;font-size:clamp(2rem,3.4vw,3.4rem);line-height:1.28}
+.menu-list>li:first-child>a{color:#fff6c9}
+.menu-list>li>a:hover{color:#fff}
+.menu-chev{color:#e6defc;font-size:1.8rem;line-height:1}
+.menu-tools{justify-content:space-between}
+@media(max-width:900px){.menu-panel{flex-basis:100%;width:100%;padding:1.4rem 1.5rem}.menu-list{margin-top:6vh}}
