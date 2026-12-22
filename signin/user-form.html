@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Iniciar sesión - Crockstar Games</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#0a0a0a;color:#fff;font-family:Arial,Helvetica,sans-serif;display:flex;flex-direction:column;align-items:center;padding:3rem 1rem}
+body::before{content:"C☆  ✦  C☆  ✦  C☆  ✦  C☆  ✦";position:fixed;inset:0;color:rgba(255,255,255,.05);font-size:2rem;letter-spacing:6rem;line-height:6rem;overflow:hidden;pointer-events:none}
+.logo{font-size:5rem;font-weight:900;font-style:italic;line-height:1;margin:1rem 0 2rem;position:relative}
+.card{background:#fff;color:#333;width:min(92vw,560px);padding:2rem;border-radius:4px;position:relative}
+h1{margin:0 0 1.5rem;font-size:1.6rem}input{width:100%;padding:1rem;border:1px solid #ddd;border-radius:4px;font-size:1rem;margin-bottom:1rem}
+label{display:flex;gap:.6rem;align-items:center;margin:.5rem 0 1.5rem}label input{width:auto;margin:0}
+.row{display:flex;justify-content:space-between;align-items:center}.row a{color:#333}
+button{background:#f5b041;border:0;padding:.8rem 1.6rem;font-weight:700;font-size:1rem;border-radius:4px;cursor:pointer}
+.alt{margin-top:1.5rem;display:flex;justify-content:space-between;align-items:center}.alt span{font-size:1.2rem;color:#555}
+.ps,.xb{width:64px;height:64px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800;margin-left:.8rem}
+.ps{background:#2e9be6}.xb{background:#107c10}
+.create{margin-top:2rem;position:relative}.create a{color:#f5b041}
+footer{margin-top:auto;padding-top:3rem;font-size:.8rem;color:#ccc;position:relative}footer a{color:#ccc}
+</style></head><body>
+<div class="logo">C☆</div>
+<div class="card"><h1>Iniciar sesión</h1>
+<form id="f"><input type="email" placeholder="Correo" required><input type="password" placeholder="Contraseña" required>
+<label><input type="checkbox"> Mantener sesión iniciada</label>
+<div class="row"><a href="#">¿Olvidaste tu contraseña?</a><button type="submit">Iniciar sesión</button></div>
+<p id="msg" role="status"></p></form></div>
+<div class="card alt"><span>Iniciar sesión con</span><span><span class="ps">PS</span><span class="xb">X</span></span></div>
+<p class="create">¿No tienes una cuenta de Crockstar Games? <a href="#">Crea una cuenta nueva</a></p>
+<footer>© 2026 CROCKSTAR GAMES | <a href="../privacidad.html">POLÍTICA DE PRIVACIDAD</a> | <a href="../legal.html">TÉRMINOS DE SERVICIO</a> | <a href="../cookies.html">CONFIGURACIÓN DE COOKIES</a></footer>
+<script>document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('msg').textContent='Las cuentas de Crockstar todavía no están disponibles.'});</script>
+</body></html>

@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=menu-vii45">
+  <link rel="stylesheet" href="css/styles.css?v=menu-vii46">
 <style>
 .mobile-platform-logo{display:inline-block;width:25px;height:25px;object-fit:contain;filter:brightness(0) invert(1);vertical-align:middle}
 .first-screen .landing-platforms .platform-ps svg,.first-screen .landing-platforms .platform-xbox svg{display:none}
@@ -39,20 +39,16 @@
 .first-screen .landing-meta .btn-reserve{order:3;min-height:48px;padding:0 25px;margin:0 auto}
 .first-screen .scroll-chevron{order:4;position:static;transform:none;margin:48px auto 0}
 }
+.propaganda{display:flex;align-items:center;gap:4rem;width:min(92vw,1500px);margin:0 auto;padding:3.2rem 5rem;border:1px solid rgba(255,255,255,.25);border-radius:999px;color:#fff;text-decoration:none;text-align:left}.propaganda-title{font-weight:800;font-size:clamp(1rem,1.6vw,1.6rem);letter-spacing:.02em;white-space:nowrap}.cstar{font-style:italic;font-size:1.4em}.propaganda-text{font-size:clamp(.95rem,1.3vw,1.35rem);line-height:1.45}@media(max-width:768px){.propaganda{flex-direction:column;gap:1rem;padding:2rem;border-radius:2rem;text-align:center}.propaganda-title{white-space:normal}}
 </style>
 <style>
-.intro{display:grid!important;place-items:center}.intro>.intro-inner:first-child{position:absolute;inset:0;display:grid;place-items:center}.intro-star{margin:auto;width:min(34vmin,300px)!important;height:auto}
+.intro{display:grid!important;place-items:center}.intro>.intro-inner:first-child{position:absolute;inset:0;display:grid;place-items:center}.intro-star{margin:auto;width:min(14vw,3.8rem)!important;height:auto}
 .poster-frame{position:relative}.poster-pieces{position:absolute;inset:0;overflow:hidden}
 @media (max-width:768px){.poster-pieces{display:none}}
 .intro-star{position:absolute;inset:0;margin:auto;width:min(34vmin,300px);height:min(34vmin,300px);z-index:2;animation:intro-star-out .6s ease 1.5s forwards}
 @keyframes intro-star-out{to{opacity:0;transform:scale(1.15)}}
 .intro-piece{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;opacity:0;animation:intro-piece-in .25s ease forwards}
 @keyframes intro-piece-in{to{opacity:1}}
-</style>
-<style>
-.first-screen .poster-frame > picture > img{filter:none!important;mix-blend-mode:normal!important;opacity:1}
-body:not(.is-intro) .first-screen .poster-pieces{display:none!important}
-.intro .intro-star{width:min(34vmin,300px)!important;height:min(34vmin,300px)!important}
 </style>
 </head>
 <body class="is-intro">
@@ -115,8 +111,8 @@ body:not(.is-intro) .first-screen .poster-pieces{display:none!important}
         <div class="poster-frame">
           <picture>
             <source media="(max-width: 768px)" srcset="assets/oklahoma-mobile.webp" type="image/webp">
-            <source srcset="assets/oklahoma.svg?v=nopanel3" type="image/svg+xml">
-            <img src="assets/oklahoma.svg?v=nopanel3" alt="Collage al atardecer: un helicóptero sobre la ciudad, una pareja, un yate junto al muelle, un letrero de Oklahoma y un siete romano en el centro." width="1665" height="944" fetchpriority="high" decoding="async" data-hero-image>
+            <source srcset="assets/poster-completo.webp" type="image/webp">
+            <img src="assets/poster-completo.webp" alt="Collage al atardecer: un helicóptero sobre la ciudad, una pareja, un yate junto al muelle, un letrero de Oklahoma y un siete romano en el centro." width="1665" height="944" fetchpriority="high" decoding="async" data-hero-image>
           </picture>
           <div class="poster-pieces">
       <img class="intro-piece" src="assets/intro/01_helicoptero.webp" alt="" style="animation-delay:3.10s">
@@ -696,16 +692,10 @@ body:not(.is-intro) .first-screen .poster-pieces{display:none!important}
         <img src="assets/vii-logo.png" alt="VII" width="1022" height="533">
       </picture>
     </p>
-    <form class="news-box" id="news-form" novalidate>
-      <button type="button" class="news-box-title" style="background:none;border:0;padding:0;text-align:left;cursor:pointer" aria-expanded="false" onclick="const f=this.closest('.news-box');const open=f.classList.toggle('is-expanded');this.setAttribute('aria-expanded',String(open));if(open)f.querySelector('input').focus();" data-i18n="newsBoxTitle">Recibe las noticias de VII</button>
-      <p class="news-box-note" data-i18n="newsBoxNote">Solo se guarda en este dispositivo. No es un boletín oficial.</p>
-      <div class="news-box-row">
-        <label class="sr-only" for="news-mail">Correo</label>
-        <input id="news-mail" type="email" name="correo" placeholder="Tu correo" data-i18n-placeholder="formEmail" required maxlength="120">
-        <button type="submit" class="btn-reserve" data-i18n="send">Enviar</button>
-      </div>
-      <p class="form-status" data-news-status role="status" aria-live="polite"></p>
-    </form>
+    <a class="propaganda" href="signin/user-form?cid=rsg&amp;returnUrl=%2FVII%2F">
+      <span class="propaganda-title"><span class="cstar">C☆</span> RECIBE LA PROPAGANDA DE CROCKSTAR</span>
+      <span class="propaganda-text">Recibe los últimos anuncios del juego, novedades de eventos especiales y ofertas, y mucho más de Crockstar Games.</span>
+    </a>
     <ul class="socials" aria-label="Redes">
       <li><a href="#" data-soon aria-label="X">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 3h5.2l4.1 5.7L16.8 3H21l-6.6 8.4L21.5 21h-5.2l-4.5-6.2L6.1 21H2l7.2-9.2z"/></svg>
