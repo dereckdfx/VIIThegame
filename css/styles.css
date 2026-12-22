@@ -2591,3 +2591,10 @@ body.buy-open{overflow:hidden!important}
 .buy-platforms{position:fixed;left:2.4rem;bottom:2.4rem;width:min(26rem,calc(100vw - 4.8rem));z-index:5;margin:0;transform:translateY(120%);transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .2s ease}
 .buy-platforms.is-open{transform:none}
 .buy-platform,.buy-platforms-close{padding:.95rem 1.6rem}
+
+/* Oscurecido como la captura: velo negro sobre todo */
+.buy-modal::before{content:"";position:absolute;inset:0;background:rgba(5,5,12,.82);opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:4}
+.buy-modal.is-dimmed{background:radial-gradient(80% 80% at 65% 45%,#2a2438,#14141f 75%)}
+.buy-modal.is-dimmed::before{opacity:1}
+.buy-modal.is-dimmed .buy-panel,.buy-modal.is-dimmed .buy-cover{opacity:1;filter:none}
+.buy-platforms{z-index:6}
