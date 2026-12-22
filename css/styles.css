@@ -2622,3 +2622,11 @@ body.buy-open{overflow:hidden!important}
 .buy-platforms{transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .5s ease}
 .buy-modal::before{transition:opacity .6s ease}
 .buy-now{transition:background-color .6s ease,color .6s ease}
+
+/* Pestañas tipo slider */
+.buy-tabs{position:relative;isolation:isolate}
+.buy-tabs::before{content:"";position:absolute;top:0;left:0;width:50%;height:100%;border-radius:999px;background:#f7c9d8;transition:transform .5s cubic-bezier(.22,1,.36,1),background-color .65s ease;z-index:0}
+.buy-tabs[data-active="complementos"]::before{transform:translateX(100%)}
+.buy-tabs button{position:relative;z-index:1;background:transparent!important;transform:none!important}
+.buy-modal[data-theme="standard"] .buy-tabs::before{background:#b9bcff}
+.buy-modal[data-theme="s67"] .buy-tabs::before{background:#b8f0d8}

@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=menu-vii29">
+  <link rel="stylesheet" href="css/styles.css?v=menu-vii30">
 <style>
 .mobile-platform-logo{display:inline-block;width:25px;height:25px;object-fit:contain;filter:brightness(0) invert(1);vertical-align:middle}
 .first-screen .landing-platforms .platform-ps svg,.first-screen .landing-platforms .platform-xbox svg{display:none}
@@ -790,11 +790,9 @@ document.querySelectorAll('a.btn-reserve[href="#proximamente"]').forEach(functio
 m.querySelector('[data-buy-close]').addEventListener('click',close);
 m.addEventListener('click',function(e){if(e.target===m)close()});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
-m.querySelectorAll('[data-buy-tab]').forEach(function(b){b.addEventListener('click',function(){
+m.querySelectorAll('[data-buy-tab]').forEach(function(b){b.addEventListener('click',function(){m.querySelector('.buy-tabs').dataset.active=b.dataset.buyTab;
  m.querySelectorAll('[data-buy-tab]').forEach(function(x){x.classList.toggle('is-active',x===b)});
  m.querySelectorAll('[data-buy-pane]').forEach(function(p){p.hidden=p.dataset.buyPane!==b.dataset.buyTab})})});
-m.querySelectorAll('.buy-tabs button').forEach(function(b){
- b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();var x=(e.clientX-r.left-r.width/2)*.25;var y=(e.clientY-r.top-r.height/2)*.35;b.style.transform='translate('+x+'px,'+y+'px) scale(1.04)'});
  b.addEventListener('pointerleave',function(){b.style.transform=''});});
 m.querySelectorAll('.buy-edition').forEach(function(b){b.addEventListener('click',function(){
  m.querySelectorAll('.buy-edition').forEach(function(x){x.classList.toggle('is-active',x===b)});
