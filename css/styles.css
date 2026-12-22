@@ -2468,3 +2468,10 @@ body.is-menu .site-header{opacity:0!important;transform:translateY(-14px)!import
 .banner-text{color:#3d2340;letter-spacing:.32em}
 @media(prefers-reduced-motion:reduce){.promo-banner,.banner-art .ok-bird{animation:none}}
 .is-reduced-motion .promo-banner,.is-reduced-motion .banner-art .ok-bird{animation:none}
+
+/* El VII no atraviesa el header: la franja siempre va encima y opaca */
+.promo-banner{z-index:90!important;isolation:isolate}
+.first-screen .site-header{z-index:45!important;overflow:hidden}
+body.is-menu .first-screen .site-header{z-index:45!important}
+.first-screen .site-header .logo{display:flex;align-items:center;height:100%;overflow:hidden}
+.first-screen .site-header .logo-mark{max-height:34px;object-fit:contain}
