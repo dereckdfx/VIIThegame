@@ -2577,3 +2577,8 @@ body.buy-open{overflow:hidden!important}
 /* Estrella Store en el flujo, sin sobreponerse */
 .buy-platforms{position:static;width:auto;margin-top:1rem}
 .buy-now[hidden]{display:none}
+
+/* Mismo tamaño que el botón Reservar */
+.buy-platforms{margin-top:auto;gap:.7rem}
+.buy-platform,.buy-platforms-close{padding:1.15rem 2rem;font-size:1rem;line-height:1.2}
+.buy-star{font-size:1.15rem}
