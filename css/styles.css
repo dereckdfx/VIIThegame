@@ -2388,3 +2388,25 @@ body.is-menu .first-screen .logo {pointer-events:none;}
 .first-screen .site-header{padding:0 8.5vw;}
 .first-screen .logo-mark{height:25px;}
 }
+
+/* Reveal navigation only after the cinematic intro */
+body.is-intro .first-screen .promo-banner,
+body.is-intro .first-screen .site-header {
+  visibility:hidden;
+  clip-path:inset(0 0 100% 0);
+  pointer-events:none;
+}
+body.is-intro .first-screen .site-header * {pointer-events:none;}
+body:not(.is-intro) .first-screen .promo-banner,
+body:not(.is-intro) .first-screen .site-header {
+  animation:vii-header-reveal 1.45s cubic-bezier(.22,1,.36,1) both;
+}
+body:not(.is-intro) .first-screen .site-header {animation-delay:.28s;}
+@keyframes vii-header-reveal {
+  0% {clip-path:inset(0 0 100% 0);}
+  100% {clip-path:inset(0 0 0 0);}
+}
+@media(prefers-reduced-motion:reduce){
+  body:not(.is-intro) .first-screen .promo-banner,
+  body:not(.is-intro) .first-screen .site-header {animation:none;}
+}
