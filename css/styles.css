@@ -2608,3 +2608,8 @@ body.buy-open{overflow:hidden!important}
 .buy-platforms{bottom:calc(2.4rem + 4.3rem)}
 .buy-now{position:relative;z-index:6;transition:background-color .3s ease,color .3s ease}
 .buy-now.is-x{position:fixed;left:2.4rem;bottom:2.4rem;width:min(26rem,calc(100vw - 4.8rem));background:#f2a7bb!important;color:#17172a;font-size:1.5rem}
+
+/* El botón no se mueve de lugar */
+.buy-now{position:fixed;left:3.4rem;bottom:3.4rem;width:min(26rem,calc(100vw - 6.8rem));z-index:6}
+.buy-now.is-x{left:3.4rem;bottom:3.4rem;width:min(26rem,calc(100vw - 6.8rem))}
+.buy-platforms{left:3.4rem;bottom:calc(3.4rem + 4.3rem);width:min(26rem,calc(100vw - 6.8rem))}
