@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=menu-vii28">
+  <link rel="stylesheet" href="css/styles.css?v=menu-vii29">
 <style>
 .mobile-platform-logo{display:inline-block;width:25px;height:25px;object-fit:contain;filter:brightness(0) invert(1);vertical-align:middle}
 .first-screen .landing-platforms .platform-ps svg,.first-screen .landing-platforms .platform-xbox svg{display:none}
@@ -801,9 +801,9 @@ m.querySelectorAll('.buy-edition').forEach(function(b){b.addEventListener('click
  m.querySelector('[data-buy-desc]').textContent=b.dataset.desc;m.dataset.theme=b.dataset.theme;
  m.querySelector('[data-buy-cover-label]').textContent=b.dataset.edition.toUpperCase().split('').join(' ')})});
 var platforms=m.querySelector('[data-buy-platforms]');var buyBtn=m.querySelector('[data-buy-now]');var storeOpen=false;
-buyBtn.addEventListener('click',function(){
+var animando=false;buyBtn.addEventListener('click',function(){if(animando)return;animando=true;setTimeout(function(){animando=false},700);
  if(!storeOpen){storeOpen=true;platforms.hidden=false;m.classList.add('is-dimmed');buyBtn.textContent='×';buyBtn.classList.add('is-x');requestAnimationFrame(function(){platforms.classList.add('is-open')})}
- else{storeOpen=false;platforms.classList.remove('is-open');m.classList.remove('is-dimmed');buyBtn.textContent='Reservar ahora';buyBtn.classList.remove('is-x');setTimeout(function(){platforms.hidden=true},280)}});
+ else{storeOpen=false;platforms.classList.remove('is-open');m.classList.remove('is-dimmed');buyBtn.textContent='Reservar ahora';buyBtn.classList.remove('is-x');setTimeout(function(){platforms.hidden=true},650)}});
 m.querySelector('[data-buy-code-open]').addEventListener('click',function(){var c=m.querySelector('[data-buy-code]');c.hidden=false;c.querySelector('input').focus()});
 m.querySelector('[data-buy-code-send]').addEventListener('click',function(){var v=m.querySelector('#buy-code-input').value.replace(/[^A-Za-z0-9]/g,'');m.querySelector('[data-buy-code-msg]').textContent=v.length===12?'Código recibido. Lo configuramos ahorita.':'El código debe tener 12 caracteres.'});
 })();

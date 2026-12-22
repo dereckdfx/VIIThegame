@@ -2617,3 +2617,8 @@ body.buy-open{overflow:hidden!important}
 /* Pestañas magnéticas, nada desvanecidas */
 .buy-tabs button{opacity:1!important;color:#fff;transition:transform .18s ease-out,background-color .65s ease,color .65s ease;will-change:transform}
 .buy-tabs button.is-active{color:#241a2e}
+
+/* Cierre suave, sin tirones al tocar varias veces */
+.buy-platforms{transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .5s ease}
+.buy-modal::before{transition:opacity .6s ease}
+.buy-now{transition:background-color .6s ease,color .6s ease}
