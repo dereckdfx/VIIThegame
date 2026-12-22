@@ -2444,3 +2444,8 @@ body.header-in .site-header{transition:opacity .7s ease,transform .7s cubic-bezi
 .menu-chev{color:#e6defc;font-size:1.8rem;line-height:1}
 .menu-tools{justify-content:space-between}
 @media(max-width:900px){.menu-panel{flex-basis:100%;width:100%;padding:1.4rem 1.5rem}.menu-list{margin-top:6vh}}
+
+/* El header es la franja "VII - PRÓXIMAMENTE": oculta hasta 1.5s tras el intro */
+body:not(.header-in) .site-header{opacity:1!important;transform:none!important;pointer-events:auto!important}
+body:not(.header-in) .promo-banner{opacity:0!important;transform:translateY(-110%)!important;pointer-events:none!important}
+body.header-in .promo-banner{transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
