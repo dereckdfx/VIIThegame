@@ -2410,3 +2410,7 @@ body.is-menu .first-screen .logo {pointer-events:none;}
 .site-footer .news-box:hover{filter:brightness(1.12) drop-shadow(0 0 18px rgba(255,255,255,.10))}
 .site-footer .footer-vii img:hover{filter:brightness(1.15) drop-shadow(0 0 22px rgba(255,255,255,.16))}
 @media(prefers-reduced-motion:reduce){.esrb-badge:hover::after{animation:none;opacity:0}}
+
+/* Luz blanca sutil que sigue al cursor */
+.cursor-glow{position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:999;opacity:0;transition:opacity .6s ease;background:radial-gradient(circle,rgba(255,255,255,.055) 0%,rgba(255,255,255,.028) 38%,transparent 68%);mix-blend-mode:screen}
+@media(pointer:coarse){.cursor-glow{display:none}}
