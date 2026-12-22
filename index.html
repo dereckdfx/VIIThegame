@@ -800,7 +800,7 @@ m.querySelectorAll('[data-buy-tab]').forEach(function(b){b.addEventListener('cli
 m.querySelectorAll('.buy-edition').forEach(function(b){b.addEventListener('click',function(){
  m.querySelectorAll('.buy-edition').forEach(function(x){x.classList.toggle('is-active',x===b)});
  m.querySelector('[data-buy-desc]').textContent=b.dataset.desc;m.dataset.theme=b.dataset.theme;
- m.querySelector('[data-buy-cover-label]').textContent=b.dataset.edition.toUpperCase().split('').join(' ')})});
+ m.querySelector('[data-buy-cover-label]').textContent=b.dataset.edition.toUpperCase().split('').join(' ');m.querySelector('.buy-cover img').src=b.dataset.theme==='s67'?'assets/edicion-67.webp':'assets/oklahoma-mobile.webp'})});
 var platforms=m.querySelector('[data-buy-platforms]');var buyBtn=m.querySelector('[data-buy-now]');var storeOpen=false;
 var animando=false;buyBtn.addEventListener('click',function(){if(animando)return;animando=true;setTimeout(function(){animando=false},700);
  if(!storeOpen){storeOpen=true;platforms.hidden=false;m.classList.add('is-dimmed');buyBtn.classList.add('morph');setTimeout(function(){buyBtn.textContent='×';buyBtn.classList.add('is-x');buyBtn.classList.remove('morph')},220);requestAnimationFrame(function(){platforms.classList.add('is-open')})}
