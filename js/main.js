@@ -16,7 +16,7 @@
 
   const I18N = {
     es: {
-      banner: "VII - PRÓXIMAMENTE",
+      banner: "PRÓXIMAMENTE",
       close: "Cerrar",
       editionLine: "Todo el mapa, todas las historias y el atardecer completo.",
       editionTitle: "Edición especial",
@@ -98,7 +98,7 @@
       skipTo: "Bajar al tráiler"
     },
     en: {
-      banner: "VII - COMING SOON",
+      banner: "COMING SOON",
       close: "Close",
       editionLine: "The full map, every story, and the complete sunset.",
       editionTitle: "Special edition",
