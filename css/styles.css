@@ -2582,3 +2582,12 @@ body.buy-open{overflow:hidden!important}
 .buy-platforms{margin-top:auto;gap:.7rem}
 .buy-platform,.buy-platforms-close{padding:1.15rem 2rem;font-size:1rem;line-height:1.2}
 .buy-star{font-size:1.15rem}
+
+/* Fondo negro, solo Store y X, rápido */
+.buy-modal{transition:background .3s ease,opacity .35s ease}
+.buy-panel,.buy-cover{transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .3s ease,filter .3s ease,background-color .65s ease}
+.buy-modal.is-dimmed{background:#000}
+.buy-modal.is-dimmed .buy-panel,.buy-modal.is-dimmed .buy-cover{opacity:.12;filter:brightness(.4)}
+.buy-platforms{position:fixed;left:2.4rem;bottom:2.4rem;width:min(26rem,calc(100vw - 4.8rem));z-index:5;margin:0;transform:translateY(120%);transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+.buy-platforms.is-open{transform:none}
+.buy-platform,.buy-platforms-close{padding:.95rem 1.6rem}
