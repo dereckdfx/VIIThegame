@@ -2573,3 +2573,7 @@ body.buy-open{overflow:hidden!important}
 .buy-code input{font:inherit;font-size:1.2rem;letter-spacing:.18em;text-transform:uppercase;padding:.9rem 1rem;border:2px solid #d8c9f5;border-radius:.8rem}
 .buy-code button{background:#17172a;color:#fff;border:0;border-radius:999px;padding:1rem;font:inherit;font-weight:800;cursor:pointer}
 .buy-code p{margin:0;min-height:1.2em}
+
+/* Estrella Store en el flujo, sin sobreponerse */
+.buy-platforms{position:static;width:auto;margin-top:1rem}
+.buy-now[hidden]{display:none}
