@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=footer-esrb3">
+  <link rel="stylesheet" href="css/styles.css?v=footer-esrb4">
 <style>
 .mobile-platform-logo{display:inline-block;width:25px;height:25px;object-fit:contain;filter:brightness(0) invert(1);vertical-align:middle}
 .first-screen .landing-platforms .platform-ps svg,.first-screen .landing-platforms .platform-xbox svg{display:none}
@@ -750,7 +750,12 @@
   <script src="js/main.js?v=okc2" defer></script>
 <div class="cursor-glow" aria-hidden="true"></div>
 <script>
-(function(){if(matchMedia('(pointer:coarse)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var g=document.querySelector('.cursor-glow'),x=innerWidth/2,y=innerHeight/2,tx=x,ty=y;addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;g.style.opacity='1'},{passive:true});document.documentElement.addEventListener('mouseleave',function(){g.style.opacity='0'});(function loop(){x+=(tx-x)*.08;y+=(ty-y)*.08;g.style.transform='translate('+(x-260)+'px,'+(y-260)+'px)';requestAnimationFrame(loop)})()})();
+(function(){if(matchMedia('(pointer:coarse)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var g=document.querySelector('.cursor-glow'),x=innerWidth/2,y=innerHeight/2,tx=x,ty=y,visible=false;
+function blocked(cx,cy){var intro=document.getElementById('intro');if(intro&&getComputedStyle(intro).display!=='none'&&getComputedStyle(intro).visibility!=='hidden'&&intro.offsetParent!==null)return true;var fs=document.querySelector('.first-screen');if(fs){var r=fs.getBoundingClientRect();if(cy>=r.top&&cy<=r.bottom)return true}var el=document.elementFromPoint(cx,cy);if(el&&el.closest('img,picture,video,canvas,.poster,.poster-frame'))return true;return false}
+addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;visible=!blocked(tx,ty);g.style.opacity=visible?'1':'0'},{passive:true});
+addEventListener('scroll',function(){visible=!blocked(tx,ty);g.style.opacity=visible?'1':'0'},{passive:true});
+document.documentElement.addEventListener('mouseleave',function(){g.style.opacity='0'});
+(function loop(){x+=(tx-x)*.08;y+=(ty-y)*.08;g.style.transform='translate('+(x-260)+'px,'+(y-260)+'px)';requestAnimationFrame(loop)})()})();
 </script>
 </body>
 </html>
