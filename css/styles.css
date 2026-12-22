@@ -2505,3 +2505,7 @@ body.banner-hidden .menu{top:0!important}
 /* Menú: VII nuevo sobre degradado lindo azul-morado-rosa */
 .menu-art{background:radial-gradient(85% 75% at 72% 38%,#c77bb8 0%,#7a5aa8 42%,#2e3a7d 78%,#1d2658 100%)}
 .menu-vii{filter:none;width:min(58%,24rem)}
+
+/* Footer: logo ESRB nuevo */
+.esrb-badge{padding:0!important;background:#fff}
+.esrb-badge img{display:block;width:100%;height:auto}
