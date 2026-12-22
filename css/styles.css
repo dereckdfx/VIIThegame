@@ -2509,3 +2509,7 @@ body.banner-hidden .menu{top:0!important}
 /* Footer: logo ESRB nuevo */
 .esrb-badge{padding:0!important;background:#fff}
 .esrb-badge img{display:block;width:100%;height:auto}
+
+/* Menú: degradado suave oscuro tipo captura, VII bien visible */
+.menu-art{background:radial-gradient(75% 65% at 58% 42%,#6d5470 0%,#463d5c 38%,#232338 72%,#17172a 100%)}
+.menu-vii{width:min(52%,22rem);opacity:1}
