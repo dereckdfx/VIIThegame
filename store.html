@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VII | ★ Store</title>
 <link rel="icon" href="assets/favicon.svg">
+<meta name="description" content="VII — Una nueva etapa comenzó en Oklahoma. Reserva tu acceso.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VII">
+<meta property="og:title" content="VII | ★ Store">
+<meta property="og:description" content="Una nueva etapa comenzó en Oklahoma. Reserva tu acceso a VII.">
+<meta property="og:url" content="https://viithegame.vercel.app/store.html">
+<meta property="og:image" content="https://viithegame.vercel.app/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VII | ★ Store">
+<meta name="twitter:description" content="Una nueva etapa comenzó en Oklahoma. Reserva tu acceso a VII.">
+<meta name="twitter:image" content="https://viithegame.vercel.app/assets/og.jpg">
+
 <style>
 *{box-sizing:border-box;margin:0}
 body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;background:#17132b;color:#fff}
@@ -175,8 +187,6 @@ nav a:hover{color:#fff}
 .code-msg{min-height:1.4em;font-weight:700}
 @keyframes pane-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.VII_SUPABASE={url:"https://qcgramguieezbqeojqbk.supabase.co",anonKey:"sb_publishable_5qCKqVdC3jp1c42lOoVQRA_IlXpg8hT"};</script>
 <script>
 var tabLinks=document.querySelectorAll('#tabs a');
 function movePill(){dispatchEvent(new Event('scroll'))}addEventListener('resize',movePill);setTimeout(movePill,60);
@@ -193,16 +203,14 @@ codeModal.querySelector('[data-code-send]').addEventListener('click',async funct
  if(codigo.length!==12){msg.textContent='El código debe tener 12 caracteres.';return}
  msg.textContent='Reservando…';
  try{
-  var cfg=window.VII_SUPABASE;
-  var client=window.supabase.createClient(cfg.url,cfg.anonKey);
-  var r=await client.rpc('reservar_codigo',{p_codigo:codigo,p_email:document.getElementById('code-email').value||null});
-  if(r.error)throw r.error;
-  var res=r.data;
+  var r=await fetch('/api/reservar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codigo:codigo,email:document.getElementById('code-email').value||null})});
+  if(!r.ok)throw new Error('api');
+  var res=(await r.json()).resultado;
   if(res&&res.indexOf('ok:')===0){var partes=res.split(':');msg.textContent='🖤 Acceso reservado para '+partes[1]+' · '+partes[2]+'.'}
   else if(res==='expirado')msg.textContent='Tu código caducó: pasó 1 día sin reservarlo.';
   else if(res==='ya_reservado')msg.textContent='Ese código ya fue reservado.';
   else msg.textContent='Ese código no existe. Revisa que esté bien escrito.';
- }catch(e){msg.textContent='Todavía no está configurado en Supabase. Corre el SQL de supabase-codigos.sql.'}
+ }catch(e){msg.textContent='No se pudo conectar. Inténtalo otra vez.'}
 });
 document.querySelectorAll('.platforms button').forEach(function(b){b.addEventListener('click',function(){
 var tabLinks=document.querySelectorAll('#tabs a');

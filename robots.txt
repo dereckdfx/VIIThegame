@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://viithegame.vercel.app/sitemap.xml
