@@ -40,22 +40,23 @@ export default async function handler(req, res) {
 }
 
 async function enviarConfirmacion({ email, plataforma, edicion }) {
-  const apiKey = process.env.BREVO_API_KEY;
-  const sender = process.env.BREVO_SENDER_EMAIL;
-  if (!apiKey || !sender) return false;
+  const apiKey = process.env.MAILJET_API_KEY;
+  const secret = process.env.MAILJET_SECRET_KEY;
+  const sender = process.env.MAILJET_SENDER_EMAIL;
+  if (!apiKey || !secret || !sender) return false;
   const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[c]));
   const ed = esc(edicion || 'tu edición de VII');
   const pl = esc(plataforma || 'tu dispositivo');
-  const r = await fetch('https://api.brevo.com/v3/smtp/email', {
+  const r = await fetch('https://api.mailjet.com/v3.1/send', {
     method: 'POST',
-    headers: { 'api-key': apiKey, 'Content-Type': 'application/json', accept: 'application/json' },
-    body: JSON.stringify({
-      sender: { name: 'Crockstar Games', email: sender },
-      to: [{ email }],
-      subject: 'Tu reserva de VII quedó guardada',
-      htmlContent: `<div style="background:#0b0714;color:#f5efff;font-family:Arial,sans-serif;padding:32px">
+    headers: { Authorization: 'Basic ' + Buffer.from(apiKey + ':' + secret).toString('base64'), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ Messages: [{
+      From: { Name: 'Crockstar Games', Email: sender },
+      To: [{ Email: email }],
+      Subject: 'Tu reserva de VII quedó guardada',
+      HTMLPart: `<div style="background:#0b0714;color:#f5efff;font-family:Arial,sans-serif;padding:32px">
         <p style="letter-spacing:.25em;color:#c9a7ff;margin:0 0 12px">CROCKSTAR GAMES</p>
         <h1 style="margin:0 0 16px">VII — Reserva confirmada</h1>
         <p>Tu reserva quedó guardada.</p>
@@ -63,8 +64,8 @@ async function enviarConfirmacion({ email, plataforma, edicion }) {
         <p>Guarda este correo. Te avisaremos aquí cuando haya novedades de tu reserva.</p>
         <p style="color:#b9a8d9">25 DIC 2026</p>
       </div>`,
-      textContent: `VII — Reserva confirmada\n\nTu reserva quedó guardada.\nEdición: ${edicion || 'tu edición de VII'}\nDispositivo: ${plataforma || 'tu dispositivo'}\n\nGuarda este correo. Te avisaremos aquí cuando haya novedades de tu reserva.\n25 DIC 2026`
-    })
+      TextPart: `VII — Reserva confirmada\n\nTu reserva quedó guardada.\nEdición: ${edicion || 'tu edición de VII'}\nDispositivo: ${plataforma || 'tu dispositivo'}\n\nGuarda este correo. Te avisaremos aquí cuando haya novedades de tu reserva.\n25 DIC 2026`
+    }]})
   });
   return r.ok;
 }
