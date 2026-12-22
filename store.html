@@ -31,7 +31,37 @@ nav a:hover{color:#fff}
 .buy:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(255,217,168,.35)}
 .cover{justify-self:center;width:min(26rem,100%);box-shadow:0 40px 90px rgba(0,0,0,.55)}
 .cover img{display:block;width:100%}
-.tabs{margin:2.6rem 8vw 0;background:#241d42;border-radius:999px;padding:1.1rem 2rem;display:flex;gap:2.6rem;flex-wrap:wrap}
+.tabs{position:sticky;top:5.2rem;z-index:9;margin:2.6rem 8vw 0;background:rgba(36,29,66,.92);backdrop-filter:blur(10px);border-radius:999px;padding:.45rem .45rem .45rem 1.2rem;display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.tabs a{padding:.7rem 1.1rem;border-radius:999px}
+.tabs a.is-active{background:#fff;color:#17172a}
+.tabs .buy{margin-left:auto;padding:.85rem 1.8rem}
+.section{margin:4.5rem 8vw}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.6rem}
+.section h2{font-size:2rem}
+.viewall{color:#fff;text-decoration:none;font-weight:700}
+.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.video-card{position:relative;overflow:hidden}
+.video-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .5s ease}
+.video-card:hover img{transform:scale(1.05)}
+.play{position:absolute;inset:0;display:grid;place-content:center}
+.play span{width:4.2rem;height:4.2rem;border-radius:50%;background:rgba(255,255,255,.92);color:#17172a;display:grid;place-content:center;font-size:1.3rem}
+.shot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.shot-grid img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;transition:transform .5s ease}
+.shot-grid figure{overflow:hidden}.shot-grid figure:hover img{transform:scale(1.06)}
+.editions{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.edition{border-radius:1.4rem;overflow:hidden;background:#3a2b57}
+.edition .art{background:linear-gradient(180deg,#4a3670,#a05a7d);padding:2.4rem 2rem 0;text-align:center}
+.edition .art small{letter-spacing:.45em;font-weight:700}
+.edition .art img{width:78%;margin-top:1rem;display:block;margin-inline:auto;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.edition .body{padding:2.2rem}
+.edition h3{font-size:2rem;margin:.4rem 0 1.6rem}
+.edition ul{list-style:none;padding:0;line-height:2.1}
+.edition li.no{opacity:.45;text-decoration:line-through}
+.edition .buy{width:100%;background:#fff;margin-top:1.4rem}
+.meta{margin-top:1.8rem}
+.meta div{display:flex;gap:3rem;padding:1rem 0;border-bottom:1px solid #3a3157}
+.meta b{min-width:9rem}
+@media(max-width:900px){.video-grid,.shot-grid,.editions{grid-template-columns:1fr}}
 .tabs a{color:#e8e2ff;text-decoration:none;font-weight:700}
 .tabs a:hover{color:#ffd9a8}
 .details{margin:3rem 8vw 5rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;line-height:1.65;color:#e8e2ff}
@@ -61,18 +91,71 @@ nav a:hover{color:#fff}
   </div>
   <figure class="cover"><img src="assets/oklahoma-mobile.webp" alt="Portada de VII"></figure>
 </section>
-<div class="tabs">
-  <a href="#">Detalles del juego</a><a href="#">Videos</a><a href="#">Capturas</a><a href="#">Comparar ediciones</a><a href="#">Preguntas frecuentes</a>
+<div class="tabs" id="tabs">
+  <a href="#detalles" class="is-active">Detalles del juego</a><a href="#videos">Videos</a><a href="#capturas">Capturas</a><a href="#ediciones">Comparar ediciones</a><a href="#faq">Preguntas frecuentes</a>
+  <button type="button" class="buy">Comprar ahora</button>
 </div>
-<section class="details">
+<section class="details" id="detalles">
   <p>Una nueva etapa comenzó en Oklahoma. Sangre, decisiones y una ciudad que no perdona: sobrevive, elige bien a quién traicionar y sal con vida de Oklahoma City.</p>
-  <div class="esrb">
-    <img src="assets/esrb-m.svg" alt="ESRB Mature 17+">
-    <p>Sangre, violencia intensa, contenido sexual insinuado, lenguaje fuerte, uso de drogas, alcohol y tabaco, apuestas simuladas.</p>
+  <div>
+    <div class="esrb">
+      <img src="assets/esrb-m.svg" alt="ESRB Mature 17+">
+      <p>Sangre, violencia intensa, contenido sexual insinuado, lenguaje fuerte, uso de drogas, alcohol y tabaco, apuestas simuladas.</p>
+    </div>
+    <div class="meta">
+      <div><b>Fecha de lanzamiento</b><span>25 de diciembre de 2026</span></div>
+      <div><b>Desarrollador</b><span>VII</span></div>
+      <div><b>Editor</b><span>★ Store</span></div>
+    </div>
   </div>
 </section>
+<section class="section" id="videos">
+  <div class="section-head"><h2>Videos</h2><a class="viewall" href="#videos">Ver todo →</a></div>
+  <div class="video-grid">
+    <div class="video-card"><img src="assets/hero.webp" alt="Video de VII"><div class="play"><span>▶</span></div></div>
+    <div class="video-card"><img src="assets/oklahoma-mobile.webp" alt="Video de VII"><div class="play"><span>▶</span></div></div>
+    <div class="video-card"><img src="assets/hero.jpg" alt="Video de VII"><div class="play"><span>▶</span></div></div>
+  </div>
+</section>
+<section class="section" id="capturas">
+  <div class="section-head"><h2>Capturas</h2><a class="viewall" href="#capturas">Ver todo →</a></div>
+  <div class="shot-grid">
+    <figure><img src="assets/hero.webp" alt="Captura de VII"></figure>
+    <figure><img src="assets/oklahoma-mobile.webp" alt="Captura de VII"></figure>
+    <figure><img src="assets/hero.jpg" alt="Captura de VII"></figure>
+    <figure><img src="assets/og.jpg" alt="Captura de VII"></figure>
+    <figure><img src="assets/oklahoma-mobile.webp" alt="Captura de VII"></figure>
+    <figure><img src="assets/hero.webp" alt="Captura de VII"></figure>
+    <figure><img src="assets/og.jpg" alt="Captura de VII"></figure>
+    <figure><img src="assets/hero.jpg" alt="Captura de VII"></figure>
+  </div>
+</section>
+<section class="section" id="ediciones">
+  <h2 style="margin-bottom:1.6rem">Comparar ediciones</h2>
+  <div class="editions">
+    <article class="edition"><div class="art"><small>D E L U X E &nbsp; E D I T I O N</small><img src="assets/oklahoma-mobile.webp" alt="VII Deluxe Edition"></div>
+      <div class="body"><p>VII</p><h3>Deluxe Edition</h3>
+      <ul><li>✓ Edición Standard digital</li><li>✓ Contenido exclusivo de Oklahoma</li><li>✓ Variantes de armas personalizadas</li></ul>
+      <button type="button" class="buy">Comprar ahora ↗</button></div></article>
+    <article class="edition"><div class="art"><small>S T A N D A R D &nbsp; E D I T I O N</small><img src="assets/oklahoma-mobile.webp" alt="VII Standard Edition"></div>
+      <div class="body"><p>VII</p><h3>Standard Edition</h3>
+      <ul><li>✓ Edición Standard digital</li><li class="no">✕ Contenido exclusivo de Oklahoma</li><li class="no">✕ Variantes de armas personalizadas</li></ul>
+      <button type="button" class="buy">Comprar ahora ↗</button></div></article>
+    <article class="edition"><div class="art"><small>6 7 &nbsp; E D I T I O N</small><img src="assets/oklahoma-mobile.webp" alt="VII 67 Edition"></div>
+      <div class="body"><p>VII</p><h3>67 Edition</h3>
+      <ul><li>✓ Edición Standard digital</li><li>✓ Contenido especial 67</li><li>✓ Variantes de armas personalizadas</li></ul>
+      <button type="button" class="buy">Comprar ahora ↗</button></div></article>
+  </div>
+</section>
+<section class="section" id="faq"><h2>Preguntas frecuentes</h2><p style="margin-top:1rem;line-height:1.7">VII llega el 25 de diciembre de 2026 a PS5, Xbox Series X|S y PC.</p></section>
 <script>
+var tabLinks=document.querySelectorAll('#tabs a');
+addEventListener('scroll',function(){var cur='detalles';['detalles','videos','capturas','ediciones','faq'].forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<220)cur=id});
+tabLinks.forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#'+cur)})},{passive:true});
 document.querySelectorAll('.platforms button').forEach(function(b){b.addEventListener('click',function(){
+var tabLinks=document.querySelectorAll('#tabs a');
+addEventListener('scroll',function(){var cur='detalles';['detalles','videos','capturas','ediciones','faq'].forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<220)cur=id});
+tabLinks.forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#'+cur)})},{passive:true});
 document.querySelectorAll('.platforms button').forEach(function(x){x.classList.toggle('is-active',x===b)})})});
 </script>
 </body>
