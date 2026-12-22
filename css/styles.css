@@ -2479,3 +2479,6 @@ body.is-menu .first-screen .site-header{z-index:45!important}
 /* El menú tampoco atraviesa el header: empieza debajo de la franja */
 .menu{top:var(--banner-h)!important;z-index:60!important}
 @media(min-width:769px){.menu{--banner-h:clamp(48px,3.5vw,70px)}}
+
+/* Con el menú abierto el header se queda, el menú va debajo */
+body.is-menu .promo-banner{opacity:1!important;transform:none!important;pointer-events:auto!important}
