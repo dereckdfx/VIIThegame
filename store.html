@@ -102,6 +102,8 @@ body{background:#120d1f}
 .tabs{margin:1rem 1.2rem;border-radius:999px}
 .section,.details{margin-left:1.2rem;margin-right:1.2rem}
 }
+.game-title{font-size:2.6rem;margin:0}.hero-rating{display:flex;gap:1rem;align-items:flex-start}.hero-rating img{width:52px}.hero-rating p{margin:0}
+@media(max-width:900px){.platforms button:last-child{display:none}}
 </style>
 </head>
 <body>
@@ -115,7 +117,7 @@ body{background:#120d1f}
 </header>
 <section class="hero">
   <div>
-    <h1><img src="assets/VII.png" alt="VII" style="width:min(13rem,60vw);display:block"></h1>
+    <h1 class="game-title">VII</h1>
     <h2>Selecciona tu plataforma</h2>
     <div class="platforms">
       <button type="button" class="is-active"><img src="assets/playstation.webp" alt="">PS5</button>
@@ -123,7 +125,7 @@ body{background:#120d1f}
       <button type="button">PC</button>
     </div>
     <button type="button" class="buy">Reservar ahora</button>
-    <p class="hero-rating">Sangre, violencia intensa, contenido sexual insinuado, lenguaje fuerte, uso de drogas, alcohol y tabaco, apuestas simuladas.</p>
+    <div class="hero-rating"><img src="assets/esrb-m.svg" alt="ESRB Mature 17+"><p>Sangre, violencia intensa, contenido sexual insinuado, lenguaje fuerte, uso de drogas, alcohol y tabaco, apuestas simuladas.</p></div>
   </div>
   <figure class="cover"><img src="assets/oklahoma-mobile.webp" alt="Portada de VII"></figure>
 </section>
