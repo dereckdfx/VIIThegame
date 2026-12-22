@@ -349,13 +349,23 @@
     hiddenDistance = y < 8 ? 0 : Math.max(0, Math.min(360, hiddenDistance + y - previousY));
     previousY = y;
     const p = reduceOn() ? 0 : hiddenDistance / 360;
-    if (header) header.style.setProperty('--vii-nav-offset', Math.max(0, (banner?.getBoundingClientRect().height || 0) - y) + 'px');
+    
     [banner].filter(Boolean).forEach(el => {
       el.style.setProperty("--vii-header-opacity", String(1-p));
       el.style.setProperty("--vii-header-shift", (-24*p)+"px");
       el.style.pointerEvents = p >= .98 ? "none" : "";
+      el.style.visibility = p >= .999 ? "hidden" : "";
     });
   }
+  function keepNavBelowBanner() {
+    if (header && banner) {
+      const bottom = getComputedStyle(banner).visibility === "hidden" && !body.classList.contains("is-intro") ? 0 : Math.max(0, banner.getBoundingClientRect().bottom);
+      header.style.top = Math.ceil(bottom) + "px";
+      header.style.transitionProperty = "none";
+    }
+    requestAnimationFrame(keepNavBelowBanner);
+  }
+  keepNavBelowBanner();
   window.addEventListener("scroll", () => {
     if (!headerFrame) { headerFrame = true; requestAnimationFrame(updateHeader); }
   }, {passive:true});
