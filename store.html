@@ -114,6 +114,7 @@ body{background:#120d1f}
 .dots{display:flex;gap:.7rem;justify-content:center;background:rgba(255,255,255,.08);width:fit-content;margin:1.2rem auto;padding:.7rem 1.1rem;border-radius:999px}
 .dots i{width:9px;height:9px;border-radius:50%;background:#888}.dots i:first-child{background:#fff}
 .editions{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.editions>*{flex:0 0 88%;scroll-snap-align:start}
+.edition .buy.reservado{background:#555;color:#bbb;cursor:default}
 </style>
 </head>
 <body>
@@ -264,7 +265,7 @@ codeModal.querySelector('[data-code-send]').addEventListener('click',async funct
   var r=await fetch('/api/reservar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codigo:codigo,email:document.getElementById('code-email').value,plataforma:plataformaElegida,edicion:edicionElegida})});
   if(!r.ok)throw new Error('api');
   var res=(await r.json()).resultado;
-  if(res&&res.indexOf('ok:')===0){var partes=res.split(':');msg.textContent='🖤 Acceso reservado para '+partes[1]+' · '+partes[2]+' · '+plataformaElegida+'. Confirmación a '+correo+'.'}
+  if(res&&res.indexOf('ok:')===0){var partes=res.split(':');if(window.marcarReservado)marcarReservado(edicionElegida);msg.textContent='🖤 Acceso reservado para '+partes[1]+' · '+partes[2]+' · '+plataformaElegida+'. Confirmación a '+correo+'.'}
   else if(res==='expirado')msg.textContent='Tu código caducó: pasó 1 día sin reservarlo.';
   else if(res==='ya_reservado')msg.textContent='Ese código ya fue reservado.';
   else msg.textContent='Ese código no existe. Revisa que esté bien escrito.';
@@ -277,6 +278,11 @@ addEventListener('scroll',function(){var cur='detalles';['detalles','videos','ca
 tabLinks.forEach(function(a){var on=a.getAttribute('href')==='#'+cur;a.classList.toggle('is-active',on);
 if(on){var pill=document.getElementById('tab-pill');pill.style.width=a.offsetWidth+'px';pill.style.transform='translateX('+(a.offsetLeft-19)+'px)'}})},{passive:true});
 document.querySelectorAll('.platforms button').forEach(function(x){x.classList.toggle('is-active',x===b)})})});
+</script>
+<script>
+(function(){function marcar(){var r=[];try{r=JSON.parse(localStorage.getItem('vii-reservado')||'[]')}catch(e){}
+document.querySelectorAll('.edition').forEach(function(ed){var nombre=ed.querySelector('h3').textContent;if(r.indexOf(nombre)>-1){var b=ed.querySelector('.buy');b.textContent='Reservado';b.disabled=true;b.classList.add('reservado')}})}
+marcar();window.marcarReservado=function(edicion){var r=[];try{r=JSON.parse(localStorage.getItem('vii-reservado')||'[]')}catch(e){}if(r.indexOf(edicion)<0)r.push(edicion);localStorage.setItem('vii-reservado',JSON.stringify(r));marcar()}})();
 </script>
 </body>
 </html>
