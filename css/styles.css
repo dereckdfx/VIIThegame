@@ -2482,3 +2482,14 @@ body.is-menu .first-screen .site-header{z-index:45!important}
 
 /* Con el menú abierto el header se queda, el menú va debajo */
 body.is-menu .promo-banner{opacity:1!important;transform:none!important;pointer-events:auto!important}
+
+/* Logo y hamburguesa debajo del header, sin chocar; menú bloquea scroll; rayas -> X */
+.first-screen .site-header{top:var(--banner-h)!important;height:var(--header-h);align-items:center;z-index:70!important}
+body.is-menu{overflow:hidden!important;height:100dvh}
+body.is-menu .first-screen .site-header{opacity:1!important;transform:none!important;pointer-events:none!important}
+body.is-menu .first-screen .logo,body.is-menu .first-screen .header-reserve{opacity:0!important;visibility:hidden;transition:opacity .35s ease}
+body.is-menu .first-screen .header-actions{visibility:visible!important;pointer-events:auto}
+body.is-menu .nav-toggle{pointer-events:auto;position:relative;z-index:71}
+.nav-toggle .bar{transition:transform .35s ease,opacity .35s ease}
+.nav-toggle.is-open .bar:first-of-type{transform:translateY(4.5px) rotate(45deg)}
+.nav-toggle.is-open .bar:last-of-type{transform:translateY(-4.5px) rotate(-45deg)}

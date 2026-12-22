@@ -356,12 +356,7 @@
     hiddenDistance = y < 8 ? 0 : Math.max(0, Math.min(360, hiddenDistance + y - previousY));
     previousY = y;
     const p = reduceOn() ? 0 : hiddenDistance / 360;
-    if (header) header.style.setProperty('--vii-nav-offset', Math.max(0, (banner?.getBoundingClientRect().height || 0) - y) + 'px');
-    [banner].filter(Boolean).forEach(el => {
-      el.style.setProperty("--vii-header-opacity", String(1-p));
-      el.style.setProperty("--vii-header-shift", (-24*p)+"px");
-      el.style.pointerEvents = p >= .98 ? "none" : "";
-    });
+
   }
   window.addEventListener("scroll", () => {
     if (!headerFrame) { headerFrame = true; requestAnimationFrame(updateHeader); }
