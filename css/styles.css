@@ -2613,3 +2613,7 @@ body.buy-open{overflow:hidden!important}
 .buy-now{position:fixed;left:3.4rem;bottom:3.4rem;width:min(26rem,calc(100vw - 6.8rem));z-index:6}
 .buy-now.is-x{left:3.4rem;bottom:3.4rem;width:min(26rem,calc(100vw - 6.8rem))}
 .buy-platforms{left:3.4rem;bottom:calc(3.4rem + 4.3rem);width:min(26rem,calc(100vw - 6.8rem))}
+
+/* Pestañas magnéticas, nada desvanecidas */
+.buy-tabs button{opacity:1!important;color:#fff;transition:transform .18s ease-out,background-color .65s ease,color .65s ease;will-change:transform}
+.buy-tabs button.is-active{color:#241a2e}
