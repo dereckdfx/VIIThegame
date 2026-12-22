@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=menu-vii36">
+  <link rel="stylesheet" href="css/styles.css?v=menu-vii37">
 <style>
 .mobile-platform-logo{display:inline-block;width:25px;height:25px;object-fit:contain;filter:brightness(0) invert(1);vertical-align:middle}
 .first-screen .landing-platforms .platform-ps svg,.first-screen .landing-platforms .platform-xbox svg{display:none}
@@ -40,36 +40,26 @@
 .first-screen .scroll-chevron{order:4;position:static;transform:none;margin:48px auto 0}
 }
 </style>
+<style>
+.intro{background:#fff!important}
+.intro-pieces{position:relative;width:min(96vw,1200px);aspect-ratio:1665/944}
+.intro-piece{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;opacity:0;animation:intro-piece-in .5s ease forwards}
+@keyframes intro-piece-in{to{opacity:1}}
+</style>
 </head>
 <body class="is-intro">
   <div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Introducción">
-    <div class="intro-inner">
-      <svg class="intro-star" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="starStroke" x1="50" y1="10" x2="50" y2="86" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#ffd0ec"/>
-            <stop offset="55%" stop-color="#e8b0ff"/>
-            <stop offset="100%" stop-color="#b9a0ff"/>
-          </linearGradient>
-          <filter id="starGlow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="1.8" result="blur"/>
-            <feMerge>
-              <feMergeNode in="blur"/>
-              <feMergeNode in="SourceGraphic"/>
-            </feMerge>
-          </filter>
-          <filter id="sparkGlow" x="-80%" y="-80%" width="260%" height="260%">
-            <feGaussianBlur stdDeviation="2.6" result="blur"/>
-            <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0.35  0 1 0 0 0.15  0 0 1 0 0.45  0 0 0 1.4 0" result="tint"/>
-            <feMerge>
-              <feMergeNode in="tint"/>
-              <feMergeNode in="SourceGraphic"/>
-            </feMerge>
-          </filter>
-        </defs>
-        <path class="star-path star-draw" d="M 50.0,13.0 L 58.699,38.027 L 85.189,38.566 L 64.076,54.573 L 71.748,79.934 L 50.0,64.8 L 28.252,79.934 L 35.924,54.573 L 14.811,38.566 L 41.301,38.027 Z"/>
-        <path class="star-path star-spark" d="M 50.0,13.0 L 58.699,38.027 L 85.189,38.566 L 64.076,54.573 L 71.748,79.934 L 50.0,64.8 L 28.252,79.934 L 35.924,54.573 L 14.811,38.566 L 41.301,38.027 Z"/>
-      </svg>
+    <div class="intro-inner intro-pieces">
+      <img class="intro-piece" src="assets/intro/01_helicoptero.webp" alt="" style="animation-delay:0.00s">
+      <img class="intro-piece" src="assets/intro/02_protagonistas.webp" alt="" style="animation-delay:0.45s">
+      <img class="intro-piece" src="assets/intro/03_lancha.webp" alt="" style="animation-delay:0.90s">
+      <img class="intro-piece" src="assets/intro/04_hombre_traje.webp" alt="" style="animation-delay:1.35s">
+      <img class="intro-piece" src="assets/intro/05_mujer.webp" alt="" style="animation-delay:1.80s">
+      <img class="intro-piece" src="assets/intro/06_auto.webp" alt="" style="animation-delay:2.25s">
+      <img class="intro-piece" src="assets/intro/07_oklahoma.webp" alt="" style="animation-delay:2.70s">
+      <img class="intro-piece" src="assets/intro/08_hombre_gafas.webp" alt="" style="animation-delay:3.15s">
+      <img class="intro-piece" src="assets/intro/09_policia.webp" alt="" style="animation-delay:3.60s">
+      <img class="intro-piece" src="assets/intro/10_logo_VII.webp" alt="" style="animation-delay:4.05s">
     </div>
   </div>
 
