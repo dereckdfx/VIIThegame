@@ -2400,3 +2400,13 @@ body.is-menu .first-screen .logo {pointer-events:none;}
 .footer-rating-copy p{margin:0;font-size:13.5px;line-height:1.55;color:#f2eefc}
 .footer-rating-copy .footer-rating-note{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16);color:#cfc6ea}
 @media(max-width:560px){.footer-rating{gap:14px}.footer-rating-copy p{font-size:12.5px}}
+
+/* Brillo blanco sutil al pasar el mouse */
+.esrb-badge{position:relative;overflow:hidden}
+.esrb-badge::after{content:"";position:absolute;inset:-40% auto -40% -70%;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-18deg);opacity:0;pointer-events:none}
+.esrb-badge:hover::after,.esrb-badge:focus-visible::after{opacity:1;animation:esrb-shine .9s ease}
+@keyframes esrb-shine{from{left:-70%}to{left:130%}}
+.site-footer .news-box,.site-footer .footer-vii img{transition:filter .25s ease}
+.site-footer .news-box:hover{filter:brightness(1.12) drop-shadow(0 0 18px rgba(255,255,255,.10))}
+.site-footer .footer-vii img:hover{filter:brightness(1.15) drop-shadow(0 0 22px rgba(255,255,255,.16))}
+@media(prefers-reduced-motion:reduce){.esrb-badge:hover::after{animation:none;opacity:0}}
