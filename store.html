@@ -84,111 +84,9 @@ nav a:hover{color:#fff}
 .esrb img{width:64px}
 @media(max-width:900px){nav{display:none}.hero{grid-template-columns:1fr}.details{grid-template-columns:1fr}.topbar{padding:1rem 1.2rem;gap:1rem}.search{min-width:0}}
 .faq-list details{border-bottom:1px solid #3a3157;padding:1.1rem 0}.faq-list summary{cursor:pointer;font-weight:700;font-size:1.05rem}.faq-list p{margin-top:.7rem;color:#d8c9f5;line-height:1.6}.legal{margin-top:3rem;color:#b9aede;line-height:1.65}.legal h3{color:#fff;margin:1.6rem 0 .5rem}
-
-.mobile,.dots{display:none}
-section[id]{scroll-margin-top:160px}
-@media(max-width:1200px){
-  .topbar nav{display:none}.search{margin-left:auto}
-  .editions,.shot-grid,.video-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .edition .body{padding:1rem}.edition h3{font-size:1.4rem}
-  .section,.details,.tabs{margin-inline:5vw}
-  .hero{padding-inline:5vw}
-}
-@media(max-width:900px){
-  :root{--edge:7.5vw;--gap:16px;--card:calc(100vw - 2 * var(--edge));--ink:#1f1829}
-  body{background:var(--ink);color:#eae9ec;font:16px/1.5 "Helvetica Neue",Arial,sans-serif}
-  .mobile{display:block}
-  .topbar,.tabs,.hero h1 img,.viewall{display:none!important}
-  .bar{height:80px;background:black;color:white;display:flex;align-items:center;padding:0 var(--edge);gap:clamp(13px,5.3vw,24px)}
-  .bar>a,.bar summary{display:flex;align-items:center;color:inherit;text-decoration:none;cursor:pointer}
-  summary{list-style:none;cursor:pointer}
-  summary::-webkit-details-marker{display:none}
-  .bar svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
-  .bar .brand{margin-right:auto;font-size:24px;font-weight:bold;letter-spacing:-1px;gap:14px}
-  .brand b{font-size:30px;line-height:24px;border-right:1px solid #aaa;padding-right:10px}
-  .bar nav,.jump nav{position:absolute;z-index:4;left:var(--edge);right:var(--edge);display:grid;border-radius:14px;background:#352941;box-shadow:0 12px 30px #0005;padding:10px}
-  .bar nav{top:68px}
-  .bar nav a{display:block}
-  .mobile nav a{padding:10px 12px;color:white;text-decoration:none}
-  .bar input{width:100%;font:inherit;color:white;background:#21182c;border:1px solid #766988;border-radius:8px;padding:10px}
-  .hero{display:flex;flex-direction:column-reverse;gap:0;padding:0;background:none;color:white}
-  .hero::before{display:none}
-  .cover{width:100%;height:200px;background:white;display:grid;place-items:center;box-shadow:none}
-  .cover img{width:137px;height:169px;object-fit:cover}
-  .hero>div{width:var(--card)}
-  .hero h1{font-size:32px;line-height:40px;letter-spacing:-1px;margin:24px 0}
-  .hero h1 .mobile{display:block}
-  .hero h2{font-size:18px;line-height:24px;margin-bottom:13px;letter-spacing:-.45px}
-  .platforms{gap:8px;margin-bottom:24px}
-  .platforms button{height:32px;justify-content:center;background:none;padding:0 8px;border-radius:8px;border-color:#ffffff38;font-size:12px;gap:3px;letter-spacing:.3px}
-  .platforms button:first-child{width:min(96px,23vw);font-style:italic;font-weight:500;letter-spacing:2px}
-  .platforms button:nth-child(2){width:min(126px,36vw);font-size:10px;letter-spacing:-.35px;white-space:nowrap}
-  .platforms button:last-child{width:52px}
-  .platforms button img{height:12px}
-  .platforms button.is-active{background:#e9e9eb;color:black}
-  .buy{display:block;width:100%;background:#ffd5a9;color:black;padding:0 12px;min-height:48px;font-size:16px}
-  .esrb{margin-top:24px;background:#342d3c;border-radius:12px;gap:16px;padding:16px;align-items:center;min-height:112px;font-size:12px;line-height:18px;color:#e8e6ea}
-  .esrb img{width:48px;background:white}
-  .jump{margin:24px var(--edge) 0;position:relative}
-  .jump summary{padding:0 20px;background:#2c2039;font-size:14px;line-height:40px;font-weight:bold;border-radius:30px}
-  .jump nav{inset:44px 0 auto}
-  .jump summary:after,.faq-list summary:after,.section-head h2:after{content:'';display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-3px) rotate(45deg);margin-left:12px;flex:none}
-  details[open]>summary:after{transform:rotate(225deg)}
-  section[id]{scroll-margin-top:22px}
-  .details{display:block;margin:40px var(--edge) 0;color:#e4e1e6;font-size:16px;line-height:24px}
-  .meta{margin-top:26px}
-  .meta div{display:grid;grid-template-columns:37% 1fr;gap:10px;border-color:#ffffff26;padding:8px 0}
-  .meta b{min-width:0}.meta div:last-child{border:0}
-  .section{margin:80px var(--edge) 0}
-  .section h2,.legal h3:first-child{font-size:24px;letter-spacing:-.6px;line-height:32px}
-  .section-head,.section>h2{margin-bottom:30px!important}
-  .section-head h2:after{transform:translateY(-3px) rotate(-45deg);opacity:.75}
-  .video-grid,.shot-grid,.editions{margin-inline:calc(-1 * var(--edge));padding-inline:var(--edge);display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:var(--card);gap:var(--gap);overflow:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge);scrollbar-width:none}
-  .video-grid::-webkit-scrollbar,.editions::-webkit-scrollbar,.shot-grid::-webkit-scrollbar{display:none}
-  .video-card,.edition,.shot-grid figure:nth-child(4n+1){scroll-snap-align:start}
-  .shot-grid{grid-template-rows:auto auto;grid-auto-columns:calc((var(--card) - var(--gap))/2)}
-  .shot-grid img{aspect-ratio:16/9}
-  .play span{width:56px;height:56px;background:#ffffffbf}
-  .dots{display:flex;margin:32px auto 0;width:fit-content;padding:4px 8px;border-radius:20px;background:#2a2333}
-  .dots button{padding:0;width:24px;height:24px;border:none;background:transparent;cursor:pointer}
-  .dots button:before{content:'';display:block;margin:auto;width:8px;height:8px;border-radius:50%;background:#ffffff55}
-  .dots button[aria-current=true]:before{background:white}
-  .edition{background:linear-gradient(#824a72,#4e3258);border-radius:24px;display:flex;flex-direction:column}
-  .edition:nth-child(2){background:linear-gradient(#524566,#31283e)}
-  .edition:nth-child(3){background:linear-gradient(#664674,#402958)}
-  .edition .art{height:clamp(180px,47vw,280px);background:linear-gradient(#100c37aa,#f77e8a77),url(assets/store-hero.webp) center/cover;padding:6px 0 16px}
-  .edition .art small{display:block;font-size:9px;line-height:14px;letter-spacing:2px}
-  .edition .art img{margin:6px auto 0;height:calc(100% - 20px);width:auto;box-shadow:0 6px 25px #110b29aa}
-  .edition .body{padding:24px;display:flex;flex:1;flex-direction:column}
-  .edition h3{font-size:30px;letter-spacing:-1px;line-height:1.2}
-  .edition ul{line-height:1.5;margin-bottom:28px}
-  .edition li{margin-bottom:10px}
-  .edition .buy{margin-top:auto;text-align:left;padding-inline:24px}
-  .extras{display:grid;gap:16px;margin-top:40px}
-  .extras article{background:#332441;border-radius:24px;padding:24px}
-  .extras img{width:80px;display:block;margin-bottom:16px}
-  .extras h3{font-size:18px;margin:8px 0}
-  .extras a{display:flex;justify-content:space-between;background:#493a57;border-radius:28px;padding:12px 24px;margin-top:32px;font-weight:bold;color:white;text-decoration:none}
-  .faq-list details{border:none;background:#2a2333;border-radius:8px;margin-bottom:8px;padding:28px}
-  .faq-list summary{font-weight:400;font-size:16px;display:flex;align-items:center;justify-content:space-between}
-  .legal{margin:80px 0;color:#aaa3b2;font-size:12px;line-height:18px}
-  .legal h3{color:inherit;font-size:12px;margin:16px 0 0}
-  .legal h3:first-child{color:white;margin-bottom:24px}
-  .legal p:first-of-type{font-size:18px;line-height:27px;font-weight:600;color:#d8d3dc;margin-bottom:80px}
-  footer.mobile{background:#09080d;padding:56px 24px;text-align:center;font-size:14px}
-  footer a{display:block;color:inherit;margin:12px auto}
-  footer small{display:block;margin-top:24px;color:#aaa}
-}
 </style>
 </head>
 <body>
-<header class="mobile bar">
-  <details><summary aria-label="Abrir menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></summary><nav><a href="/">Inicio</a><a href="#detalles" class="is-active">Detalles del juego</a><a href="#videos">Videos</a><a href="#capturas">Capturas</a><a href="#ediciones">Comparar ediciones</a><a href="#faq">FAQ</a><a href="/novedades">Novedades</a></nav></details>
-  <a href="/" class="brand"><b>★</b>Store</a>
-  <details><summary aria-label="Buscar en la tienda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg></summary><nav><input type="search" placeholder="Buscar en la tienda" aria-label="Buscar secciones"><a href="#detalles" class="is-active">Detalles del juego</a><a href="#videos">Videos</a><a href="#capturas">Capturas</a><a href="#ediciones">Comparar ediciones</a><a href="#faq">FAQ</a><small hidden>Sin resultados</small></nav></details>
-  <a href="#faq" aria-label="Ayuda con mi cuenta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20a7 7 0 0 1 14 0M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg></a>
-  <a href="#ediciones" aria-label="Ediciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12q0 2-2 2H6q-2 0-2-2ZM9 10V6a3 3 0 0 1 6 0v4"/></svg></a>
-</header>
 <header class="topbar">
   <a class="logo" href="index.html"><span class="star">★</span><span class="sep"></span>Store</a>
   <nav>
@@ -199,7 +97,7 @@ section[id]{scroll-margin-top:160px}
 </header>
 <section class="hero">
   <div>
-    <h1><span class="mobile">VII</span><img src="assets/VII.png" alt="VII" style="width:min(13rem,60vw);display:block"></h1>
+    <h1><img src="assets/VII.png" alt="VII" style="width:min(13rem,60vw);display:block"></h1>
     <h2>Selecciona tu plataforma</h2>
     <div class="platforms">
       <button type="button" class="is-active"><img src="assets/playstation.webp" alt="">PS5</button>
@@ -210,7 +108,6 @@ section[id]{scroll-margin-top:160px}
   </div>
   <figure class="cover"><img src="assets/oklahoma-mobile.webp" alt="Portada de VII"></figure>
 </section>
-<details class="mobile jump"><summary>Ir a</summary><nav><a href="#detalles" class="is-active">Detalles del juego</a><a href="#videos">Videos</a><a href="#capturas">Capturas</a><a href="#ediciones">Comparar ediciones</a><a href="#faq">FAQ</a></nav></details>
 <div class="tabs" id="tabs"><span class="pill" id="tab-pill"></span>
   <a href="#detalles" class="is-active">Detalles del juego</a><a href="#videos">Videos</a><a href="#capturas">Capturas</a><a href="#ediciones">Comparar ediciones</a><a href="#faq">FAQ</a>
 </div>
@@ -267,16 +164,11 @@ section[id]{scroll-margin-top:160px}
       <button type="button" class="buy">Comprar ahora ↗</button></div></article>
   </div>
 </section>
-<section class="mobile section extras" aria-label="Información de las ediciones">
-  <article><img src="assets/oklahoma-mobile.webp" alt="Portada de VII"><h3>Versión física con código en caja</h3><p>La caja contiene un código de descarga. No incluye disco.</p><a href="#caja">Más información <span>↘</span></a></article>
-  <article><h3>Deluxe Edition</h3><p>Consulta qué incluye esta edición de VII.</p><a href="#ediciones">Comparar ediciones <span>↗</span></a></article>
-  <article><h3>Paquete Oklahoma Clásico</h3><p>Conoce los artículos de colección de Oklahoma.</p><a href="#paquete">Ver detalles <span>↘</span></a></article>
-</section>
 <section class="section" id="faq">
   <h2 style="margin-bottom:1.6rem">FAQ</h2>
   <div class="faq-list">
-    <details id="paquete"><summary>¿Qué incluye el Paquete Oklahoma Clásico?</summary><p>Contenido exclusivo de Oklahoma para tu partida: variantes de armas personalizadas y artículos especiales de colección.</p></details>
-    <details id="caja"><summary>¿Qué es un código en caja?</summary><p>Es una caja física que trae un código de 12 caracteres para reservar y activar tu acceso a VII, sin disco.</p></details>
+    <details><summary>¿Qué incluye el Paquete Oklahoma Clásico?</summary><p>Contenido exclusivo de Oklahoma para tu partida: variantes de armas personalizadas y artículos especiales de colección.</p></details>
+    <details><summary>¿Qué es un código en caja?</summary><p>Es una caja física que trae un código de 12 caracteres para reservar y activar tu acceso a VII, sin disco.</p></details>
     <details><summary>¿Cuándo se envía el código en caja?</summary><p>Los códigos se asignan por persona y caducan en 1 día si no los reservas. Resérvalo en cuanto lo recibas.</p></details>
     <details><summary>¿Cómo puedo seguir el estado de envío de mi compra física?</summary><p>Te avisaremos por correo cuando tu compra física salga y cuando esté en camino.</p></details>
     <details><summary>¿Qué bonos trae la mejora a Deluxe Edition y cómo los consigo?</summary><p>La Deluxe Edition incluye el contenido exclusivo de Oklahoma y las variantes de armas personalizadas. Se activan con tu código al reservar.</p></details>
@@ -294,8 +186,6 @@ section[id]{scroll-margin-top:160px}
     <p>La compra otorga una licencia del producto digital sujeta a los Términos de servicio y la Política de privacidad de VII. Ciertas funciones, contenido o servicios pueden requerir conexión a internet, registro de cuenta, código de serie de un solo uso o cargos adicionales; pueden no estar disponibles para todos los usuarios ni en todo momento. Este juego es ficticio; cualquier parecido con lugares, personas o entidades reales es coincidencia y no implica patrocinio ni respaldo de terceros.</p>
   </div>
 </section>
-<footer class="mobile"><p>◎ &nbsp; Español (México)</p>
-<a href="#faq">Preguntas frecuentes</a><a href="/privacidad">Política de privacidad</a><a href="/legal">Aviso legal</a><a href="/cookies">Cookies</a><small>© 2026 VII · Crockstar Games</small></footer>
 <div class="code-modal" id="code-modal" hidden>
   <div class="code-card">
     <button type="button" class="code-close" data-code-close aria-label="Cerrar">×</button>
@@ -320,51 +210,6 @@ section[id]{scroll-margin-top:160px}
 @keyframes pane-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 </style>
 <script>
-const mobile = matchMedia('(max-width:900px)');
-const rating = document.querySelector('.esrb');
-const menus = document.querySelectorAll('.bar details,.jump');
-document.addEventListener('click', e=>{
-  menus.forEach(menu=>{if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false});
-});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')menus.forEach(menu=>menu.open=false)});
-const search=document.querySelector('.bar input');
-search.oninput=()=>{
-  const items=[...search.parentNode.querySelectorAll('a')];
-  items.forEach(link=>link.style.display=link.textContent.toLowerCase().includes(search.value.trim().toLowerCase())?'':'none');
-  search.parentNode.querySelector('small').hidden=items.some(link=>!link.style.display);
-};
-function placeRating(){
-  if(mobile.matches)document.querySelector('.hero>div').append(rating);
-  else document.querySelector('.meta').before(rating);
-}
-placeRating();
-mobile.addEventListener('change',placeRating);
-for(const rail of document.querySelectorAll('.video-grid,.shot-grid,.editions')){
-  const dots=document.createElement('div');
-  dots.className='dots';
-  rail.after(dots);
-  const perPage=rail.matches('.shot-grid')?4:1;
-  const pages=[...rail.children].filter((el,i)=>i%perPage===0);
-  function go(i){
-    rail.scrollTo({left:pages[i].offsetLeft-pages[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
-  }
-  pages.forEach((el,i)=>{
-    const button=document.createElement('button');
-    button.ariaLabel=rail.parentElement.querySelector('h2').textContent+' · '+(i+1)+' de '+pages.length;
-    button.onclick=()=>go(i);
-    dots.append(button);
-  });
-  function update(){
-    const page=Math.round(rail.scrollLeft/((rail.scrollWidth-rail.clientWidth)/(pages.length-1)||1));
-    [...dots.children].forEach((dot,i)=>dot.setAttribute('aria-current',String(i===page)));
-  }
-  rail.addEventListener('scroll',update,{passive:true});
-  addEventListener('resize',update);
-  update();
-}
-function openInfo(){if(['#paquete','#caja'].includes(location.hash))document.querySelector(location.hash).open=true}
-addEventListener('hashchange',openInfo);openInfo();
-
 var tabLinks=document.querySelectorAll('#tabs a');
 function movePill(){dispatchEvent(new Event('scroll'))}addEventListener('resize',movePill);setTimeout(movePill,60);
 addEventListener('scroll',function(){var cur='detalles';['detalles','videos','capturas','ediciones','faq'].forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<220)cur=id});
@@ -390,6 +235,11 @@ codeModal.querySelector('[data-code-send]').addEventListener('click',async funct
  }catch(e){msg.textContent='No se pudo conectar. Inténtalo otra vez.'}
 });
 document.querySelectorAll('.platforms button').forEach(function(b){b.addEventListener('click',function(){
+var tabLinks=document.querySelectorAll('#tabs a');
+function movePill(){dispatchEvent(new Event('scroll'))}addEventListener('resize',movePill);setTimeout(movePill,60);
+addEventListener('scroll',function(){var cur='detalles';['detalles','videos','capturas','ediciones','faq'].forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<220)cur=id});
+tabLinks.forEach(function(a){var on=a.getAttribute('href')==='#'+cur;a.classList.toggle('is-active',on);
+if(on){var pill=document.getElementById('tab-pill');pill.style.width=a.offsetWidth+'px';pill.style.transform='translateX('+(a.offsetLeft-19)+'px)'}})},{passive:true});
 document.querySelectorAll('.platforms button').forEach(function(x){x.classList.toggle('is-active',x===b)})})});
 </script>
 </body>
