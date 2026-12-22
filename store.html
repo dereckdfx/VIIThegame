@@ -152,12 +152,58 @@ nav a:hover{color:#fff}
   </div>
 </section>
 <section class="section" id="faq"><h2>Preguntas frecuentes</h2><p style="margin-top:1rem;line-height:1.7">VII llega el 25 de diciembre de 2026 a PS5, Xbox Series X|S y PC.</p></section>
+<div class="code-modal" id="code-modal" hidden>
+  <div class="code-card">
+    <button type="button" class="code-close" data-code-close aria-label="Cerrar">×</button>
+    <h2>Reserva tu acceso</h2>
+    <p>Ingresa tu código de 12 caracteres. Si no lo reservas, tu código caduca en 1 día.</p>
+    <input id="code-input" type="text" maxlength="14" autocomplete="off" placeholder="XXXX-XXXX-XXXX">
+    <input id="code-email" type="email" autocomplete="email" placeholder="Tu correo (opcional)">
+    <button type="button" class="buy" data-code-send>Reservar con mi código</button>
+    <p class="code-msg" data-code-msg></p>
+  </div>
+</div>
+<style>
+.code-modal{position:fixed;inset:0;z-index:50;background:rgba(5,5,12,.82);display:grid;place-content:center;padding:1rem}
+.code-modal[hidden]{display:none}
+.code-card{position:relative;background:#241d42;border-radius:1.4rem;padding:2.4rem;width:min(26rem,92vw);display:grid;gap:1rem;animation:pane-up .5s cubic-bezier(.22,1,.36,1)}
+.code-card h2{font-size:1.6rem}
+.code-card p{color:#d8c9f5;line-height:1.55}
+.code-card input{font:inherit;padding:.95rem 1rem;border-radius:.8rem;border:2px solid #4a3670;background:#17132b;color:#fff}
+#code-input{letter-spacing:.18em;text-transform:uppercase;font-size:1.15rem;text-align:center}
+.code-close{position:absolute;top:1rem;right:1rem;width:2.6rem;height:2.6rem;border-radius:50%;border:0;background:#3a2f47;color:#f3c6e4;font-size:1.3rem;cursor:pointer}
+.code-msg{min-height:1.4em;font-weight:700}
+@keyframes pane-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
 <script>
 var tabLinks=document.querySelectorAll('#tabs a');
 function movePill(){dispatchEvent(new Event('scroll'))}addEventListener('resize',movePill);setTimeout(movePill,60);
 addEventListener('scroll',function(){var cur='detalles';['detalles','videos','capturas','ediciones','faq'].forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<220)cur=id});
 tabLinks.forEach(function(a){var on=a.getAttribute('href')==='#'+cur;a.classList.toggle('is-active',on);
 if(on){var pill=document.getElementById('tab-pill');pill.style.width=a.offsetWidth+'px';pill.style.transform='translateX('+(a.offsetLeft-19)+'px)'}})},{passive:true});
+var codeModal=document.getElementById('code-modal');
+document.querySelectorAll('.buy').forEach(function(b){if(!b.hasAttribute('data-code-send'))b.addEventListener('click',function(){codeModal.hidden=false;document.getElementById('code-input').focus()})});
+codeModal.querySelector('[data-code-close]').addEventListener('click',function(){codeModal.hidden=true});
+codeModal.addEventListener('click',function(e){if(e.target===codeModal)codeModal.hidden=true});
+codeModal.querySelector('[data-code-send]').addEventListener('click',async function(){
+ var msg=codeModal.querySelector('[data-code-msg]');
+ var codigo=document.getElementById('code-input').value.replace(/[^A-Za-z0-9]/g,'').toUpperCase();
+ if(codigo.length!==12){msg.textContent='El código debe tener 12 caracteres.';return}
+ msg.textContent='Reservando…';
+ try{
+  var cfg=window.VII_SUPABASE;
+  var client=window.supabase.createClient(cfg.url,cfg.anonKey);
+  var r=await client.rpc('reservar_codigo',{p_codigo:codigo,p_email:document.getElementById('code-email').value||null});
+  if(r.error)throw r.error;
+  var res=r.data;
+  if(res&&res.indexOf('ok:')===0){var partes=res.split(':');msg.textContent='🖤 Acceso reservado para '+partes[1]+' · '+partes[2]+'.'}
+  else if(res==='expirado')msg.textContent='Tu código caducó: pasó 1 día sin reservarlo.';
+  else if(res==='ya_reservado')msg.textContent='Ese código ya fue reservado.';
+  else msg.textContent='Ese código no existe. Revisa que esté bien escrito.';
+ }catch(e){msg.textContent='Todavía no está configurado en Supabase. Corre el SQL de supabase-codigos.sql.'}
+});
 document.querySelectorAll('.platforms button').forEach(function(b){b.addEventListener('click',function(){
 var tabLinks=document.querySelectorAll('#tabs a');
 function movePill(){dispatchEvent(new Event('scroll'))}addEventListener('resize',movePill);setTimeout(movePill,60);
