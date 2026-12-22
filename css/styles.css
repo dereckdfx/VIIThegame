@@ -2454,3 +2454,17 @@ body.header-in .promo-banner{transition:opacity .7s ease,transform .7s cubic-bez
 .promo-banner,.site-header{transition:opacity .45s ease,transform .45s ease}
 body.is-menu .promo-banner{opacity:0!important;transform:translateY(-110%)!important;pointer-events:none!important}
 body.is-menu .site-header{opacity:0!important;transform:translateY(-14px)!important;pointer-events:none!important}
+
+/* Header estilo captura: atardecer animado en loop, siluetas de Oklahoma */
+.promo-banner{background:linear-gradient(90deg,#a86bb8,#e79cae 26%,#ffc39b 50%,#e79cae 74%,#a86bb8);background-size:220% 100%;animation:banner-sunset 16s ease-in-out infinite;border-top:0;box-shadow:inset 0 -3px 0 rgba(24,16,38,.85)}
+@keyframes banner-sunset{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.banner-art>g{fill:#4a2c50;opacity:.82}
+.banner-art .ok-sway{animation:ok-wind 6s ease-in-out infinite alternate}
+.banner-art g:nth-child(2) .ok-sway{animation-duration:7.5s;animation-delay:-2s}
+.banner-art g:nth-child(4) .ok-sway{animation-duration:5.2s;animation-delay:-1s}
+.banner-art g:nth-child(6) .ok-sway{animation-duration:8s;animation-delay:-3s}
+.banner-art .ok-bird{animation:ok-flight-loop 18s linear infinite}
+@keyframes ok-flight-loop{0%{transform:translate(-520px,6px) rotate(-5deg)}55%{transform:translate(120px,-6px) rotate(3deg) scaleY(.82)}100%{transform:translate(620px,4px) rotate(-4deg)}}
+.banner-text{color:#3d2340;letter-spacing:.32em}
+@media(prefers-reduced-motion:reduce){.promo-banner,.banner-art .ok-bird{animation:none}}
+.is-reduced-motion .promo-banner,.is-reduced-motion .banner-art .ok-bird{animation:none}
