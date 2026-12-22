@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=menu-vii42">
+  <link rel="stylesheet" href="css/styles.css?v=menu-vii43">
 <style>
 .mobile-platform-logo{display:inline-block;width:25px;height:25px;object-fit:contain;filter:brightness(0) invert(1);vertical-align:middle}
 .first-screen .landing-platforms .platform-ps svg,.first-screen .landing-platforms .platform-xbox svg{display:none}
@@ -42,8 +42,7 @@
 </style>
 <style>
 .intro{display:grid!important;place-items:center}.intro>.intro-inner:first-child{position:absolute;inset:0;display:grid;place-items:center}.intro-star{margin:auto;width:min(14vw,3.8rem)!important;height:auto}
-.intro-pieces{position:absolute;inset:0;margin:auto;height:fit-content;width:min(96vw,1200px);aspect-ratio:1665/944;background:#fff;border-radius:6px;overflow:hidden;opacity:0;animation:intro-pieces-in .45s ease 2.55s forwards}
-@keyframes intro-pieces-in{to{opacity:1}}
+.poster-frame{position:relative;background:#fff}.poster-frame picture{visibility:hidden}.poster-pieces{position:absolute;inset:0;background:#fff;overflow:hidden}
 .intro-star{position:absolute;inset:0;margin:auto;width:min(34vmin,300px);height:min(34vmin,300px);z-index:2;animation:intro-star-out .6s ease 1.5s forwards}
 @keyframes intro-star-out{to{opacity:0;transform:scale(1.15)}}
 .intro-piece{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;opacity:0;animation:intro-piece-in .25s ease forwards}
@@ -80,18 +79,6 @@
         <path class="star-path star-spark" d="M 50.0,13.0 L 58.699,38.027 L 85.189,38.566 L 64.076,54.573 L 71.748,79.934 L 50.0,64.8 L 28.252,79.934 L 35.924,54.573 L 14.811,38.566 L 41.301,38.027 Z"/>
       </svg>
     </div>
-    <div class="intro-inner intro-pieces">
-      <img class="intro-piece" src="assets/intro/01_helicoptero.webp" alt="" style="animation-delay:2.70s">
-      <img class="intro-piece" src="assets/intro/02_protagonistas.webp" alt="" style="animation-delay:2.88s">
-      <img class="intro-piece" src="assets/intro/03_lancha.webp" alt="" style="animation-delay:3.06s">
-      <img class="intro-piece" src="assets/intro/04_hombre_traje.webp" alt="" style="animation-delay:3.24s">
-      <img class="intro-piece" src="assets/intro/05_mujer.webp" alt="" style="animation-delay:3.42s">
-      <img class="intro-piece" src="assets/intro/06_auto.webp" alt="" style="animation-delay:3.60s">
-      <img class="intro-piece" src="assets/intro/07_oklahoma.webp" alt="" style="animation-delay:3.78s">
-      <img class="intro-piece" src="assets/intro/08_hombre_gafas.webp" alt="" style="animation-delay:3.96s">
-      <img class="intro-piece" src="assets/intro/09_policia.webp" alt="" style="animation-delay:4.14s">
-      <img class="intro-piece" src="assets/intro/10_logo_VII.webp" alt="" style="animation-delay:4.32s">
-    </div>
   </div>
 
   <div class="first-screen" id="inicio">
@@ -125,6 +112,18 @@
             <source srcset="assets/oklahoma.svg?v=nopanel3" type="image/svg+xml">
             <img src="assets/oklahoma.svg?v=nopanel3" alt="Collage al atardecer: un helicóptero sobre la ciudad, una pareja, un yate junto al muelle, un letrero de Oklahoma y un siete romano en el centro." width="1665" height="944" fetchpriority="high" decoding="async" data-hero-image>
           </picture>
+          <div class="poster-pieces">
+      <img class="intro-piece" src="assets/intro/01_helicoptero.webp" alt="" style="animation-delay:3.10s">
+      <img class="intro-piece" src="assets/intro/02_protagonistas.webp" alt="" style="animation-delay:3.28s">
+      <img class="intro-piece" src="assets/intro/03_lancha.webp" alt="" style="animation-delay:3.46s">
+      <img class="intro-piece" src="assets/intro/04_hombre_traje.webp" alt="" style="animation-delay:3.64s">
+      <img class="intro-piece" src="assets/intro/05_mujer.webp" alt="" style="animation-delay:3.82s">
+      <img class="intro-piece" src="assets/intro/06_auto.webp" alt="" style="animation-delay:4.00s">
+      <img class="intro-piece" src="assets/intro/07_oklahoma.webp" alt="" style="animation-delay:4.18s">
+      <img class="intro-piece" src="assets/intro/08_hombre_gafas.webp" alt="" style="animation-delay:4.36s">
+      <img class="intro-piece" src="assets/intro/09_policia.webp" alt="" style="animation-delay:4.54s">
+      <img class="intro-piece" src="assets/intro/10_logo_VII.webp" alt="" style="animation-delay:4.72s">
+          </div>
         </div>
       </figure>
 
