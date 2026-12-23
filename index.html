@@ -50,6 +50,76 @@
 .intro-piece{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;opacity:0;animation:intro-piece-in .25s ease forwards}
 @keyframes intro-piece-in{to{opacity:1}}
 </style>
+  <style>
+    .doomsday-countdown {
+      margin-top: var(--header-h);
+      padding: clamp(2.25rem, 5vw, 5rem) 3%;
+      text-align: center;
+      color: white;
+      background: radial-gradient(ellipse at center, #010907e6 0%, #010907ba 62%, #01090740 100%),
+                  #04140a url('assets/countdown-fondo.webp') center / cover;
+      text-shadow: 0 2px 8px #000;
+      font-family: "Outfit", Arial, sans-serif;
+    }
+    .doomsday-countdown h2 {
+      margin: 0;
+      font: 700 clamp(1.25rem, 4.6vw, 3rem)/1.2 "Outfit", Arial, sans-serif;
+      letter-spacing: .07em;
+      text-wrap: balance;
+    }
+    .doomsday-countdown [data-countdown] {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      max-width: 64rem;
+      margin: clamp(1.4rem, 3vw, 2.5rem) auto;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(1.75rem, 9vw, 6.5rem);
+      line-height: 1;
+    }
+    .countdown-unit { position: relative; }
+    .countdown-unit + .countdown-unit::before {
+      content: ":";
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform: translateX(-50%);
+      font-size: .6em;
+      line-height: 1.55;
+      color: #addec2;
+    }
+    .countdown-unit span {
+      display: block;
+      margin-top: .55rem;
+      font: 700 clamp(.68rem, 1.8vw, 1.125rem)/1.3 Arial, sans-serif;
+      letter-spacing: .06em;
+    }
+    .doomsday-countdown time {
+      display: block;
+      font-size: clamp(.9rem, 2vw, 1.35rem);
+      font-weight: 600;
+      letter-spacing: .05em;
+      line-height: 1.6;
+      color: #dcffea;
+    }
+    .doomsday-countdown time span { white-space: nowrap; }
+    .doomsday-countdown + .landing { margin-top: 1.5rem; }
+    body.banner-hidden .first-screen .site-header.over-countdown {
+      background: #10111c;
+    }
+    @media (max-width: 40rem) {
+      .doomsday-countdown [data-countdown] {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        row-gap: 1.4rem;
+        font-size: clamp(2.25rem, 12vw, 4rem);
+      }
+      .countdown-unit { grid-column: span 2; }
+      .countdown-unit:nth-child(4) { grid-column: 2 / span 2; }
+      .countdown-unit:nth-child(4)::before { display: none; }
+      .countdown-unit span { font-size: clamp(.72rem, 3vw, .9rem); }
+      .doomsday-countdown time span { display: block; }
+      .doomsday-countdown time i { display: none; }
+    }
+  </style>
 </head>
 <body class="is-intro">
   <div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Introducción">
@@ -105,13 +175,42 @@
         </button>
       </div>
     </header>
-<section class="doomsday-countdown" style="position:relative;text-align:center;color:#fff;padding:1.6rem 1rem 1.4rem;margin-top:4.5rem;background:#04140a url('assets/countdown-fondo.webp') center/cover">
-<p style="letter-spacing:.18em;font-weight:800;margin:0 0 .4rem;font-size:.95rem">DOOMSDAY IS COMING</p>
-<div data-countdown style="font-size:clamp(1.6rem,6vw,3rem);font-weight:800;letter-spacing:.08em;line-height:1.1">00 : 00 : 00 : 00 : 00</div>
-<p style="letter-spacing:.12em;font-size:.65rem;margin:.3rem 0 .6rem">MESES &nbsp; DÍAS &nbsp; HORAS &nbsp; MINUTOS &nbsp; SEGUNDOS</p>
-<p style="letter-spacing:.12em;font-size:.8rem;margin:0">25 DE DICIEMBRE DE 2026 • 11 PM PST</p>
-</section>
-<script>(function(){var el=document.querySelector('[data-countdown]');if(!el)return;var target=new Date('2026-12-25T23:00:00-08:00');function tick(){var d=Math.max(0,target-new Date());var s=Math.floor(d/1000);var meses=Math.floor(s/2592000);s%=2592000;var dias=Math.floor(s/86400);s%=86400;var h=Math.floor(s/3600);s%=3600;var m=Math.floor(s/60);var seg=s%60;function p(n){return String(n).padStart(2,'0')}el.textContent=p(meses)+' : '+p(dias)+' : '+p(h)+' : '+p(m)+' : '+p(seg)}tick();setInterval(tick,1000)})();</script>
+    <section class="doomsday-countdown" aria-labelledby="doomsday-title">
+      <h2 id="doomsday-title" lang="en">DOOMSDAY IS COMING</h2>
+      <div data-countdown role="timer">
+        <div class="countdown-unit"><strong>00</strong><span>MESES</span></div>
+        <div class="countdown-unit"><strong>00</strong><span>DÍAS</span></div>
+        <div class="countdown-unit"><strong>00</strong><span>HORAS</span></div>
+        <div class="countdown-unit"><strong>00</strong><span>MINUTOS</span></div>
+        <div class="countdown-unit"><strong>00</strong><span>SEGUNDOS</span></div>
+      </div>
+      <time datetime="2026-12-25T23:00:00-08:00">25 DE DICIEMBRE DE 2026 <i aria-hidden="true">•</i> <span>11 PM PST</span></time>
+    </section>
+    <script>
+      (() => {
+        const section = document.querySelector('.doomsday-countdown');
+        const header = document.querySelector('.site-header');
+        if (header && 'IntersectionObserver' in window) {
+          new IntersectionObserver(([entry]) => {
+            header.classList.toggle('over-countdown', entry.isIntersecting);
+          }).observe(section);
+        }
+        const fields = section.querySelectorAll('[data-countdown] strong');
+        const target = Date.parse(section.querySelector('time').dateTime);
+        const units = [2592000, 86400, 3600, 60, 1];
+        function tick() {
+          const remaining = Math.max(0, target - Date.now());
+          let seconds = Math.ceil(remaining / 1000);
+          fields.forEach((field, index) => {
+            const value = String(Math.floor(seconds / units[index])).padStart(2, '0');
+            if (field.textContent !== value) field.textContent = value;
+            seconds %= units[index];
+          });
+          if (remaining > 0) setTimeout(tick, remaining % 1000 || 1000);
+        }
+        tick();
+      })();
+    </script>
 
     <section class="landing" aria-label="Portada">
       <figure class="poster" data-poster>
