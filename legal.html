@@ -34,6 +34,13 @@
       </button>
     </div>
   </header>
+<section class="doomsday-countdown" style="position:relative;text-align:center;color:#fff;padding:3rem 1rem;background:#04140a url('assets/countdown-doomsday.webp') center/cover">
+<p style="letter-spacing:.3em;font-weight:800;margin:0 0 .8rem">DOOMSDAY IS COMING</p>
+<div data-countdown style="font-size:clamp(2rem,7vw,4rem);font-weight:800;letter-spacing:.15em">00 : 00 : 00 : 00 : 00</div>
+<p style="letter-spacing:.25em;font-size:.75rem">MESES &nbsp; DÍAS &nbsp; HORAS &nbsp; MINUTOS &nbsp; SEGUNDOS</p>
+<p style="letter-spacing:.25em">25 DE DICIEMBRE DE 2026 • 11 PM PST</p>
+</section>
+<script>(function(){var el=document.querySelector('[data-countdown]');if(!el)return;var target=new Date('2026-12-25T23:00:00-08:00');function tick(){var d=Math.max(0,target-new Date());var s=Math.floor(d/1000);var meses=Math.floor(s/2592000);s%=2592000;var dias=Math.floor(s/86400);s%=86400;var h=Math.floor(s/3600);s%=3600;var m=Math.floor(s/60);var seg=s%60;function p(n){return String(n).padStart(2,'0')}el.textContent=p(meses)+' : '+p(dias)+' : '+p(h)+' : '+p(m)+' : '+p(seg)}tick();setInterval(tick,1000)})();</script>
   <nav class="menu" id="menu" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="menu-title">
     <div class="menu-art">
       <picture>

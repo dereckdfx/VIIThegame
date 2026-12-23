@@ -105,6 +105,13 @@
         </button>
       </div>
     </header>
+<section class="doomsday-countdown" style="position:relative;text-align:center;color:#fff;padding:3rem 1rem;background:#04140a url('assets/countdown-doomsday.webp') center/cover">
+<p style="letter-spacing:.3em;font-weight:800;margin:0 0 .8rem">DOOMSDAY IS COMING</p>
+<div data-countdown style="font-size:clamp(2rem,7vw,4rem);font-weight:800;letter-spacing:.15em">00 : 00 : 00 : 00 : 00</div>
+<p style="letter-spacing:.25em;font-size:.75rem">MESES &nbsp; DÍAS &nbsp; HORAS &nbsp; MINUTOS &nbsp; SEGUNDOS</p>
+<p style="letter-spacing:.25em">25 DE DICIEMBRE DE 2026 • 11 PM PST</p>
+</section>
+<script>(function(){var el=document.querySelector('[data-countdown]');if(!el)return;var target=new Date('2026-12-25T23:00:00-08:00');function tick(){var d=Math.max(0,target-new Date());var s=Math.floor(d/1000);var meses=Math.floor(s/2592000);s%=2592000;var dias=Math.floor(s/86400);s%=86400;var h=Math.floor(s/3600);s%=3600;var m=Math.floor(s/60);var seg=s%60;function p(n){return String(n).padStart(2,'0')}el.textContent=p(meses)+' : '+p(dias)+' : '+p(h)+' : '+p(m)+' : '+p(seg)}tick();setInterval(tick,1000)})();</script>
 
     <section class="landing" aria-label="Portada">
       <figure class="poster" data-poster>
@@ -761,6 +768,7 @@
         <button type="button" class="buy-edition is-active" data-theme="deluxe" data-edition="Deluxe Edition" data-desc="Todo el contenido Standard, vehículo Vortex GT, apartamento en Downtown, Garage Deluxe, ropa Midnight, banda sonora digital y misiones adicionales."><strong>Deluxe<br>Edition</strong><small>Digital</small></button>
         <button type="button" class="buy-edition" data-theme="standard" data-edition="Standard Edition" data-desc="Juego base completo, modo historia, mundo abierto de Oklahoma, 24 estaciones de radio y exploración libre."><strong>Standard<br>Edition</strong><small>Digital o código</small></button>
         <button type="button" class="buy-edition" data-theme="s67" data-edition="67 Edition" data-desc="Edición especial: todo Deluxe, ’67 Monarch, Mansión Route 67, ropa SIX SEVEN, radio 67 FM, libro de arte e insignia de fundador 67."><strong>67<br>Edition</strong><small>Digital</small></button>
+        <button type="button" class="buy-edition" data-theme="doomsday" data-edition="Doomsday Edition" data-desc="Edición especial Doomsday. DOOMSDAY IS COMING — 25 de diciembre de 2026, 11 PM PST."><strong>Doomsday<br>Edition</strong><small>Digital</small></button>
       </div>
       <p class="buy-desc" data-buy-desc>La edición definitiva de VII en Oklahoma: el juego completo con contenido exclusivo entrelazado en toda la historia.</p>
       <h3>Esta edición incluye</h3>
@@ -800,7 +808,7 @@ m.querySelectorAll('[data-buy-tab]').forEach(function(b){b.addEventListener('cli
 m.querySelectorAll('.buy-edition').forEach(function(b){b.addEventListener('click',function(){
  m.querySelectorAll('.buy-edition').forEach(function(x){x.classList.toggle('is-active',x===b)});
  m.querySelector('[data-buy-desc]').textContent=b.dataset.desc;m.dataset.theme=b.dataset.theme;
- m.querySelector('[data-buy-cover-label]').textContent=b.dataset.edition.toUpperCase();m.querySelector('.buy-cover img').src=b.dataset.theme==='s67'?'assets/edicion-67.webp':b.dataset.theme==='standard'?'assets/edicion-standard.webp':'assets/oklahoma-mobile.webp'})});
+ m.querySelector('[data-buy-cover-label]').textContent=b.dataset.edition.toUpperCase();m.querySelector('.buy-cover img').src=b.dataset.theme==='s67'?'assets/edicion-67.webp':b.dataset.theme==='standard'?'assets/edicion-standard.webp':b.dataset.theme==='doomsday'?'assets/edicion-doomsday.webp':'assets/oklahoma-mobile.webp'})});
 var platforms=m.querySelector('[data-buy-platforms]');var buyBtn=m.querySelector('[data-buy-now]');var storeOpen=false;
 var animando=false;buyBtn.addEventListener('click',function(){if(animando)return;animando=true;setTimeout(function(){animando=false},700);
  if(!storeOpen){storeOpen=true;platforms.hidden=false;m.classList.add('is-dimmed');buyBtn.classList.add('morph');setTimeout(function(){buyBtn.textContent='×';buyBtn.classList.add('is-x');buyBtn.classList.remove('morph')},220);requestAnimationFrame(function(){platforms.classList.add('is-open')})}
