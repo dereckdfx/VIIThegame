@@ -107,17 +107,23 @@
       background: #10111c;
     }
     @media (max-width: 40rem) {
-      .doomsday-countdown [data-countdown] {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        row-gap: 1.4rem;
-        font-size: clamp(2.25rem, 12vw, 4rem);
+      .doomsday-countdown {
+        padding-inline: 2%;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
       }
-      .countdown-unit { grid-column: span 2; }
-      .countdown-unit:nth-child(4) { grid-column: 2 / span 2; }
-      .countdown-unit:nth-child(4)::before { display: none; }
-      .countdown-unit span { font-size: clamp(.72rem, 3vw, .9rem); }
-      .doomsday-countdown time span { display: block; }
-      .doomsday-countdown time i { display: none; }
+      .doomsday-countdown h2 { font-size: 6vw; }
+      .doomsday-countdown [data-countdown] { font-size: 10.5vw; }
+      .countdown-unit span {
+        font-size: min(2.75vw, .9rem);
+        letter-spacing: 0;
+        white-space: nowrap;
+      }
+      .doomsday-countdown time {
+        font-size: min(3.85vw, 1.1rem);
+        letter-spacing: .03em;
+        white-space: nowrap;
+      }
     }
   </style>
 </head>
