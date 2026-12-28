@@ -56,8 +56,8 @@
       reserve: "Reservar ahora",
       seeAll: "Ver todo →",
       seeMore: "Ver más →",
-      soon: "25 dic 2026",
-      soonToast: "25 dic 2026. Esta sección se publicará aquí.",
+      soon: "1 ene 2027",
+      soonToast: "1 ene 2027. Esta sección se publicará aquí.",
       trailerLede: "Mientras llega el tráiler, puedes reproducir este recorte animado de la portada.",
       welcome: "Bienvenido a Oklahoma City",
       privacy: "Aviso de privacidad",
@@ -73,7 +73,7 @@
       newsBoxTitle: "Recibe las noticias de VII",
       newsBoxNote: "Solo se guarda en este dispositivo. No es un boletín oficial.",
       formNote: "Este aviso es solo de esta página de fan. No está vinculado a un lanzamiento oficial.",
-      soonLede: "25 de diciembre de 2026 · 11:00 p. m. · Hora de California",
+      soonLede: "1 de enero de 2027 · 11:00 p. m. · Hora de California",
       news1: "La página de fan ya muestra su primer cartel al atardecer",
       news2: "Así imaginamos las noches del centro, sin sirenas de verdad",
       news3: "De Oklahoma City a Tulsa por la Ruta 66",
@@ -138,8 +138,8 @@
       reserve: "Reserve now",
       seeAll: "See all →",
       seeMore: "See more →",
-      soon: "Dec 25, 2026",
-      soonToast: "Dec 25, 2026. This section will be published here.",
+      soon: "Jan 1, 2027",
+      soonToast: "Jan 1, 2027. This section will be published here.",
       trailerLede: "Until there is a trailer, you can play this animated crop of the cover art.",
       welcome: "Welcome to Oklahoma City",
       privacy: "Privacy notice",
@@ -155,7 +155,7 @@
       newsBoxTitle: "Get the VII news",
       newsBoxNote: "Saved only on this device. This is not an official newsletter.",
       formNote: "This notice belongs only to this fan page. It is not tied to an official release.",
-      soonLede: "December 25, 2026 · 11:00 PM · California time",
+      soonLede: "January 1, 2027 · 11:00 PM · California time",
       news1: "The fan page already shows its first sunset poster",
       news2: "How we imagine downtown nights, with no real sirens",
       news3: "From Oklahoma City to Tulsa on Route 66",
@@ -222,26 +222,35 @@
     });
   }
 
-  const launch = Date.parse("2026-12-25T23:00:00-08:00");
+  const launch = Date.parse("2027-01-01T23:00:00-08:00");
   const clock = document.getElementById("launch-clock");
+  const display = document.querySelector("[data-countdown]");
   let tick;
 
   function countdown() {
     clearTimeout(tick);
     const ms = launch - Date.now();
+    const seconds = Math.max(0, Math.ceil(ms / 1000));
+    const parts = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24,
+      Math.floor(seconds / 60) % 60, seconds % 60];
+    if (display) {
+      const units = [Math.floor(parts[0] / 30), parts[0] % 30, ...parts.slice(1)];
+      display.textContent = units.map(n => String(n).padStart(2, "0")).join(" : ");
+    }
     if (ms <= 0) {
       const label = lang === "en" ? "Out now" : "Ya disponible";
       if (clock) clock.hidden = true;
-      document.querySelector(".banner-text").textContent = label;
-      document.querySelectorAll('[data-i18n="soon"]').forEach(el => el.textContent = label);
+      document.querySelectorAll('.banner-text, [data-i18n="soon"]').forEach(el => el.textContent = label);
       return;
     }
-    const seconds = Math.ceil(ms / 1000);
-    const parts = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24,
-      Math.floor(seconds / 60) % 60, seconds % 60];
-    if (!clock) return;
-    clock.hidden = false;
-    clock.textContent = parts.map((n, i) => String(n).padStart(2, "0") + "dhms"[i]).join(" ");
+    const label = lang === "en" ? "COMING SOON" : "PRÓXIMAMENTE";
+    document.querySelectorAll('.banner-text, [data-i18n="soon"]').forEach(el => {
+      if (el.textContent !== label) el.textContent = label;
+    });
+    if (clock) {
+      clock.hidden = false;
+      clock.textContent = parts.map((n, i) => String(n).padStart(2, "0") + "dhms"[i]).join(" ");
+    }
     tick = setTimeout(countdown, ms % 1000 || 1000);
   }
   document.addEventListener("visibilitychange", countdown);
