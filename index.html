@@ -30,7 +30,7 @@
 .first-screen .landing{display:flex;flex-direction:column;align-items:center;gap:0}
 .first-screen .landing-meta{display:contents}
 .first-screen .landing-kicker{order:0;text-align:center;margin:0 0 24px}
-.first-screen .poster{order:1;width:73%;max-width:420px}
+.first-screen .poster{order:1;width:100%;max-width:560px}
 .first-screen .poster-frame img{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain}
 .first-screen .landing-platforms{order:2;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:16px;margin:32px 0 18px;font-size:clamp(12px,3.4vw,19px)}
 .first-screen .landing-platforms span{display:flex;align-items:center;gap:5px;white-space:nowrap}
@@ -43,6 +43,7 @@
 </style>
 <style>
 .intro>.intro-inner{position:absolute;inset:0;display:grid;place-items:center}
+.first-screen .poster-frame img[data-hero-image]{width:100%;height:auto;aspect-ratio:1672/941;object-fit:contain;transform:none}
 .poster-frame{position:relative}.poster-pieces{position:absolute;inset:0;overflow:hidden}
 @media (max-width:768px){.poster-pieces{display:none}}
 .intro-star{width:min(34vmin,200px);height:auto;transform-origin:center;z-index:2;animation:intro-star-out .6s ease 1.5s forwards}
@@ -115,11 +116,7 @@
     <section class="landing" aria-label="Portada">
       <figure class="poster" data-poster>
         <div class="poster-frame">
-          <picture>
-            <source media="(max-width: 768px)" srcset="assets/oklahoma-mobile.webp" type="image/webp">
-            <source srcset="assets/poster-completo.webp" type="image/webp">
-            <img src="assets/poster-completo.webp" alt="Collage al atardecer: un helicóptero sobre la ciudad, una pareja, un yate junto al muelle, un letrero de Oklahoma y un siete romano en el centro." width="1665" height="944" fetchpriority="high" decoding="async" data-hero-image>
-          </picture>
+          <img src="assets/imagennuevainicio.png" alt="Panorámica de Oklahoma al atardecer con el logotipo de VII" width="1672" height="941" fetchpriority="high" decoding="async" data-hero-image>
         </div>
       </figure>
 
