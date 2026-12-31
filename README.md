@@ -1,8 +1,8 @@
 # VII The Game
 
-Página de fan, hecha desde cero, de un **GTA VII** ficticio.
+Juego, hecho desde cero,
 
-**Proyecto de fan no oficial. No afiliado con Rockstar Games ni Take-Two Interactive.**
+**Juego de fan no oficial. No afiliado con Rockstar Games ni Take-Two Interactive.**
 
 Grand Theft Auto, GTA y las marcas relacionadas son propiedad de sus respectivos dueños. Este sitio es un homenaje independiente, sin fines de lucro y sin material tomado de sitios oficiales.
 
