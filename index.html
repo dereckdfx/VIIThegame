@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VII</title>
-  <meta name="description" content="VII · Lanzamiento el 1 de enero de 2027 a las 11:00 p. m. de California.">
+  <meta name="description" content="VII · Lanzamiento el 1 de enero de 2027 a la 1:00 a. m. de CDMX.">
   <meta name="theme-color" content="#14132a">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://viithegame.vercel.app/">
@@ -109,7 +109,8 @@
 <p style="letter-spacing:.18em;font-weight:800;margin:0 0 .4rem;font-size:.95rem">DOOMSDAY IS COMING</p>
 <div data-countdown style="font-size:clamp(1.6rem,6vw,3rem);font-weight:800;letter-spacing:.08em;line-height:1.1">00 : 00 : 00 : 00 : 00</div>
 <p style="letter-spacing:.12em;font-size:.65rem;margin:.3rem 0 .6rem">MESES &nbsp; DÍAS &nbsp; HORAS &nbsp; MINUTOS &nbsp; SEGUNDOS</p>
-<p style="letter-spacing:.12em;font-size:.8rem;margin:0">1 DE ENERO DE 2027 • 11 PM PST</p>
+<p style="letter-spacing:.12em;font-size:.8rem;margin:0">1 DE ENERO DE 2027 • 1:00 AM CDMX</p>
+<a href="#lista-espera" style="display:inline-block;margin-top:1rem;padding:.8rem 1.4rem;background:#cbff86;color:#07190c;border-radius:2rem;font:700 .92rem system-ui;text-decoration:none" data-i18n="wait">Lista de espera privada ↗</a>
 </section>
 
     <section class="landing" aria-label="Portada">
@@ -663,17 +664,17 @@
         <p class="idx">04</p>
         <p class="eyebrow" data-i18n="launch">Lanzamiento</p>
         <h2 data-i18n="soon">1 ene 2027</h2>
-        <p class="lede" data-i18n="soonLede">1 de enero de 2027 · 11:00 p. m. · Hora de California</p>
+        <p class="lede" data-i18n="soonLede">1 de enero de 2027 · 1:00 a. m. · CDMX</p>
         <p id="launch-clock" role="timer" hidden></p>
         <p class="platforms">PS5 · Xbox Series X|S · PC</p>
-        <form class="soon-form" id="aviso-form" novalidate>
-          <p class="form-note" data-i18n="formNote">Este aviso es solo de esta página de fan. No está vinculado a un lanzamiento oficial.</p>
-          <label class="sr-only" for="aviso-nombre">Nombre</label>
-          <input id="aviso-nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" data-i18n-placeholder="formName" maxlength="80">
-          <label class="sr-only" for="aviso-correo">Correo</label>
-          <input id="aviso-correo" name="correo" type="email" autocomplete="email" placeholder="Tu correo" data-i18n-placeholder="formEmail" required maxlength="120">
-          <button type="submit" class="btn-reserve" data-i18n="notify">Quiero enterarme</button>
-          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+        <form class="soon-form" id="lista-espera" style="scroll-margin-top:8rem" method="post" action="/api/waitlist">
+          <h3 data-i18n="waitTitle">Lista de espera privada</h3>
+          <p class="form-note" data-i18n="formNote">Solo usaremos tu correo para avisarte si hay acceso a VII. Unirte no garantiza una invitación ni sustituye tu código de reserva.</p>
+          <label class="sr-only" for="aviso-correo">Email</label>
+          <input id="aviso-correo" name="email" type="email" autocomplete="email" placeholder="Tu correo" data-i18n-placeholder="formEmail" required maxlength="254">
+          <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px">
+          <button type="submit" class="btn-reserve" data-i18n="notify">Unirme a la lista</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
@@ -752,7 +753,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="js/config.js" defer></script>
-  <script src="js/main.js?v=launch20270101" defer></script>
+  <script src="js/main.js?v=wait20270101mx" defer></script>
 <div class="buy-modal" id="buy-modal" hidden role="dialog" aria-modal="true" aria-label="Reservar VII">
   <button type="button" class="buy-close" data-buy-close aria-label="Cerrar">×</button>
   <aside class="buy-panel">
@@ -767,7 +768,7 @@
         <button type="button" class="buy-edition is-active" data-theme="deluxe" data-edition="Deluxe Edition" data-desc="Todo el contenido Standard, vehículo Vortex GT, apartamento en Downtown, Garage Deluxe, ropa Midnight, banda sonora digital y misiones adicionales."><strong>Deluxe<br>Edition</strong><small>Digital</small></button>
         <button type="button" class="buy-edition" data-theme="standard" data-edition="Standard Edition" data-desc="Juego base completo, modo historia, mundo abierto de Oklahoma, 24 estaciones de radio y exploración libre."><strong>Standard<br>Edition</strong><small>Digital o código</small></button>
         <button type="button" class="buy-edition" data-theme="s67" data-edition="67 Edition" data-desc="Edición especial: todo Deluxe, ’67 Monarch, Mansión Route 67, ropa SIX SEVEN, radio 67 FM, libro de arte e insignia de fundador 67."><strong>67<br>Edition</strong><small>Digital</small></button>
-        <button type="button" class="buy-edition" data-theme="doomsday" data-edition="Doomsday Edition" data-desc="Edición especial Doomsday. DOOMSDAY IS COMING — 1 de enero de 2027, 11 PM PST."><strong>Doomsday<br>Edition</strong><small>Digital</small></button>
+        <button type="button" class="buy-edition" data-theme="doomsday" data-edition="Doomsday Edition" data-desc="Edición especial Doomsday. DOOMSDAY IS COMING — 1 de enero de 2027, 1:00 AM CDMX."><strong>Doomsday<br>Edition</strong><small>Digital</small></button>
       </div>
       <p class="buy-desc" data-buy-desc>La edición definitiva de VII en Oklahoma: el juego completo con contenido exclusivo entrelazado en toda la historia.</p>
       <h3>Esta edición incluye</h3>

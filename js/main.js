@@ -47,7 +47,7 @@
       navWatch: "Ver",
       neonLine: "Misiones, trajes y una radio que no apaga el centro.",
       neonTitle: "Paquete noches de neón",
-      notify: "Quiero enterarme",
+      wait: "Lista de espera privada ↗", waitTitle: "Lista de espera privada", notify: "Unirme a la lista",
       play: "Reproducir",
       pause: "Pausar",
       mute: "Silenciar",
@@ -72,8 +72,8 @@
       send: "Enviar",
       newsBoxTitle: "Recibe las noticias de VII",
       newsBoxNote: "Solo se guarda en este dispositivo. No es un boletín oficial.",
-      formNote: "Este aviso es solo de esta página de fan. No está vinculado a un lanzamiento oficial.",
-      soonLede: "1 de enero de 2027 · 11:00 p. m. · Hora de California",
+      formNote: "Solo usaremos tu correo para avisarte si hay acceso a VII. Unirte no garantiza una invitación ni sustituye tu código de reserva.",
+      soonLede: "1 de enero de 2027 · 1:00 a. m. · CDMX",
       news1: "La página de fan ya muestra su primer cartel al atardecer",
       news2: "Así imaginamos las noches del centro, sin sirenas de verdad",
       news3: "De Oklahoma City a Tulsa por la Ruta 66",
@@ -129,7 +129,7 @@
       navWatch: "Watch",
       neonLine: "Missions, outfits, and a radio that never shuts off downtown.",
       neonTitle: "Neon nights pack",
-      notify: "Keep me posted",
+      wait: "Private waitlist ↗", waitTitle: "Private waitlist", notify: "Join the waitlist",
       play: "Play",
       pause: "Pause",
       mute: "Mute",
@@ -154,8 +154,8 @@
       send: "Send",
       newsBoxTitle: "Get the VII news",
       newsBoxNote: "Saved only on this device. This is not an official newsletter.",
-      formNote: "This notice belongs only to this fan page. It is not tied to an official release.",
-      soonLede: "January 1, 2027 · 11:00 PM · California time",
+      formNote: "We’ll only use your email for VII access updates. Joining does not guarantee an invitation or replace your reservation code.",
+      soonLede: "January 1, 2027 · 1:00 AM · Mexico City",
       news1: "The fan page already shows its first sunset poster",
       news2: "How we imagine downtown nights, with no real sirens",
       news3: "From Oklahoma City to Tulsa on Route 66",
@@ -222,7 +222,7 @@
     });
   }
 
-  const launch = Date.parse("2027-01-01T23:00:00-08:00");
+  const launch = Date.parse("2027-01-01T01:00:00-06:00");
   const clock = document.getElementById("launch-clock");
   const display = document.querySelector("[data-countdown]");
   let tick;
@@ -762,10 +762,33 @@
     });
   }
 
-  bindLocalForm(document.getElementById("aviso-form"), "[data-form-status]", "vii-the-game-avisos", {
-    okName: lang === "en" ? "Done, {name}. We saved the notice on this device." : "Listo, {name}. Te guardamos el aviso en este dispositivo.",
-    ok: lang === "en" ? "Done. We saved the notice on this device." : "Listo. Te guardamos el aviso en este dispositivo.",
-    fail: lang === "en" ? "Could not save on this device, but thank you for trying." : "No se pudo guardar en este dispositivo, pero gracias por intentarlo."
+  const waitlist = document.getElementById("lista-espera");
+  waitlist?.addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = waitlist.querySelector("button");
+    if (button.disabled) return;
+    const status = waitlist.querySelector('[role="status"]');
+    const en = lang === "en";
+    button.disabled = true;
+    status.textContent = en ? "Submitting…" : "Enviando…";
+    try {
+      const response = await fetch("/api/waitlist", {
+        method: "POST", headers: {"Content-Type":"application/json"},
+        body: JSON.stringify(Object.fromEntries(new FormData(waitlist))),
+        signal: AbortSignal.timeout(15000)
+      });
+      if (response.status === 429) {
+        status.textContent = en ? "Try again in a minute." : "Vuelve a intentarlo en un minuto.";
+        return;
+      }
+      if (!response.ok || !(await response.json()).ok) throw Error();
+      waitlist.reset();
+      status.textContent = en ? "Request received. Watch your inbox for invitations." : "Solicitud recibida. Si hay una invitación para ti, te llegará por correo.";
+    } catch {
+      status.textContent = en ? "Check your email address and try again." : "No pudimos confirmar tu solicitud. Revisa tu correo e inténtalo de nuevo.";
+    } finally {
+      button.disabled = false;
+    }
   });
 
   bindLocalForm(document.getElementById("news-form"), "[data-news-status]", "vii-the-game-noticias", {
