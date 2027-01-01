@@ -1,5 +1,40 @@
 import { createHmac } from 'node:crypto';
-import { put } from '@vercel/blob';
+import { waitUntil } from '@vercel/functions';
+import { put, list } from '@vercel/blob';
+
+const privateWrite = {access:'private', addRandomSuffix:false, allowOverwrite:true, contentType:'application/json'};
+
+async function confirmEnrollment(email, key) {
+  const apiKey = process.env.RESEND_API_KEY;
+  const sender = process.env.VII_FROM_EMAIL;
+  if (!apiKey || !sender) return;
+  const path = 'confirmations/' + key + '.json';
+  const { blobs } = await list({prefix:path, limit:1});
+  if (blobs.some(item => item.pathname === path)) return;
+
+  const subject = 'VII · Recibimos tu solicitud';
+  const copy = 'Tu solicitud para la lista de espera privada de VII quedó registrada. Si recibes una invitación, te llegará a este correo.';
+  const note = 'Este mensaje no es un código de acceso ni garantiza una reserva. Si no solicitaste el registro, puedes ignorarlo.';
+  const result = await fetch('https://api.resend.com/emails', {
+    method:'POST', signal:AbortSignal.timeout(8000),
+    headers:{'Authorization':'Bearer ' + apiKey, 'Content-Type':'application/json',
+      'Idempotency-Key':'vii-waitlist-' + key},
+    body: JSON.stringify({
+      from:'VII <' + sender + '>', to:[email], subject,
+      text:[subject, copy, note].join('\n\n'),
+      html:`<div lang="es" style="background:#19192d;padding:36px 24px;color:#fff;font:16px/1.6 Arial,sans-serif">
+        <div style="max-width:480px;margin:auto">
+          <strong style="font-size:36px;color:#cbff86">VII</strong>
+          <h1 style="font-size:24px">Recibimos tu solicitud</h1>
+          <p>${copy}</p><p style="color:#c5c4d5;font-size:14px">${note}</p>
+        </div></div>`
+    })
+  });
+  if (!result.ok) throw new Error('provider ' + result.status);
+  const {id} = await result.json();
+  if (!id) throw new Error('No receipt');
+  await put(path, JSON.stringify({id, acceptedAt:new Date().toISOString()}), privateWrite);
+}
 
 const attempts = new Map();
 export default async function handler(req, res) {
@@ -33,9 +68,12 @@ export default async function handler(req, res) {
   const email = body.email.trim().toLowerCase();
   if (email.length > 254 || !/^[a-z0-9_+%'!-](?:[a-z0-9._+%'!-]{0,62}[a-z0-9_+%'!-])?@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(email) || email.includes('..')) return fail(400);
   try {
-    await put('waitlist/' + digest('email:' + email) + '.json', JSON.stringify({email}), {
-      access:'private', addRandomSuffix:false, allowOverwrite:true, contentType:'application/json'
-    });
+    const key = digest('email:' + email);
+    await put('waitlist/' + key + '.json', JSON.stringify({email}), privateWrite);
+    waitUntil(confirmEnrollment(email, key).catch(error => {
+      const status = /^provider [0-9]{3}$/.test(error?.message) ? error.message : 'unavailable';
+      console.error('VII confirmation failed', status);
+    }));
     return success();
   } catch {
     return fail(503);
