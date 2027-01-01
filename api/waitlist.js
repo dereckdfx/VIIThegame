@@ -1,5 +1,4 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { waitUntil } from '@vercel/functions';
 import { put, list } from '@vercel/blob';
 
 const privateWrite = {access:'private', addRandomSuffix:false, allowOverwrite:true, contentType:'application/json'};
@@ -18,6 +17,9 @@ async function ensureEnrollment(email, key, en) {
     const {blobs} = await list({prefix:path,limit:1});
     if (!blobs.some(item => item.pathname === path)) throw error;
   }
+  // Verify the durable record, not merely an accepted request.
+  const {blobs} = await list({prefix:path,limit:1});
+  if (!blobs.some(item => item.pathname === path)) throw new Error('Storage verification failed');
 }
 
 async function getPosition(key) {
@@ -83,15 +85,15 @@ async function confirmEnrollment(email, key, en, token) {
   const secret = process.env.VII_GMAIL_SECRET;
   const endpoint = process.env.VII_GMAIL_URL;
   if (!secret || !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint || '')) {
-    throw new Error('Gmail unavailable');
+    throw new Error('gmail_configuration_unavailable');
   }
   const messageKey = createHmac('sha256',token).update('waitlist-confirmation:v2:' + key).digest('hex');
   const path = 'confirmations-v2/' + key + '.json';
   const { blobs } = await list({prefix:path, limit:1});
-  if (blobs.some(item => item.pathname === path)) return;
+  if (blobs.some(item => item.pathname === path)) return 'already_sent';
 
   const position = await getPosition(key);
-  if (!position) throw new Error('Enrollment unavailable');
+  if (!position) throw new Error('position_unavailable');
   const p = positionCopy(position,en);
   const statusUrl = site + '/api/waitlist?ticket=' + key + '.' + ticketSignature(key,token) + '&lang=' + (en?'en':'es');
   const title = en ? 'Subscription Confirmed' : 'Registro confirmado';
@@ -129,10 +131,25 @@ async function confirmEnrollment(email, key, en, token) {
     headers:{'Content-Type':'application/json'},
     body:JSON.stringify({payload, sig})
   });
-  if (!result.ok) throw new Error('provider ' + result.status);
-  const {ok,id} = await result.json();
-  if (!ok || !id) throw new Error('No Gmail receipt');
-  await put(path, JSON.stringify({id, position, acceptedAt:new Date().toISOString()}), privateWrite);
+  if (!result.ok) throw new Error('provider_http_' + result.status);
+  let receipt;
+  try { receipt = await result.json(); }
+  catch { throw new Error('provider_invalid_response'); }
+  if (!receipt?.ok || !receipt?.id) {
+    const reason = String(receipt?.error || receipt?.message || '').toLowerCase();
+    const category = /signature|hmac|unauthor|forbidden|invalid.*secret/.test(reason) ? 'signature' :
+      /quota|limit|rate/.test(reason) ? 'quota' :
+      /permission|access|scope|authoriz/.test(reason) ? 'authorization' :
+      /invalid|malformed|payload|parameter|key/.test(reason) ? 'request' : 'unknown';
+    throw new Error('provider_rejected_' + category);
+  }
+  try {
+    await put(path, JSON.stringify({id:receipt.id, position, acceptedAt:new Date().toISOString()}), privateWrite);
+  } catch {
+    // Gmail has already accepted the message. A receipt-storage failure does not mean mail failed.
+    console.error('VII confirmation receipt storage failed');
+  }
+  return 'sent';
 }
 
 function makeMessage(email, subject, text, html, key) {
@@ -157,7 +174,7 @@ const attempts = new Map();
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'private, no-store');
   const fail = code => res.status(code).json({ok:false});
-  const success = () => res.status(202).json({ok:true});
+  const success = (emailStatus = 'sent') => res.status(200).json({ok:true,registered:true,emailStatus});
   if (!['GET','POST'].includes(req.method)) return fail(405);
   const headers = req.headers;
   if (headers.host !== 'viithegame.vercel.app') return fail(403);
@@ -193,12 +210,19 @@ export default async function handler(req, res) {
   try {
     const key = digest('email:' + email);
     await ensureEnrollment(email,key,body.lang === "en");
-    waitUntil(confirmEnrollment(email, key, body.lang === "en", token).catch(error => {
-      const status = /^provider [0-9]{3}$/.test(error?.message) ? error.message : 'unavailable';
-      console.error('VII confirmation failed', status);
-    }));
-    return success();
+    console.info('VII enrollment persisted');
+    try {
+      const emailStatus = await confirmEnrollment(email, key, body.lang === "en", token);
+      console.info('VII confirmation ' + emailStatus);
+      return success(emailStatus);
+    } catch (error) {
+      const safe = /^(?:gmail_configuration_unavailable|position_unavailable|provider_http_[0-9]{3}|provider_invalid_response|provider_rejected_(?:signature|quota|authorization|request|unknown))$/.test(error?.message) ? error.message :
+        error?.name === 'TimeoutError' || error?.name === 'AbortError' ? 'provider_timeout' : 'provider_or_storage_unavailable';
+      console.error('VII confirmation failed: ' + safe);
+      return success('pending');
+    }
   } catch {
+    console.error('VII enrollment storage failed');
     return fail(503);
   }
 }
