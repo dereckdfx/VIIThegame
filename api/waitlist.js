@@ -1,19 +1,99 @@
-import { createHmac } from 'node:crypto';
+import { createHmac, timingSafeEqual } from 'node:crypto';
 import { waitUntil } from '@vercel/functions';
 import { put, list } from '@vercel/blob';
 
 const privateWrite = {access:'private', addRandomSuffix:false, allowOverwrite:true, contentType:'application/json'};
 
-async function confirmEnrollment(email, key, en) {
+const registerWrite = {...privateWrite, allowOverwrite:false};
+const site = 'https://viithegame.vercel.app';
+const entryPath = key => 'waitlist/' + key + '.json';
+const ticketSignature = (key, token) => createHmac('sha256',token).update('waitlist-status:v1:' + key).digest('hex');
+
+async function ensureEnrollment(email, key, en) {
+  const path = entryPath(key);
+  try {
+    await put(path, JSON.stringify({email, lang:en ? 'en' : 'es', registeredAt:new Date().toISOString()}), registerWrite);
+  } catch (error) {
+    // A repeated or simultaneous registration must never overwrite the original.
+    const {blobs} = await list({prefix:path,limit:1});
+    if (!blobs.some(item => item.pathname === path)) throw error;
+  }
+}
+
+async function getPosition(key) {
+  const entries = new Map();
+  let cursor;
+  do {
+    const page = await list({prefix:'waitlist/',limit:1000,...(cursor ? {cursor} : {})});
+    for (const blob of page.blobs) {
+      if (!/^waitlist\/[a-f0-9]{64}\.json$/.test(blob.pathname)) continue;
+      const time = new Date(blob.uploadedAt).getTime();
+      if (!Number.isFinite(time)) throw new Error('Unknown enrollment date');
+      entries.set(blob.pathname,time);
+    }
+    if (!page.hasMore) break;
+    if (!page.cursor || page.cursor === cursor) throw new Error('Invalid pagination');
+    cursor = page.cursor;
+  } while (cursor);
+  const path = entryPath(key);
+  if (!entries.has(path)) return null;
+  const time = entries.get(path);
+  let position = 1;
+  for (const [other, date] of entries) {
+    // A deterministic tie-breaker handles registrations with equal timestamps.
+    if (date < time || (date === time && other < path)) position++;
+  }
+  return position;
+}
+
+function positionCopy(position,en) {
+  const number = new Intl.NumberFormat(en ? 'en-US' : 'es-MX').format(position);
+  const ahead = new Intl.NumberFormat(en ? 'en-US' : 'es-MX').format(position-1);
+  return {
+    number:'#'+number,
+    label:en ? 'Your waitlist position' : 'Tu posición en la lista de espera',
+    ahead:position === 1 ? (en ? 'No registrations ahead of yours' : 'No hay registros delante de ti') :
+      (en ? ahead + (position===2?' registration ahead of yours':' registrations ahead of yours') :
+      ahead + (position===2?' registro delante de ti':' registros delante de ti')),
+    status:en ? 'Invitation pending' : 'Invitación pendiente',
+    button:en ? 'Check your position' : 'Consultar mi posición'
+  };
+}
+
+function readTicket(value, token) {
+  if (typeof value !== 'string' || !/^[a-f0-9]{64}\.[a-f0-9]{64}$/.test(value)) return null;
+  const [key, sig] = value.split('.');
+  return timingSafeEqual(Buffer.from(sig,'hex'),Buffer.from(ticketSignature(key,token),'hex')) ? key : null;
+}
+
+async function showPosition(req,res,token) {
+  res.setHeader('Referrer-Policy','no-referrer');
+  res.setHeader('X-Robots-Tag','noindex, nofollow');
+  res.setHeader('Content-Type','text/html; charset=utf-8');
+  const en = req.query?.lang === 'en';
+  const key = readTicket(req.query?.ticket,token);
+  const position = key ? await getPosition(key) : null;
+  if (!position) return res.status(404).send(en?'Invalid or expired link.':'Enlace no válido o vencido.');
+  const p = positionCopy(position,en);
+  const detail = en ? 'Your position reflects registration order and does not guarantee an invitation.' : 'Tu posición refleja el orden de registro y no garantiza una invitación.';
+  return res.status(200).send(`<!doctype html><html lang="${en?'en':'es'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>VII — ${p.label}</title><style>body{margin:0;background:#000;color:#fff;font:16px/1.55 Arial,sans-serif}main{max-width:560px;padding:56px 24px;margin:auto}h1{font-size:clamp(28px,6vw,42px)}strong{display:block;color:#ffb000;font-size:clamp(70px,18vw,124px);line-height:1.1}section{border-top:1px solid #666;border-bottom:1px solid #666;padding:32px 0;margin:32px 0}a{color:#ffb000}.muted{color:#bbb}</style></head><body><main><p style="color:#ffb000;font-weight:bold">CROCKSTAR GAMES · VII</p><h1>${p.label}</h1><section><strong>${p.number}</strong><p>${p.ahead}</p><p>${p.status}</p></section><p class="muted">${detail}</p><a href="${site}/">${en?'Return to VII':'Volver a VII'}</a></main></body></html>`);
+}
+
+async function confirmEnrollment(email, key, en, token) {
   const secret = process.env.VII_GMAIL_SECRET;
   const endpoint = process.env.VII_GMAIL_URL;
   if (!secret || !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint || '')) {
     throw new Error('Gmail unavailable');
   }
-  const path = 'confirmations/' + key + '.json';
+  const messageKey = createHmac('sha256',token).update('waitlist-confirmation:v2:' + key).digest('hex');
+  const path = 'confirmations-v2/' + key + '.json';
   const { blobs } = await list({prefix:path, limit:1});
   if (blobs.some(item => item.pathname === path)) return;
 
+  const position = await getPosition(key);
+  if (!position) throw new Error('Enrollment unavailable');
+  const p = positionCopy(position,en);
+  const statusUrl = site + '/api/waitlist?ticket=' + key + '.' + ticketSignature(key,token) + '&lang=' + (en?'en':'es');
   const title = en ? 'Subscription Confirmed' : 'Registro confirmado';
   const subject = en ? 'You’re on the private VII waitlist' : 'Ya estás en la lista de espera privada de VII';
   const copy = en ? 'You’re now on the private VII waitlist from Crockstar Games.' : 'Ya formas parte de la lista de espera privada de VII de Crockstar Games.';
@@ -31,11 +111,18 @@ async function confirmEnrollment(email, key, en) {
 <img src="https://viithegame.vercel.app/assets/crockstar-email-logo-v1.png" width="110" height="107" alt="Crockstar Games" style="display:block;width:110px;height:107px;border:0;outline:none;text-decoration:none">
 <h1 class="headline" style="margin:0;padding:96px 0 56px;color:#fff;font-size:37px;line-height:44px;letter-spacing:-1.5px;font-weight:700">${title}</h1>
 <p class="bodycopy" style="margin:0 0 36px;color:#f3f3f3;font-size:26px;line-height:37px">${copy}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #666;border-bottom:1px solid #666;margin:0 0 36px"><tr><td align="center" style="padding:32px 8px">
+<p style="margin:0 0 10px;color:#ddd;font-size:19px">${p.label}</p>
+<p style="margin:0;color:#ffb000;font-size:72px;line-height:1.1;font-weight:bold">${p.number}</p>
+<p style="margin:12px 0;color:#ddd;font-size:17px">${p.ahead}</p>
+<p style="margin:16px 0 26px;color:#ffb000;font-size:15px">${p.status}</p>
+<a href="${statusUrl.replace(/&/g,'&amp;')}" style="display:inline-block;padding:15px 23px;background:#ffb000;color:#000;text-decoration:none;font-size:16px;font-weight:bold;border-radius:6px">${p.button}</a>
+</td></tr></table>
 <p class="bodycopy" style="margin:0;padding-bottom:76px;color:#f3f3f3;font-size:26px;line-height:37px">${detail}</p>
 <p class="foot" style="border-top:1px solid #999;margin:0;padding-top:76px;color:#aaa;font-size:17px;line-height:26px">${note}</p>
 </td></tr></table></td></tr></table></body></html>`;
-  const raw = makeMessage(email, subject, [title, copy, detail, note].join('\r\n\r\n'), html, key);
-  const payload = JSON.stringify({ts:Date.now(), key, raw});
+  const raw = makeMessage(email, subject, [title, copy, p.label + ': ' + p.number, p.ahead, p.status, p.button + ': ' + statusUrl, detail, note].join('\r\n\r\n'), html, messageKey);
+  const payload = JSON.stringify({ts:Date.now(), key:messageKey, raw});
   const sig = createHmac('sha256', secret).update(payload).digest('hex');
   const result = await fetch(endpoint, {
     method:'POST', signal:AbortSignal.timeout(22000),
@@ -45,7 +132,7 @@ async function confirmEnrollment(email, key, en) {
   if (!result.ok) throw new Error('provider ' + result.status);
   const {ok,id} = await result.json();
   if (!ok || !id) throw new Error('No Gmail receipt');
-  await put(path, JSON.stringify({id, acceptedAt:new Date().toISOString()}), privateWrite);
+  await put(path, JSON.stringify({id, position, acceptedAt:new Date().toISOString()}), privateWrite);
 }
 
 function makeMessage(email, subject, text, html, key) {
@@ -71,12 +158,14 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'private, no-store');
   const fail = code => res.status(code).json({ok:false});
   const success = () => res.status(202).json({ok:true});
-  if (req.method !== 'POST') return fail(405);
+  if (!['GET','POST'].includes(req.method)) return fail(405);
   const headers = req.headers;
-  if (headers.origin !== 'https://viithegame.vercel.app' ||
-      headers.host !== 'viithegame.vercel.app') return fail(403);
-  if (!/^application\/json(?:;|$)/i.test(headers['content-type'] || '')) return fail(415);
-  if (Number(headers['content-length']) > 1024) return fail(413);
+  if (headers.host !== 'viithegame.vercel.app') return fail(403);
+  if (req.method === 'POST') {
+    if (headers.origin !== site) return fail(403);
+    if (!/^application\/json(?:;|$)/i.test(headers['content-type'] || '')) return fail(415);
+    if (Number(headers['content-length']) > 1024) return fail(413);
+  }
   const token = process.env.BLOB_READ_WRITE_TOKEN;
   if (!token) return fail(503);
   const digest = value => createHmac('sha256', token).update(value).digest('hex');
@@ -92,6 +181,10 @@ export default async function handler(req, res) {
     attempts.set(client, bucket);
   }
   if (++bucket.count > 5) return fail(429);
+  if (req.method === 'GET') {
+    try { return await showPosition(req,res,token); }
+    catch { return fail(503); }
+  }
   const body = req.body;
   if (!body || typeof body.email !== 'string' || JSON.stringify(body).length > 1024) return fail(400);
   if (body.website) return success();
@@ -99,8 +192,8 @@ export default async function handler(req, res) {
   if (email.length > 254 || !/^[a-z0-9_+%'!-](?:[a-z0-9._+%'!-]{0,62}[a-z0-9_+%'!-])?@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(email) || email.includes('..')) return fail(400);
   try {
     const key = digest('email:' + email);
-    await put('waitlist/' + key + '.json', JSON.stringify({email,lang:body.lang === "en" ? "en" : "es"}), privateWrite);
-    waitUntil(confirmEnrollment(email, key, body.lang === "en").catch(error => {
+    await ensureEnrollment(email,key,body.lang === "en");
+    waitUntil(confirmEnrollment(email, key, body.lang === "en", token).catch(error => {
       const status = /^provider [0-9]{3}$/.test(error?.message) ? error.message : 'unavailable';
       console.error('VII confirmation failed', status);
     }));
