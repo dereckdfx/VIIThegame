@@ -763,6 +763,16 @@
   }
 
   const waitlist = document.getElementById("lista-espera");
+  let resendRequested = false;
+  const resendButton = document.createElement("button");
+  resendButton.type = "button";
+  resendButton.hidden = true;
+  resendButton.style.cssText = "margin-top:12px;display:none";
+  waitlist?.append(resendButton);
+  resendButton.addEventListener("click", () => {
+    resendRequested = true;
+    waitlist?.requestSubmit();
+  });
   waitlist?.addEventListener("submit", async event => {
     event.preventDefault();
     const button = waitlist.querySelector("button");
@@ -770,11 +780,16 @@
     const status = waitlist.querySelector('[role="status"]');
     const en = lang === "en";
     button.disabled = true;
+    resendButton.disabled = true;
+    const resend = resendRequested;
+    resendRequested = false;
+    resendButton.hidden = true;
+    resendButton.style.display = "none";
     status.textContent = en ? "Submitting…" : "Enviando…";
     try {
       const response = await fetch("/api/waitlist", {
         method: "POST", headers: {"Content-Type":"application/json"},
-        body: JSON.stringify({...Object.fromEntries(new FormData(waitlist)), lang}),
+        body: JSON.stringify({...Object.fromEntries(new FormData(waitlist)), lang, resend}),
         signal: AbortSignal.timeout(50000)
       });
       if (response.status === 429) {
@@ -787,14 +802,24 @@
         status.textContent = en ? "Your registration is saved. The confirmation email could not be sent. Try again to retry delivery; your place is kept." : "Tu registro está guardado. No pudimos enviar el correo de confirmación. Vuelve a intentarlo; conservas tu lugar.";
         return;
       }
+      if (result.emailStatus === "already_sent") {
+        status.textContent = en ? "Your registration is saved. The confirmation was previously accepted. If you did not receive it, request a resend." : "Tu registro está guardado. El envío anterior fue aceptado. Si no recibiste el correo, solicita un reenvío.";
+        resendButton.textContent = en ? "Resend confirmation" : "Reenviar confirmación";
+        resendButton.hidden = false;
+        resendButton.style.display = "";
+        return;
+      }
+      if (result.emailStatus === "resend_limit") {
+        status.textContent = en ? "Your registration is saved. A resend was already accepted today. Check your inbox or spam." : "Tu registro está guardado. Ya se aceptó un reenvío hoy. Revisa tu correo o spam.";
+        return;
+      }
       waitlist.reset();
-      status.textContent = result.emailStatus === "already_sent"
-        ? (en ? "Your registration is saved. The confirmation was already sent; check your inbox or spam." : "Tu registro está guardado. La confirmación ya se envió; revisa tu correo o spam.")
-        : (en ? "Registration saved. The confirmation email was accepted for delivery." : "Registro guardado. El correo de confirmación fue aceptado para su envío.");
+      status.textContent = en ? "Registration saved. The confirmation email was accepted for delivery." : "Registro guardado. El correo de confirmación fue aceptado para su envío.";
     } catch {
       status.textContent = en ? "Check your email address and try again." : "No pudimos confirmar tu solicitud. Revisa tu correo e inténtalo de nuevo.";
     } finally {
       button.disabled = false;
+      resendButton.disabled = false;
     }
   });
 
