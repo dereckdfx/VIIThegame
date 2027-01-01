@@ -5,8 +5,8 @@ import { put, list } from '@vercel/blob';
 const privateWrite = {access:'private', addRandomSuffix:false, allowOverwrite:true, contentType:'application/json'};
 
 async function confirmEnrollment(email, key) {
-  const apiKey = process.env.RESEND_API_KEY;
-  const sender = process.env.VII_FROM_EMAIL;
+  const apiKey = process.env.BREVO_API_KEY;
+  const sender = process.env.BREVO_SENDER_EMAIL;
   if (!apiKey || !sender) return;
   const path = 'confirmations/' + key + '.json';
   const { blobs } = await list({prefix:path, limit:1});
@@ -15,14 +15,15 @@ async function confirmEnrollment(email, key) {
   const subject = 'VII · Recibimos tu solicitud';
   const copy = 'Tu solicitud para la lista de espera privada de VII quedó registrada. Si recibes una invitación, te llegará a este correo.';
   const note = 'Este mensaje no es un código de acceso ni garantiza una reserva. Si no solicitaste el registro, puedes ignorarlo.';
-  const result = await fetch('https://api.resend.com/emails', {
+  const result = await fetch('https://api.brevo.com/v3/smtp/email', {
     method:'POST', signal:AbortSignal.timeout(8000),
-    headers:{'Authorization':'Bearer ' + apiKey, 'Content-Type':'application/json',
-      'Idempotency-Key':'vii-waitlist-' + key},
+    headers:{'api-key':apiKey, 'Content-Type':'application/json', Accept:'application/json'},
     body: JSON.stringify({
-      from:'VII <' + sender + '>', to:[email], subject,
-      text:[subject, copy, note].join('\n\n'),
-      html:`<div lang="es" style="background:#19192d;padding:36px 24px;color:#fff;font:16px/1.6 Arial,sans-serif">
+      sender:{name:'Crockstar Games',email:sender}, to:[{email}], subject,
+      headers:{idempotencyKey:[key.slice(0,8), key.slice(8,12), '4'+key.slice(13,16),
+        '8'+key.slice(17,20), key.slice(20,32)].join('-')},
+      textContent:[subject, copy, note].join('\n\n'),
+      htmlContent:`<div lang="es" style="background:#19192d;padding:36px 24px;color:#fff;font:16px/1.6 Arial,sans-serif">
         <div style="max-width:480px;margin:auto">
           <strong style="font-size:36px;color:#cbff86">VII</strong>
           <h1 style="font-size:24px">Recibimos tu solicitud</h1>
@@ -31,7 +32,7 @@ async function confirmEnrollment(email, key) {
     })
   });
   if (!result.ok) throw new Error('provider ' + result.status);
-  const {id} = await result.json();
+  const {messageId:id} = await result.json();
   if (!id) throw new Error('No receipt');
   await put(path, JSON.stringify({id, acceptedAt:new Date().toISOString()}), privateWrite);
 }
