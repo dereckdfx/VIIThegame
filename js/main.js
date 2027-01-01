@@ -774,7 +774,7 @@
     try {
       const response = await fetch("/api/waitlist", {
         method: "POST", headers: {"Content-Type":"application/json"},
-        body: JSON.stringify(Object.fromEntries(new FormData(waitlist))),
+        body: JSON.stringify({...Object.fromEntries(new FormData(waitlist)), lang}),
         signal: AbortSignal.timeout(15000)
       });
       if (response.status === 429) {
