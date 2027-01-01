@@ -81,16 +81,26 @@ async function showPosition(req,res,token) {
   return res.status(200).send(`<!doctype html><html lang="${en?'en':'es'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>VII — ${p.label}</title><style>body{margin:0;background:#000;color:#fff;font:16px/1.55 Arial,sans-serif}main{max-width:560px;padding:56px 24px;margin:auto}h1{font-size:clamp(28px,6vw,42px)}strong{display:block;color:#ffb000;font-size:clamp(70px,18vw,124px);line-height:1.1}section{border-top:1px solid #666;border-bottom:1px solid #666;padding:32px 0;margin:32px 0}a{color:#ffb000}.muted{color:#bbb}</style></head><body><main><p style="color:#ffb000;font-weight:bold">CROCKSTAR GAMES · VII</p><h1>${p.label}</h1><section><strong>${p.number}</strong><p>${p.ahead}</p><p>${p.status}</p></section><p class="muted">${detail}</p><a href="${site}/">${en?'Return to VII':'Volver a VII'}</a></main></body></html>`);
 }
 
-async function confirmEnrollment(email, key, en, token) {
+async function confirmEnrollment(email, key, en, token, resend = false) {
   const secret = process.env.VII_GMAIL_SECRET;
   const endpoint = process.env.VII_GMAIL_URL;
   if (!secret || !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint || '')) {
     throw new Error('gmail_configuration_unavailable');
   }
-  const messageKey = createHmac('sha256',token).update('waitlist-confirmation:v2:' + key).digest('hex');
-  const path = 'confirmations-v2/' + key + '.json';
-  const { blobs } = await list({prefix:path, limit:1});
-  if (blobs.some(item => item.pathname === path)) return 'already_sent';
+  const originalPath = 'confirmations-v2/' + key + '.json';
+  const {blobs} = await list({prefix:originalPath,limit:1});
+  const previouslySent = blobs.some(item => item.pathname === originalPath);
+  if (previouslySent && !resend) return 'already_sent';
+  // Explicit resend, at most one accepted retry per UTC day per address.
+  const day = new Date().toISOString().slice(0,10);
+  const isRetry = previouslySent && resend;
+  const path = isRetry ? 'confirmations-resend/' + key + '/' + day + '.json' : originalPath;
+  const namespace = isRetry ? 'waitlist-resend:v1:' + day + ':' : 'waitlist-confirmation:v2:';
+  const messageKey = createHmac('sha256',token).update(namespace + key).digest('hex');
+  if (isRetry) {
+    const retries = await list({prefix:path,limit:1});
+    if (retries.blobs.some(item => item.pathname === path)) return 'resend_limit';
+  }
 
   const position = await getPosition(key);
   if (!position) throw new Error('position_unavailable');
@@ -212,7 +222,7 @@ export default async function handler(req, res) {
     await ensureEnrollment(email,key,body.lang === "en");
     console.info('VII enrollment persisted');
     try {
-      const emailStatus = await confirmEnrollment(email, key, body.lang === "en", token);
+      const emailStatus = await confirmEnrollment(email, key, body.lang === "en", token, body.resend === true);
       console.info('VII confirmation ' + emailStatus);
       return success(emailStatus);
     } catch (error) {
