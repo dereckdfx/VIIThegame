@@ -775,15 +775,22 @@
       const response = await fetch("/api/waitlist", {
         method: "POST", headers: {"Content-Type":"application/json"},
         body: JSON.stringify({...Object.fromEntries(new FormData(waitlist)), lang}),
-        signal: AbortSignal.timeout(15000)
+        signal: AbortSignal.timeout(50000)
       });
       if (response.status === 429) {
         status.textContent = en ? "Try again in a minute." : "Vuelve a intentarlo en un minuto.";
         return;
       }
-      if (!response.ok || !(await response.json()).ok) throw Error();
+      const result = await response.json();
+      if (!response.ok || !result.ok || !result.registered) throw Error();
+      if (result.emailStatus === "pending") {
+        status.textContent = en ? "Your registration is saved. The confirmation email could not be sent. Try again to retry delivery; your place is kept." : "Tu registro está guardado. No pudimos enviar el correo de confirmación. Vuelve a intentarlo; conservas tu lugar.";
+        return;
+      }
       waitlist.reset();
-      status.textContent = en ? "Request received. Watch your inbox for invitations." : "Solicitud recibida. Si hay una invitación para ti, te llegará por correo.";
+      status.textContent = result.emailStatus === "already_sent"
+        ? (en ? "Your registration is saved. The confirmation was already sent; check your inbox or spam." : "Tu registro está guardado. La confirmación ya se envió; revisa tu correo o spam.")
+        : (en ? "Registration saved. The confirmation email was accepted for delivery." : "Registro guardado. El correo de confirmación fue aceptado para su envío.");
     } catch {
       status.textContent = en ? "Check your email address and try again." : "No pudimos confirmar tu solicitud. Revisa tu correo e inténtalo de nuevo.";
     } finally {
