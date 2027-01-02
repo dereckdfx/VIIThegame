@@ -118,8 +118,10 @@ async function confirmEnrollment(email, key, en, token, resend = false) {
   // The email body is an image: Gmail dark mode inverts HTML colors (blend
   // hacks made it worse), but it never inverts images, so the design stays
   // black/white in every client. Full text lives in the alt and plain part.
-  const imageUrl = site + '/api/waitlist-image?pos=' + position + '&lang=' + (en?'en':'es');
-  const buttonUrl = site + '/api/waitlist-image?button=1&lang=' + (en?'en':'es');
+  const imgBase = site + '/api/waitlist-image?pos=' + position + '&lang=' + (en?'en':'es') + '&v=2';
+  const topUrl = imgBase + '&part=top';
+  const bottomUrl = imgBase + '&part=bottom';
+  const buttonUrl = site + '/api/waitlist-image?button=1&lang=' + (en?'en':'es') + '&v=2';
   const alt = [title, copy, p.label + ': ' + p.number, p.ahead, p.status, detail, note].join('. ');
   const esc = value => value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const html = `<!doctype html><html lang="${en?'en':'es'}"><head>
@@ -130,10 +132,13 @@ async function confirmEnrollment(email, key, en, token, resend = false) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#000000" style="background-color:#000000"><tr><td align="center" bgcolor="#000000" style="padding:0;background-color:#000000">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" bgcolor="#000000" style="width:100%;max-width:600px;background-color:#000000">
 <tr><td align="center" bgcolor="#000000" style="background-color:#000000;padding:0">
-<img src="${imageUrl.replace(/&/g,'&amp;')}" width="600" alt="${esc(alt)}" style="display:block;width:100%;max-width:600px;height:auto;border:0;outline:none;text-decoration:none">
+<img src="${topUrl.replace(/&/g,'&amp;')}" width="600" alt="${esc(alt)}" style="display:block;width:100%;max-width:600px;height:auto;border:0;outline:none;text-decoration:none">
 </td></tr>
-<tr><td align="center" bgcolor="#000000" style="background-color:#000000;padding:8px 0 64px">
-<a href="${statusUrl.replace(/&/g,'&amp;')}" style="display:inline-block;text-decoration:none"><img src="${buttonUrl.replace(/&/g,'&amp;')}" width="320" height="60" alt="${esc(p.button)}" style="display:block;width:320px;max-width:80vw;height:auto;border:0;outline:none;text-decoration:none"></a>
+<tr><td align="center" bgcolor="#000000" style="background-color:#000000;padding:0">
+<a href="${statusUrl.replace(/&/g,'&amp;')}" style="display:block;text-decoration:none"><img src="${buttonUrl.replace(/&/g,'&amp;')}" width="600" alt="${esc(p.button)}" style="display:block;width:100%;max-width:600px;height:auto;border:0;outline:none;text-decoration:none"></a>
+</td></tr>
+<tr><td align="center" bgcolor="#000000" style="background-color:#000000;padding:0">
+<img src="${bottomUrl.replace(/&/g,'&amp;')}" width="600" alt="" style="display:block;width:100%;max-width:600px;height:auto;border:0;outline:none;text-decoration:none">
 </td></tr></table></td></tr></table></body></html>`;
   const raw = makeMessage(email, subject, [title, copy, p.label + ': ' + p.number, p.ahead, p.status, p.button + ': ' + statusUrl, detail, note].join('\r\n\r\n'), html, messageKey);
   const payload = JSON.stringify({ts:Date.now(), key:messageKey, raw});
