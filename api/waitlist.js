@@ -115,30 +115,27 @@ async function confirmEnrollment(email, key, en, token, resend = false) {
   const copy = en ? 'You’re now on the private VII waitlist from Crockstar Games.' : 'Ya formas parte de la lista de espera privada de VII de Crockstar Games.';
   const detail = en ? 'If you’re selected, we’ll send your invitation and instructions to this email address. Joining the waitlist doesn’t guarantee access or reserve a copy of VII.' : 'Si te seleccionamos, recibirás tu invitación y las instrucciones en este correo. Estar en la lista no garantiza el acceso ni reserva una copia de VII.';
   const note = en ? 'Crockstar Games sent this confirmation because someone used this email address to join the VII waitlist. If it wasn’t you, you can ignore this message.' : 'Crockstar Games envió esta confirmación porque alguien usó tu correo para registrarse en la lista de espera de VII. Si no fuiste tú, puedes ignorar este mensaje.';
-  // The email body is an image: Gmail dark mode inverts HTML colors (blend
-  // hacks made it worse), but it never inverts images, so the design stays
-  // black/white in every client. Full text lives in the alt and plain part.
-  const imgBase = site + '/api/waitlist-image?pos=' + position + '&lang=' + (en?'en':'es') + '&v=2';
-  const topUrl = imgBase + '&part=top';
-  const bottomUrl = imgBase + '&part=bottom';
-  const buttonUrl = site + '/api/waitlist-image?button=1&lang=' + (en?'en':'es') + '&v=2';
-  const alt = [title, copy, p.label + ': ' + p.number, p.ahead, p.status, detail, note].join('. ');
-  const esc = value => value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const html = `<!doctype html><html lang="${en?'en':'es'}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>${subject}</title>
-</head><body bgcolor="#000000" style="margin:0;padding:0;background-color:#000000">
+<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>${subject}</title>
+<style>:root{color-scheme:dark;} @media only screen and (max-width:520px){.card{padding:44px 26px!important}.headline{font-size:29px!important;line-height:34px!important;padding:56px 0 32px!important}.bodycopy{font-size:18px!important;line-height:26px!important}.foot{padding-top:40px!important}}</style>
+</head><body bgcolor="#000000" style="margin:0;padding:0;background-color:#000000;background-image:linear-gradient(#000000,#000000)">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${copy}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#000000" style="background-color:#000000"><tr><td align="center" bgcolor="#000000" style="padding:0;background-color:#000000">
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" bgcolor="#000000" style="width:100%;max-width:600px;background-color:#000000">
-<tr><td align="center" bgcolor="#000000" style="background-color:#000000;padding:0">
-<img src="${topUrl.replace(/&/g,'&amp;')}" width="600" alt="${esc(alt)}" style="display:block;width:100%;max-width:600px;height:auto;border:0;outline:none;text-decoration:none">
-</td></tr>
-<tr><td align="center" bgcolor="#000000" style="background-color:#000000;padding:0">
-<a href="${statusUrl.replace(/&/g,'&amp;')}" style="display:block;text-decoration:none"><img src="${buttonUrl.replace(/&/g,'&amp;')}" width="600" alt="${esc(p.button)}" style="display:block;width:100%;max-width:600px;height:auto;border:0;outline:none;text-decoration:none"></a>
-</td></tr>
-<tr><td align="center" bgcolor="#000000" style="background-color:#000000;padding:0">
-<img src="${bottomUrl.replace(/&/g,'&amp;')}" width="600" alt="" style="display:block;width:100%;max-width:600px;height:auto;border:0;outline:none;text-decoration:none">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#000000"><tr><td align="center" bgcolor="#000000" style="padding:24px 0;background-color:#000000;background-image:linear-gradient(#000000,#000000)">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" bgcolor="#000000" style="width:100%;max-width:600px;background:#000">
+<tr><td class="card" align="left" bgcolor="#000000" style="background-color:#000000;background-image:linear-gradient(#000000,#000000);padding:80px 52px 58px;font-family:Helvetica Neue,Helvetica,Arial,sans-serif;color:#ffffff!important;-webkit-text-fill-color:#ffffff">
+<img src="https://viithegame.vercel.app/assets/crockstar-email-logo-v1.png" width="110" height="107" alt="Crockstar Games" style="display:block;width:110px;height:107px;border:0;outline:none;text-decoration:none">
+<h1 class="headline" style="margin:0;padding:96px 0 56px;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font-size:37px;line-height:44px;letter-spacing:-1.5px;font-weight:700"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${title}</span></h1>
+<p class="bodycopy" style="margin:0 0 36px;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font-size:26px;line-height:37px"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${copy}</span></p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #666;border-bottom:1px solid #666;margin:0 0 36px"><tr><td align="center" bgcolor="#000000" style="padding:32px 8px;background-color:#000000;color:#ffffff!important;-webkit-text-fill-color:#ffffff">
+<p style="margin:0 0 10px;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font-size:19px"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${p.label}</span></p>
+<p style="margin:0;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font-size:72px;line-height:1.1;font-weight:bold"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${p.number}</span></p>
+<p style="margin:12px 0;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font-size:17px"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${p.ahead}</span></p>
+<p style="margin:16px 0 26px;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font-size:15px"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${p.status}</span></p>
+<a href="${statusUrl.replace(/&/g,'&amp;')}" style="display:inline-block;padding:15px 23px;background:#000000;color:#ffffff!important;-webkit-text-fill-color:#ffffff;border:1px solid #ffb000;text-decoration:none;font-size:16px;font-weight:bold;border-radius:6px"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${p.button}</span></a>
+</td></tr></table>
+<p class="bodycopy" style="margin:0;padding-bottom:76px;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font-size:26px;line-height:37px"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${detail}</span></p>
+<p class="foot" style="border-top:1px solid #999;margin:0;padding-top:76px;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font-size:17px;line-height:26px"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${note}</span></p>
 </td></tr></table></td></tr></table></body></html>`;
   const raw = makeMessage(email, subject, [title, copy, p.label + ': ' + p.number, p.ahead, p.status, p.button + ': ' + statusUrl, detail, note].join('\r\n\r\n'), html, messageKey);
   const payload = JSON.stringify({ts:Date.now(), key:messageKey, raw});
