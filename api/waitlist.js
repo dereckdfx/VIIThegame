@@ -119,19 +119,19 @@ async function confirmEnrollment(email, key, en, token, resend = false) {
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${copy}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#000000"><tr><td align="center" bgcolor="#000000" style="padding:24px 0;background-color:#000000;background-image:linear-gradient(#000000,#000000)">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" bgcolor="#000000" style="width:100%;max-width:600px;background:#000">
-<tr><td class="card" align="left" bgcolor="#000000" style="background-color:#000000;background-image:linear-gradient(#000000,#000000);padding:80px 52px 58px;font-family:Helvetica Neue,Helvetica,Arial,sans-serif;color:#fff">
+<tr><td class="card" align="left" bgcolor="#000000" style="background-color:#000000;background-image:linear-gradient(#000000,#000000);padding:80px 52px 58px;font-family:Helvetica Neue,Helvetica,Arial,sans-serif;color:#ffffff">
 <img src="https://viithegame.vercel.app/assets/crockstar-email-logo-v1.png" width="110" height="107" alt="Crockstar Games" style="display:block;width:110px;height:107px;border:0;outline:none;text-decoration:none">
-<h1 class="headline" style="margin:0;padding:96px 0 56px;color:#fff;font-size:37px;line-height:44px;letter-spacing:-1.5px;font-weight:700">${title}</h1>
-<p class="bodycopy" style="margin:0 0 36px;color:#f3f3f3;font-size:26px;line-height:37px">${copy}</p>
+<h1 class="headline" style="margin:0;padding:96px 0 56px;color:#ffffff;font-size:37px;line-height:44px;letter-spacing:-1.5px;font-weight:700">${title}</h1>
+<p class="bodycopy" style="margin:0 0 36px;color:#ffffff;font-size:26px;line-height:37px">${copy}</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #666;border-bottom:1px solid #666;margin:0 0 36px"><tr><td align="center" style="padding:32px 8px">
-<p style="margin:0 0 10px;color:#ddd;font-size:19px">${p.label}</p>
-<p style="margin:0;color:#ffb000;font-size:72px;line-height:1.1;font-weight:bold">${p.number}</p>
-<p style="margin:12px 0;color:#ddd;font-size:17px">${p.ahead}</p>
-<p style="margin:16px 0 26px;color:#ffb000;font-size:15px">${p.status}</p>
-<a href="${statusUrl.replace(/&/g,'&amp;')}" style="display:inline-block;padding:15px 23px;background:#ffb000;color:#000;text-decoration:none;font-size:16px;font-weight:bold;border-radius:6px">${p.button}</a>
+<p style="margin:0 0 10px;color:#ffffff;font-size:19px">${p.label}</p>
+<p style="margin:0;color:#ffffff;font-size:72px;line-height:1.1;font-weight:bold">${p.number}</p>
+<p style="margin:12px 0;color:#ffffff;font-size:17px">${p.ahead}</p>
+<p style="margin:16px 0 26px;color:#ffffff;font-size:15px">${p.status}</p>
+<a href="${statusUrl.replace(/&/g,'&amp;')}" style="display:inline-block;padding:15px 23px;background:#000000;color:#ffffff;border:1px solid #ffb000;text-decoration:none;font-size:16px;font-weight:bold;border-radius:6px">${p.button}</a>
 </td></tr></table>
-<p class="bodycopy" style="margin:0;padding-bottom:76px;color:#f3f3f3;font-size:26px;line-height:37px">${detail}</p>
-<p class="foot" style="border-top:1px solid #999;margin:0;padding-top:76px;color:#aaa;font-size:17px;line-height:26px">${note}</p>
+<p class="bodycopy" style="margin:0;padding-bottom:76px;color:#ffffff;font-size:26px;line-height:37px">${detail}</p>
+<p class="foot" style="border-top:1px solid #999;margin:0;padding-top:76px;color:#ffffff;font-size:17px;line-height:26px">${note}</p>
 </td></tr></table></td></tr></table></body></html>`;
   const raw = makeMessage(email, subject, [title, copy, p.label + ': ' + p.number, p.ahead, p.status, p.button + ': ' + statusUrl, detail, note].join('\r\n\r\n'), html, messageKey);
   const payload = JSON.stringify({ts:Date.now(), key:messageKey, raw});
