@@ -113,13 +113,13 @@ async function confirmEnrollment(email, key, en, token, resend = false) {
   const note = en ? 'Crockstar Games sent this confirmation because someone used this email address to join the VII waitlist. If it wasn’t you, you can ignore this message.' : 'Crockstar Games envió esta confirmación porque alguien usó tu correo para registrarse en la lista de espera de VII. Si no fuiste tú, puedes ignorar este mensaje.';
   const html = `<!doctype html><html lang="${en?'en':'es'}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark"><title>${subject}</title>
-<style>@media only screen and (max-width:520px){.card{padding:44px 26px!important}.headline{font-size:29px!important;line-height:34px!important;padding:56px 0 32px!important}.bodycopy{font-size:18px!important;line-height:26px!important}.foot{padding-top:40px!important}}</style>
-</head><body style="margin:0;padding:0;background:#000000">
+<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>${subject}</title>
+<style>:root{color-scheme:dark;} @media only screen and (max-width:520px){.card{padding:44px 26px!important}.headline{font-size:29px!important;line-height:34px!important;padding:56px 0 32px!important}.bodycopy{font-size:18px!important;line-height:26px!important}.foot{padding-top:40px!important}}</style>
+</head><body bgcolor="#000000" style="margin:0;padding:0;background-color:#000000;background-image:linear-gradient(#000000,#000000)">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${copy}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#000000"><tr><td align="center" style="padding:24px 0;background:#000000">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#000000"><tr><td align="center" bgcolor="#000000" style="padding:24px 0;background-color:#000000;background-image:linear-gradient(#000000,#000000)">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" bgcolor="#000000" style="width:100%;max-width:600px;background:#000">
-<tr><td class="card" align="left" style="padding:80px 52px 58px;font-family:Helvetica Neue,Helvetica,Arial,sans-serif;color:#fff">
+<tr><td class="card" align="left" bgcolor="#000000" style="background-color:#000000;background-image:linear-gradient(#000000,#000000);padding:80px 52px 58px;font-family:Helvetica Neue,Helvetica,Arial,sans-serif;color:#fff">
 <img src="https://viithegame.vercel.app/assets/crockstar-email-logo-v1.png" width="110" height="107" alt="Crockstar Games" style="display:block;width:110px;height:107px;border:0;outline:none;text-decoration:none">
 <h1 class="headline" style="margin:0;padding:96px 0 56px;color:#fff;font-size:37px;line-height:44px;letter-spacing:-1.5px;font-weight:700">${title}</h1>
 <p class="bodycopy" style="margin:0 0 36px;color:#f3f3f3;font-size:26px;line-height:37px">${copy}</p>
