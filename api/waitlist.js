@@ -92,12 +92,16 @@ async function confirmEnrollment(email, key, en, token, resend = false) {
   const previouslySent = blobs.some(item => item.pathname === originalPath);
   if (previouslySent && !resend) return 'already_sent';
   // Explicit resend, at most one accepted retry per UTC day per address.
+  // Exception: Crockstar's own test inbox may resend without the daily cap so
+  // template changes can be verified; the per-IP rate limit still applies.
+  const isTestInbox = email === 'crockstargamesla@gmail.com';
   const day = new Date().toISOString().slice(0,10);
   const isRetry = previouslySent && resend;
-  const path = isRetry ? 'confirmations-resend/' + key + '/' + day + '.json' : originalPath;
-  const namespace = isRetry ? 'waitlist-resend:v1:' + day + ':' : 'waitlist-confirmation:v2:';
+  const stamp = Date.now().toString(36);
+  const path = isRetry ? 'confirmations-resend/' + key + '/' + day + (isTestInbox ? '-' + stamp : '') + '.json' : originalPath;
+  const namespace = isRetry ? 'waitlist-resend:v1:' + day + (isTestInbox ? ':' + stamp : '') + ':' : 'waitlist-confirmation:v2:';
   const messageKey = createHmac('sha256',token).update(namespace + key).digest('hex');
-  if (isRetry) {
+  if (isRetry && !isTestInbox) {
     const retries = await list({prefix:path,limit:1});
     if (retries.blobs.some(item => item.pathname === path)) return 'resend_limit';
   }
@@ -113,25 +117,25 @@ async function confirmEnrollment(email, key, en, token, resend = false) {
   const note = en ? 'Crockstar Games sent this confirmation because someone used this email address to join the VII waitlist. If it wasn’t you, you can ignore this message.' : 'Crockstar Games envió esta confirmación porque alguien usó tu correo para registrarse en la lista de espera de VII. Si no fuiste tú, puedes ignorar este mensaje.';
   const html = `<!doctype html><html lang="${en?'en':'es'}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>${subject}</title>
-<style>:root{color-scheme:dark;} @media only screen and (max-width:520px){.card{padding:44px 26px!important}.headline{font-size:29px!important;line-height:34px!important;padding:56px 0 32px!important}.bodycopy{font-size:18px!important;line-height:26px!important}.foot{padding-top:40px!important}}</style>
-</head><body bgcolor="#000000" style="margin:0;padding:0;background-color:#000000;background-image:linear-gradient(#000000,#000000)">
+<meta name="color-scheme" content="only dark"><meta name="supported-color-schemes" content="dark"><title>${subject}</title>
+<style>html,body{background:#000000!important;color:#ffffff!important} [data-ogsc] body,[data-ogsb] body{background:#000000!important;color:#ffffff!important} a{color:#ffffff!important} @media only screen and (max-width:520px){.card{padding:44px 26px!important}.headline{font-size:29px!important;line-height:34px!important;padding:56px 0 32px!important}.bodycopy{font-size:18px!important;line-height:26px!important}.foot{padding-top:40px!important}}</style>
+</head><body bgcolor="#000000" text="#ffffff" style="margin:0;padding:0;background-color:#000000;background-image:linear-gradient(#000000,#000000)">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${copy}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#000000"><tr><td align="center" bgcolor="#000000" style="padding:24px 0;background-color:#000000;background-image:linear-gradient(#000000,#000000)">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" bgcolor="#000000" style="width:100%;max-width:600px;background:#000">
 <tr><td class="card" align="left" bgcolor="#000000" style="background-color:#000000;background-image:linear-gradient(#000000,#000000);padding:80px 52px 58px;font-family:Helvetica Neue,Helvetica,Arial,sans-serif;color:#ffffff!important;-webkit-text-fill-color:#ffffff">
 <img src="https://viithegame.vercel.app/assets/crockstar-email-logo-v1.png" width="110" height="107" alt="Crockstar Games" style="display:block;width:110px;height:107px;border:0;outline:none;text-decoration:none">
-<h1 class="headline" style="margin:0;padding:96px 0 56px;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font-size:37px;line-height:44px;letter-spacing:-1.5px;font-weight:700"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${title}</span></h1>
-<p class="bodycopy" style="margin:0 0 36px;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font-size:26px;line-height:37px"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${copy}</span></p>
+<h1 class="headline" style="margin:0;padding:96px 0 56px;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font-size:37px;line-height:44px;letter-spacing:-1.5px;font-weight:700"><font color="#ffffff"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${title}</span></font></h1>
+<p class="bodycopy" style="margin:0 0 36px;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font-size:26px;line-height:37px"><font color="#ffffff"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${copy}</span></font></p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #666;border-bottom:1px solid #666;margin:0 0 36px"><tr><td align="center" bgcolor="#000000" style="padding:32px 8px;background-color:#000000;color:#ffffff!important;-webkit-text-fill-color:#ffffff">
-<p style="margin:0 0 10px;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font-size:19px"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${p.label}</span></p>
-<p style="margin:0;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font-size:72px;line-height:1.1;font-weight:bold"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${p.number}</span></p>
-<p style="margin:12px 0;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font-size:17px"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${p.ahead}</span></p>
-<p style="margin:16px 0 26px;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font-size:15px"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${p.status}</span></p>
-<a href="${statusUrl.replace(/&/g,'&amp;')}" style="display:inline-block;padding:15px 23px;background:#000000;color:#ffffff!important;-webkit-text-fill-color:#ffffff;border:1px solid #ffb000;text-decoration:none;font-size:16px;font-weight:bold;border-radius:6px"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${p.button}</span></a>
+<p style="margin:0 0 10px;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font-size:19px"><font color="#ffffff"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${p.label}</span></font></p>
+<p style="margin:0;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font-size:72px;line-height:1.1;font-weight:bold"><font color="#ffffff"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${p.number}</span></font></p>
+<p style="margin:12px 0;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font-size:17px"><font color="#ffffff"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${p.ahead}</span></font></p>
+<p style="margin:16px 0 26px;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font-size:15px"><font color="#ffffff"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${p.status}</span></font></p>
+<a href="${statusUrl.replace(/&/g,'&amp;')}" style="display:inline-block;padding:15px 23px;background:#000000;color:#ffffff!important;-webkit-text-fill-color:#ffffff;border:1px solid #ffb000;text-decoration:none;font-size:16px;font-weight:bold;border-radius:6px"><font color="#ffffff"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${p.button}</span></font></a>
 </td></tr></table>
-<p class="bodycopy" style="margin:0;padding-bottom:76px;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font-size:26px;line-height:37px"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${detail}</span></p>
-<p class="foot" style="border-top:1px solid #999;margin:0;padding-top:76px;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font-size:17px;line-height:26px"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${note}</span></p>
+<p class="bodycopy" style="margin:0;padding-bottom:76px;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font-size:26px;line-height:37px"><font color="#ffffff"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${detail}</span></font></p>
+<p class="foot" style="border-top:1px solid #999;margin:0;padding-top:76px;color:#ffffff!important;-webkit-text-fill-color:#ffffff;font-size:17px;line-height:26px"><font color="#ffffff"><span style="color:#ffffff!important;-webkit-text-fill-color:#ffffff!important">${note}</span></font></p>
 </td></tr></table></td></tr></table></body></html>`;
   const raw = makeMessage(email, subject, [title, copy, p.label + ': ' + p.number, p.ahead, p.status, p.button + ': ' + statusUrl, detail, note].join('\r\n\r\n'), html, messageKey);
   const payload = JSON.stringify({ts:Date.now(), key:messageKey, raw});
